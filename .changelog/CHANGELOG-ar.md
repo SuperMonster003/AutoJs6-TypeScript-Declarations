@@ -18,6 +18,7 @@
 ###### 2026/11/05
 
 * `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
+* `ميزة` الخاصية الاختيارية reason في AgentLinkStatus الذي تعيده ai.agent.status (AutoJs6 6.8.1), وتوضح سبب تعذر إنشاء الاتصال عندما تكون قيمة errorCode هي `'PLUGIN_UNAVAILABLE'`; تتضمن النوع AgentUnavailableReason
 
 # v4.87.0
 

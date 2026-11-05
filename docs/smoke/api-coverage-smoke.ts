@@ -201,3 +201,7 @@ const settingsPluginSkipped: Internal.Settings.SkipReason = 'unavailable';
 settings.export(null, 1);
 // @ts-expect-error categories() takes no argument.
 settings.categories('appearance');
+// ai: why the last 3-Stove Agent connection could not be made (AutoJs6 6.8.1).
+const agentUnavailable: Internal.Ai.AgentUnavailableReason | undefined = ai.agent.status().reason;
+// @ts-expect-error reason is one of the documented codes.
+const agentUnknownReason: Internal.Ai.AgentLinkStatus = { state: 'detached', queuedCount: 0, reason: 'UNKNOWN' };
