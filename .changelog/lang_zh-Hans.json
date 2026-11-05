@@ -18,6 +18,15 @@
     "adjustment": "调整"
   },
   "$data": {
+    "v4.88.0": {
+      "released_date": "2026/11/05",
+      "entries": [
+        {
+          "category": "feature",
+          "text": "settings.categories 与 settings.export 的插件分类声明 (AutoJs6 6.8.1): 分类列表包含已发现的官方插件, kind 为 `'plugin'` 并带 label, available 与 reason, export 接受插件分类 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 类型"
+        }
+      ]
+    },
     "v4.87.0": {
       "released_date": "2026/11/02",
       "entries": [

@@ -178,6 +178,12 @@ npm update @sm003/autojs6-dts
 
 ## سجل التغييرات
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ npm update @sm003/autojs6-dts
 * `تحسين` تضمين أعضاء نماذج Java الأولية لوحدات events و sensors و device و console و shizuku و threads و timers و ui في أنواع الوحدات لتمكين الإكمال دون الاعتماد على تعريفات Java المولدة
 * `تحسين` تحديث وصف speech.detectLanguage وفقا لـ 3-Macaw Speech 1.4.0 ليحدد اللغة لكل جملة
 * `تحسين` إضافة updateAvailable و latestVersionCode إلى معلومات نماذج speech.models.list (يتطلب 3-Macaw Speech 1.4.0 أو أحدث), مع توحيد تعريفات Rhino و Node.js و Bun
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `ميزة` تضيف تعريفات speech الدوال diarize و detectLanguage و tag مع صيغها Async: فصل المتحدثين (من تحدث ومتى, مع تسميتهم اختياريا حسب البصمات الصوتية المسجلة), وتحديد اللغة, ووسم الأصوات (تسميات AudioSet البالغة 527); وتقبل الخيارات دالة الاستدعاء onProgress, مع أنواع نتائج مثل Speech.Diarization و Speech.LanguageDetection و Speech.Tagging (AutoJs6 6.8.0 أو أحدث, يتطلب ⁨3-Macaw Speech⁩ 1.3.0)
-* `ميزة` تضيف تعريفات speech الكائن speech.speaker للتعرف على المتحدث: enroll و verify و identify مع صيغها Async, و list و remove, ورمزي الخطأ SPEAKER_NOT_FOUND و AUDIO_TOO_SHORT (AutoJs6 6.8.0 أو أحدث, يتطلب ⁨3-Macaw Speech⁩ 1.3.0)
-* `تحسين` تضيف Speech.Feature القيم 'speaker' و 'diarization' و 'languageId' و 'audioTagging'; وتضيف Speech.Kind أنواع النماذج 'speaker' و 'segment' و 'langid' و 'tagger' التي تقبلها models.list و setDefault و getDefault
-* `تحسين` تم حصر ImportOptions.kind في speech.models.importFile في 'asr' و'kws' و'tts': لا يمكن استيراد نموذج من خارج الكتالوج إلا كأحد هذه الأنواع الثلاثة, أما 'vad' و'speaker' و'segment' و'langid' و'tagger' فلها نماذج الكتالوج فقط (كما يعمل ⁨3-Macaw Speech⁩)
 
 [سجل التغييرات الكامل](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ar.md)
 

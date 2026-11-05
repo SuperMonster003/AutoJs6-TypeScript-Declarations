@@ -178,6 +178,12 @@ npm update @sm003/autojs6-dts
 
 ## Журнал изменений
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `Функция` Объявления категорий плагинов settings.categories и settings.export (AutoJs6 6.8.1): список категорий включает найденные официальные плагины с kind `'plugin'`, label, available и reason, export принимает id категорий плагинов, у skipped появилась причина `'unavailable'`; с типами Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ npm update @sm003/autojs6-dts
 * `Улучшение` Члены Java-прототипов events, sensors, device, console, shizuku, threads, timers и ui включены в типы модулей, обеспечивая автодополнение без сгенерированных деклараций Java
 * `Улучшение` Описание speech.detectLanguage приведено в соответствие с 3-Macaw Speech 1.4.0: язык определяется для каждого предложения
 * `Улучшение` В сведения о моделях speech.models.list добавлены updateAvailable и latestVersionCode (требуется 3-Macaw Speech 1.4.0 или новее), с одинаковыми декларациями для Rhino, Node.js и Bun
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `Функция` объявления speech добавляют diarize, detectLanguage и tag с их формами Async: разделение по говорящим (кто и когда говорил, по желанию с именами по зарегистрированным голосовым отпечаткам), определение языка и разметку звуков (527 меток AudioSet); параметры принимают обратный вызов onProgress, добавлены типы результатов, такие как Speech.Diarization, Speech.LanguageDetection и Speech.Tagging (AutoJs6 6.8.0 или новее, нужен 3-Macaw Speech 1.3.0)
-* `Функция` объявления speech добавляют speech.speaker для распознавания говорящего: enroll, verify и identify с их формами Async, list и remove, а также коды ошибок SPEAKER_NOT_FOUND и AUDIO_TOO_SHORT (AutoJs6 6.8.0 или новее, нужен 3-Macaw Speech 1.3.0)
-* `Улучшение` в Speech.Feature добавлены 'speaker', 'diarization', 'languageId' и 'audioTagging'; в Speech.Kind добавлены типы моделей 'speaker', 'segment', 'langid' и 'tagger', которые принимают models.list, setDefault и getDefault
-* `Улучшение` ImportOptions.kind в speech.models.importFile сужен до 'asr', 'kws' и 'tts': модель вне каталога можно импортировать только как один из этих трех видов, а у 'vad', 'speaker', 'segment', 'langid' и 'tagger' есть только модели каталога (как и работает 3-Macaw Speech)
 
 [Полный журнал изменений](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ru.md)
 

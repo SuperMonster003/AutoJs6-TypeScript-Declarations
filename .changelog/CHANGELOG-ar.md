@@ -13,6 +13,12 @@
 - [Русский [ru]](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ru.md)
 - العربية [ar] # الحالية
 
+# v4.88.0
+
+###### 2026/11/05
+
+* `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 # v4.87.0
 
 ###### 2026/11/02

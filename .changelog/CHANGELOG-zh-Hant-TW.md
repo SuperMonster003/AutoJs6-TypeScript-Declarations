@@ -13,6 +13,12 @@
 - [Русский [ru]](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ru.md)
 - [العربية [ar]](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ar.md)
 
+# v4.88.0
+
+###### 2026/11/05
+
+* `新增` settings.categories 與 settings.export 的外掛分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方外掛, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受外掛分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 型別
+
 # v4.87.0
 
 ###### 2026/11/02

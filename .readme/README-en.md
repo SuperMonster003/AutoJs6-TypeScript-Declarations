@@ -178,6 +178,12 @@ The declarations are usually updated alongside new releases of [AutoJs6](http://
 
 ## Changelog
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `Feature` Plugin category declarations of settings.categories and settings.export (AutoJs6 6.8.1): the category list includes the discovered official plugins, with kind `'plugin'`, label, available and reason, export accepts plugin category ids, and skipped gains the reason `'unavailable'`; with the Settings.PluginCategoryId, Settings.PluginUnavailableReason types
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ The declarations are usually updated alongside new releases of [AutoJs6](http://
 * `Improvement` Java prototype members of events, sensors, device, console, shizuku, threads, timers and ui are included in the module types, allowing completion without generated Java declarations
 * `Improvement` speech.detectLanguage documentation follows 3-Macaw Speech 1.4.0 and describes language identification per sentence
 * `Improvement` speech.models.list model information gains updateAvailable and latestVersionCode (requires 3-Macaw Speech 1.4.0 or later), with matching declarations for Rhino, Node.js and Bun
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `Feature` speech declarations add diarize, detectLanguage and tag with their Async forms: speaker diarization (who spoke when, optionally named after enrolled voiceprints), language identification and audio tagging (the 527 AudioSet labels); the options take an onProgress callback, with result types such as Speech.Diarization, Speech.LanguageDetection and Speech.Tagging (AutoJs6 6.8.0 or later, needs 3-Macaw Speech 1.3.0)
-* `Feature` speech declarations add speech.speaker for speaker recognition: enroll, verify and identify with their Async forms, list and remove, and the SPEAKER_NOT_FOUND and AUDIO_TOO_SHORT error codes (AutoJs6 6.8.0 or later, needs 3-Macaw Speech 1.3.0)
-* `Improvement` Speech.Feature gains 'speaker', 'diarization', 'languageId' and 'audioTagging'; Speech.Kind gains the model kinds 'speaker', 'segment', 'langid' and 'tagger', which models.list, setDefault and getDefault accept
-* `Improvement` ImportOptions.kind of speech.models.importFile is narrowed to 'asr', 'kws' and 'tts': a model outside the catalog can be imported only as one of these three kinds, and 'vad', 'speaker', 'segment', 'langid' and 'tagger' have catalog models only (as 3-Macaw Speech behaves)
 
 [Full changelog](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-en.md)
 

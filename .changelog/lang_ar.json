@@ -18,6 +18,15 @@
     "adjustment": "تعديل"
   },
   "$data": {
+    "v4.88.0": {
+      "released_date": "2026/11/05",
+      "entries": [
+        {
+          "category": "feature",
+          "text": "تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason"
+        }
+      ]
+    },
     "v4.87.0": {
       "released_date": "2026/11/02",
       "entries": [

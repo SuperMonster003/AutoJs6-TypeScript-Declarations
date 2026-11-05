@@ -13,6 +13,12 @@
 - Русский [ru] # текущий
 - [العربية [ar]](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ar.md)
 
+# v4.88.0
+
+###### 2026/11/05
+
+* `Функция` Объявления категорий плагинов settings.categories и settings.export (AutoJs6 6.8.1): список категорий включает найденные официальные плагины с kind `'plugin'`, label, available и reason, export принимает id категорий плагинов, у skipped появилась причина `'unavailable'`; с типами Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 # v4.87.0
 
 ###### 2026/11/02

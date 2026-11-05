@@ -192,7 +192,11 @@ const settingsExport: Internal.Settings.ExportResult = settings.export();
 const settingsExportPath: string = $settings.export('./exports/', [ 'appearance', 'general', 'credentials' ]).path;
 const settingsSkipped: Internal.Settings.SkipReason = settings.export(null, 'appearance').skipped[0].reason;
 const settingsCategory: Internal.Settings.CategoryKind = settings.categories()[0].kind;
-const settingsDefaults: Internal.Settings.CategoryId[] = settings.categories().filter(c => c.defaultSelected).map(c => c.id);
+const settingsDefaults: (Internal.Settings.CategoryId | Internal.Settings.PluginCategoryId)[] = settings.categories().filter(c => c.defaultSelected).map(c => c.id);
+const settingsPlugins: Internal.Settings.PluginCategoryId[] = [ 'plugin:org.autojs.plugin.sample' ];
+const settingsPluginExport: Internal.Settings.ExportResult = settings.export(null, [ 'appearance', ...settingsPlugins ]);
+const settingsUnavailable: Internal.Settings.PluginUnavailableReason | undefined = settings.categories().find(c => c.kind === 'plugin' && !c.available)?.reason;
+const settingsPluginSkipped: Internal.Settings.SkipReason = 'unavailable';
 // @ts-expect-error categories are ids, not numbers.
 settings.export(null, 1);
 // @ts-expect-error categories() takes no argument.

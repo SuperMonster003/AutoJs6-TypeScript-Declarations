@@ -178,6 +178,12 @@ npm update @sm003/autojs6-dts
 
 ## 変更履歴
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `機能` settings.categories と settings.export のプラグインカテゴリ宣言 (AutoJs6 6.8.1): カテゴリ一覧に検出された公式プラグインを含め, kind は `'plugin'` で label, available, reason 付き, export はプラグインカテゴリ id を受け付け, skipped の理由に `'unavailable'` を追加; Settings.PluginCategoryId, Settings.PluginUnavailableReason 型を追加
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ npm update @sm003/autojs6-dts
 * `改善` events, sensors, device, console, shizuku, threads, timers, ui の Java プロトタイプメンバーをモジュール型に記載し, 生成された Java 宣言がなくても補完可能
 * `改善` speech.detectLanguage の説明を 3-Macaw Speech 1.4.0 に合わせ, 文単位で言語を判定する内容に変更
 * `改善` speech.models.list のモデル情報に updateAvailable と latestVersionCode を追加 (3-Macaw Speech 1.4.0 以降が必要). Rhino, Node.js, Bun の宣言を統一
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `機能` speech の宣言に diarize, detectLanguage, tag とその Async 形式を追加: 話者分離 (誰がいつ話したか, 登録済みの声紋で話者名も付けられる), 言語識別, 音声タグ付け (AudioSet の 527 ラベル); オプションに onProgress 進捗コールバックを指定でき, Speech.Diarization, Speech.LanguageDetection, Speech.Tagging などの結果型を追加 (AutoJs6 6.8.0 以降, 3-Macaw Speech 1.3.0 が必要)
-* `機能` speech の宣言に話者認識の speech.speaker を追加: enroll, verify, identify とその Async 形式, list, remove, エラーコード SPEAKER_NOT_FOUND と AUDIO_TOO_SHORT (AutoJs6 6.8.0 以降, 3-Macaw Speech 1.3.0 が必要)
-* `改善` Speech.Feature に 'speaker', 'diarization', 'languageId', 'audioTagging' を追加; Speech.Kind にモデル種別 'speaker', 'segment', 'langid', 'tagger' を追加し, models.list, setDefault, getDefault で使用可能
-* `改善` speech.models.importFile の ImportOptions.kind を 'asr', 'kws', 'tts' に限定: カタログ外のモデルはこの 3 種類としてのみインポートでき, 'vad', 'speaker', 'segment', 'langid', 'tagger' はカタログのモデルのみ (3-Macaw Speech の実際の動作に合わせた)
 
 [すべての変更履歴](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-ja.md)
 

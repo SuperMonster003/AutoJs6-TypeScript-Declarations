@@ -178,6 +178,12 @@ Normalmente, el proyecto de archivos de declaración se actualiza junto con las 
 
 ## Registro de cambios
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `Función` Declaraciones de categorías de plugins de settings.categories y settings.export (AutoJs6 6.8.1): la lista de categorías incluye los plugins oficiales detectados, con kind `'plugin'`, label, available y reason, export acepta ids de categoría de plugin y skipped añade el motivo `'unavailable'`; con los tipos Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ Normalmente, el proyecto de archivos de declaración se actualiza junto con las 
 * `Mejora` Los miembros de los prototipos Java de events, sensors, device, console, shizuku, threads, timers y ui se incluyen en los tipos de módulo para permitir el autocompletado sin las declaraciones Java generadas
 * `Mejora` La documentación de speech.detectLanguage sigue 3-Macaw Speech 1.4.0 y describe la identificación del idioma por oración
 * `Mejora` La información de modelos de speech.models.list incorpora updateAvailable y latestVersionCode (requiere 3-Macaw Speech 1.4.0 o posterior), con declaraciones coherentes para Rhino, Node.js y Bun
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `Función` las declaraciones de speech añaden diarize, detectLanguage y tag con sus formas Async: diarización de hablantes (quién habla y cuándo, con nombre opcional según las huellas de voz registradas), identificación del idioma y etiquetado de audio (las 527 etiquetas de AudioSet); las opciones aceptan un callback onProgress, con tipos de resultado como Speech.Diarization, Speech.LanguageDetection y Speech.Tagging (AutoJs6 6.8.0 o posterior, requiere 3-Macaw Speech 1.3.0)
-* `Función` las declaraciones de speech añaden speech.speaker para el reconocimiento de hablantes: enroll, verify e identify con sus formas Async, list y remove, y los códigos de error SPEAKER_NOT_FOUND y AUDIO_TOO_SHORT (AutoJs6 6.8.0 o posterior, requiere 3-Macaw Speech 1.3.0)
-* `Mejora` Speech.Feature añade 'speaker', 'diarization', 'languageId' y 'audioTagging'; Speech.Kind añade los tipos de modelo 'speaker', 'segment', 'langid' y 'tagger', que aceptan models.list, setDefault y getDefault
-* `Mejora` ImportOptions.kind de speech.models.importFile se limita a 'asr', 'kws' y 'tts': un modelo fuera del catálogo solo se puede importar como uno de estos tres tipos, y 'vad', 'speaker', 'segment', 'langid' y 'tagger' solo tienen modelos del catálogo (como hace 3-Macaw Speech)
 
 [Registro completo](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-es.md)
 

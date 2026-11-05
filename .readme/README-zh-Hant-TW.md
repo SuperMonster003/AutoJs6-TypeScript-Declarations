@@ -178,6 +178,12 @@ npm update @sm003/autojs6-dts
 
 ## 更新日誌
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `新增` settings.categories 與 settings.export 的外掛分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方外掛, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受外掛分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 型別
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ npm update @sm003/autojs6-dts
 * `最佳化` events, sensors, device, console, shizuku, threads, timers 和 ui 的 Java 原型成員寫進模組型別, 不依賴生成的 Java 宣告也能補全
 * `最佳化` speech.detectLanguage 的說明按 3-Macaw Speech 1.4.0 改為按句判斷語種
 * `最佳化` speech.models.list 的模型資訊補全 updateAvailable 和 latestVersionCode (需要 3-Macaw Speech 1.4.0 或以上), Rhino, Node.js 和 Bun 的宣告一致
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `新增` speech 宣告補全 diarize, detectLanguage 與 tag 及其 Async 形式: 語者分離 (誰在何時說話, 可依已註冊的聲紋辨認), 語言辨識與音訊標籤 (AudioSet 的 527 個標籤), 選項可帶 onProgress 進度回呼, 含 Speech.Diarization, Speech.LanguageDetection 與 Speech.Tagging 等結果型別 (AutoJs6 6.8.0 起, 需要 3-Macaw Speech 1.3.0)
-* `新增` speech 宣告補全 speech.speaker 語者辨識: enroll, verify, identify 及其 Async 形式, list 與 remove, 以及錯誤碼 SPEAKER_NOT_FOUND 與 AUDIO_TOO_SHORT (AutoJs6 6.8.0 起, 需要 3-Macaw Speech 1.3.0)
-* `最佳化` Speech.Feature 增加 'speaker', 'diarization', 'languageId' 與 'audioTagging'; Speech.Kind 增加 'speaker', 'segment', 'langid' 與 'tagger' 四種模型類別, models.list, setDefault 與 getDefault 可使用這些類別
-* `最佳化` speech.models.importFile 的 ImportOptions.kind 收窄為 'asr', 'kws' 與 'tts': 以使用者匯入身分登記目錄以外的模型時只能是這三類, 'vad', 'speaker', 'segment', 'langid' 與 'tagger' 只有目錄模型 (與 3-Macaw Speech 的實際行為一致)
 
 [完整更新日誌](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-zh-Hant-TW.md)
 

@@ -178,6 +178,12 @@ Les déclarations sont généralement mises à jour avec les nouvelles versions 
 
 ## Journal des modifications
 
+### v4.88.0
+
+###### 2026/11/05
+
+* `Fonctionnalité` Déclarations des catégories de plugins de settings.categories et settings.export (AutoJs6 6.8.1): la liste des catégories inclut les plugins officiels découverts, avec kind `'plugin'`, label, available et reason, export accepte les identifiants de catégorie de plugin, et skipped gagne la raison `'unavailable'`; avec les types Settings.PluginCategoryId, Settings.PluginUnavailableReason
+
 ### v4.87.0
 
 ###### 2026/11/02
@@ -199,15 +205,6 @@ Les déclarations sont généralement mises à jour avec les nouvelles versions 
 * `Amélioration` Les membres des prototypes Java de events, sensors, device, console, shizuku, threads, timers et ui sont intégrés aux types des modules pour permettre la complétion sans les déclarations Java générées
 * `Amélioration` La documentation de speech.detectLanguage suit 3-Macaw Speech 1.4.0 et décrit une identification de la langue par phrase
 * `Amélioration` Les informations de modèle de speech.models.list ajoutent updateAvailable et latestVersionCode (nécessite 3-Macaw Speech 1.4.0 ou ultérieur), avec des déclarations cohérentes pour Rhino, Node.js et Bun
-
-### v4.85.0
-
-###### 2026/10/29
-
-* `Fonctionnalité` les déclarations de speech ajoutent diarize, detectLanguage et tag avec leurs formes Async: la segmentation en locuteurs (qui parle quand, avec en option le nom des empreintes vocales enregistrées), l'identification de la langue et l'étiquetage audio (les 527 étiquettes d'AudioSet); les options acceptent un rappel onProgress, avec des types de résultat comme Speech.Diarization, Speech.LanguageDetection et Speech.Tagging (AutoJs6 6.8.0 ou ultérieur, nécessite 3-Macaw Speech 1.3.0)
-* `Fonctionnalité` les déclarations de speech ajoutent speech.speaker pour la reconnaissance du locuteur: enroll, verify et identify avec leurs formes Async, list et remove, ainsi que les codes d'erreur SPEAKER_NOT_FOUND et AUDIO_TOO_SHORT (AutoJs6 6.8.0 ou ultérieur, nécessite 3-Macaw Speech 1.3.0)
-* `Amélioration` Speech.Feature ajoute 'speaker', 'diarization', 'languageId' et 'audioTagging'; Speech.Kind ajoute les types de modèles 'speaker', 'segment', 'langid' et 'tagger', acceptés par models.list, setDefault et getDefault
-* `Amélioration` ImportOptions.kind de speech.models.importFile se limite à 'asr', 'kws' et 'tts': un modèle hors du catalogue ne peut être importé que sous l'un de ces trois types, et 'vad', 'speaker', 'segment', 'langid' et 'tagger' n'ont que des modèles du catalogue (comme le fait 3-Macaw Speech)
 
 [Journal complet](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/.changelog/CHANGELOG-fr.md)
 

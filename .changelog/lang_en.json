@@ -18,6 +18,15 @@
     "adjustment": "Adjustment"
   },
   "$data": {
+    "v4.88.0": {
+      "released_date": "2026/11/05",
+      "entries": [
+        {
+          "category": "feature",
+          "text": "Plugin category declarations of settings.categories and settings.export (AutoJs6 6.8.1): the category list includes the discovered official plugins, with kind `'plugin'`, label, available and reason, export accepts plugin category ids, and skipped gains the reason `'unavailable'`; with the Settings.PluginCategoryId, Settings.PluginUnavailableReason types"
+        }
+      ]
+    },
     "v4.87.0": {
       "released_date": "2026/11/02",
       "entries": [
