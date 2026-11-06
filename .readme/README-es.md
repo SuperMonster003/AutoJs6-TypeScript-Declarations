@@ -184,6 +184,7 @@ Normalmente, el proyecto de archivos de declaración se actualiza junto con las 
 
 * `Función` Declaraciones de categorías de plugins de settings.categories y settings.export (AutoJs6 6.8.1): la lista de categorías incluye los plugins oficiales detectados, con kind `'plugin'`, label, available y reason, export acepta ids de categoría de plugin y skipped añade el motivo `'unavailable'`; con los tipos Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Función` Propiedad opcional reason del AgentLinkStatus devuelto por ai.agent.status (AutoJs6 6.8.1), que indica por qué no se pudo establecer la conexión cuando errorCode es `'PLUGIN_UNAVAILABLE'`; incluye el tipo AgentUnavailableReason
+* `Función` Declaraciones del módulo global camera / $camera (AutoJs6 6.8.1, requiere el plugin 3-Prism Camera): métodos del módulo, la CameraSession, opciones, metadatos de fotogramas y CameraError; la imagen de una devolución de llamada de fotograma solo es válida mientras esta se ejecuta, llame a clone para conservarla; isAvailable, capabilities, list y requestPermission declaran la forma con devolución de llamada y la forma Promise del hilo de UI; se sincronizan las declaraciones camera de Node.js / Bun
 
 ### v4.87.0
 

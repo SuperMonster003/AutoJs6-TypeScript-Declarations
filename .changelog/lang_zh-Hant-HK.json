@@ -28,6 +28,10 @@
         {
           "category": "feature",
           "text": "ai.agent.status 返回的 AgentLinkStatus 增加可選屬性 reason (AutoJs6 6.8.1), 在 errorCode 為 `'PLUGIN_UNAVAILABLE'` 時說明連接未能建立的原因; 含 AgentUnavailableReason 類型"
+        },
+        {
+          "category": "feature",
+          "text": "全域模組 camera / $camera 的宣告 (AutoJs6 6.8.1, 需要 3-Prism Camera 插件): 模組方法, CameraSession 工作階段, 選項, 幀中繼資料與 CameraError; 幀回呼中的影像只在回呼期間有效, 需要保留時呼叫 clone; isAvailable, capabilities, list 與 requestPermission 同時宣告回呼形式與 UI 執行緒的 Promise 形式; 同步 Node.js / Bun 的 camera 宣告"
         }
       ]
     },

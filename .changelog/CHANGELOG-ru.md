@@ -19,6 +19,7 @@
 
 * `Функция` Объявления категорий плагинов settings.categories и settings.export (AutoJs6 6.8.1): список категорий включает найденные официальные плагины с kind `'plugin'`, label, available и reason, export принимает id категорий плагинов, у skipped появилась причина `'unavailable'`; с типами Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Функция` Необязательное свойство reason объекта AgentLinkStatus, возвращаемого ai.agent.status (AutoJs6 6.8.1), которое при errorCode `'PLUGIN_UNAVAILABLE'` указывает, почему не удалось установить соединение; включает тип AgentUnavailableReason
+* `Функция` Объявления глобального модуля camera / $camera (AutoJs6 6.8.1, нужен плагин 3-Prism Camera): методы модуля, сеанс CameraSession, параметры, метаданные кадров и CameraError; изображение в обратном вызове кадра действительно только во время его выполнения, чтобы сохранить его, вызовите clone; для isAvailable, capabilities, list и requestPermission объявлены форма с обратным вызовом и форма Promise для потока UI; объявления camera для Node.js / Bun синхронизированы
 
 # v4.87.0
 

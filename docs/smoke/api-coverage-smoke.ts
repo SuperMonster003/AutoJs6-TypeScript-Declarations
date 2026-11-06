@@ -205,3 +205,12 @@ settings.categories('appearance');
 const agentUnavailable: Internal.Ai.AgentUnavailableReason | undefined = ai.agent.status().reason;
 // @ts-expect-error reason is one of the documented codes.
 const agentUnknownReason: Internal.Ai.AgentLinkStatus = { state: 'detached', queuedCount: 0, reason: 'UNKNOWN' };
+// camera: 3-Prism Camera (AutoJs6 6.8.1); the discovery calls in the synchronous, Promise and callback forms.
+const cameraAvailable: boolean = camera.isAvailable();
+const cameraListPromise: Promise<Internal.Camera.CameraInfo[]> = camera.list<Promise<Internal.Camera.CameraInfo[]>>();
+camera.capabilities((value, error) => { if (error) console.log(error.code, error.details.holder); else console.log(value?.cameraCount); });
+const cameraSession: Internal.Camera.Session = $camera.open({ resolution: '1280x720' })
+    .analyze((img, meta) => { const kept = img.clone(); kept.recycle(); console.log(meta.seq, meta.dropped); })
+    .on('close', reason => console.log(reason));
+// @ts-expect-error facing is 'back' or 'front'.
+camera.open({ facing: 'side' });

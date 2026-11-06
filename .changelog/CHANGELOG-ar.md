@@ -19,6 +19,7 @@
 
 * `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `ميزة` الخاصية الاختيارية reason في AgentLinkStatus الذي تعيده ai.agent.status (AutoJs6 6.8.1), وتوضح سبب تعذر إنشاء الاتصال عندما تكون قيمة errorCode هي `'PLUGIN_UNAVAILABLE'`; تتضمن النوع AgentUnavailableReason
+* `ميزة` تعريفات الوحدة العامة camera / $camera (AutoJs6 6.8.1, تتطلب الإضافة 3-Prism Camera): دوال الوحدة, والجلسة CameraSession, والخيارات, وبيانات الإطارات الوصفية و CameraError; صورة استدعاء الإطار صالحة فقط أثناء تنفيذ الاستدعاء, ولحفظها استدع clone; تعلن isAvailable و capabilities و list و requestPermission صيغة الاستدعاء وصيغة Promise لخيط الواجهة; ومزامنة تعريفات camera في Node.js / Bun
 
 # v4.87.0
 
