@@ -59,3 +59,25 @@ speech.listen({ source: 'external', sampleRate: 44100 });
 speech.wake('hello', { thenListen: { source: 'external' } });
 // @ts-expect-error The voice activity result carries no model id.
 speech.detectVoice('./voice.wav').modelId;
+const speechLease: Internal.Speech.Lease = speech.prepare({ kind: 'kws' });
+speech.prepareAsync({ model: 'asr.zh', language: 'zh' }).then(lease => lease.loadMillis + lease.leaseId.length);
+const speechReleased: boolean = speech.release(speechLease.leaseId);
+const speechRemaining: number = speech.release();
+speech.listen({ keepLoaded: 30 }).on('ready', event => event.leaseId ?? event.sessionId);
+speech.wake('hello', { background: true, keepLoaded: true })
+    .on('paused', event => event.reason === 'listen' || event.reason === 'plugin')
+    .on('resumed', event => event.reason === 'wake');
+const speechResidentConfig: Internal.Speech.ResidentConfig = speech.resident.set(['hello macaw', { keyword: 'open memo', action: 'script', script: './memo.js', arguments: 'quick' }]);
+speech.resident.set({ rules: speech.resident.get().rules });
+const speechResidentRestart: boolean = speech.resident.enable().restartNeeded || speech.resident.disable().started;
+const speechResidentEnabled: boolean = speech.resident.enabled;
+speech.resident.on('hit', hit => hit.action === 'broadcast' && hit.timeMillis > 0 && hit.matchedText);
+speech.resident.off('hit');
+const speechV3Feature: Internal.Speech.Feature = 'speechBackgroundWake';
+const speechV3Code: Internal.Speech.ErrorCode = 'LEASE_NOT_FOUND';
+// @ts-expect-error keepLoaded belongs to the top level, not to a dictation round.
+speech.wake('hello', { thenListen: { keepLoaded: true } });
+// @ts-expect-error Synthesis is not prepared.
+speech.prepare({ kind: 'tts' });
+// @ts-expect-error The switch has no enabled field.
+speech.resident.enable().enabled;

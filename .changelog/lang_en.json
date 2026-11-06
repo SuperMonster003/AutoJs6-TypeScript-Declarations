@@ -32,6 +32,10 @@
         {
           "category": "feature",
           "text": "Declarations of the global module camera / $camera (AutoJs6 6.8.1, needs the 3-Prism Camera plugin): module methods, the CameraSession, options, frame metadata and CameraError; the image of a frame callback is valid only while the callback runs, call clone to keep it; isAvailable, capabilities, list and requestPermission declare both the callback form and the Promise form of the UI thread; the Node.js / Bun camera declarations are synced"
+        },
+        {
+          "category": "feature",
+          "text": "speech declarations add the new API of 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): engine preloading with prepare, prepareAsync and release, the keepLoaded option of listen / wake, the background option of wake (the session pauses for other microphone sessions) with the paused / resumed events, the resident wake word speech.resident (get, set, enable, disable, enabled, on, off), and the error codes FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE and LEASE_NOT_FOUND"
         }
       ]
     },

@@ -32,6 +32,10 @@
         {
           "category": "feature",
           "text": "전역 모듈 camera / $camera 선언 (AutoJs6 6.8.1, 3-Prism Camera 플러그인 필요): 모듈 메서드, CameraSession 세션, 옵션, 프레임 메타데이터와 CameraError; 프레임 콜백의 이미지는 콜백이 실행되는 동안에만 유효하며 보관하려면 clone을 호출; isAvailable, capabilities, list와 requestPermission은 콜백 형식과 UI 스레드의 Promise 형식을 모두 선언; Node.js / Bun의 camera 선언 동기화"
+        },
+        {
+          "category": "feature",
+          "text": "speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND"
         }
       ]
     },

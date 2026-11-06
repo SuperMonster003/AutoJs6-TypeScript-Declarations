@@ -185,6 +185,7 @@ npm update @sm003/autojs6-dts
 * `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `ميزة` الخاصية الاختيارية reason في AgentLinkStatus الذي تعيده ai.agent.status (AutoJs6 6.8.1), وتوضح سبب تعذر إنشاء الاتصال عندما تكون قيمة errorCode هي `'PLUGIN_UNAVAILABLE'`; تتضمن النوع AgentUnavailableReason
 * `ميزة` تعريفات الوحدة العامة camera / $camera (AutoJs6 6.8.1, تتطلب الإضافة 3-Prism Camera): دوال الوحدة, والجلسة CameraSession, والخيارات, وبيانات الإطارات الوصفية و CameraError; صورة استدعاء الإطار صالحة فقط أثناء تنفيذ الاستدعاء, ولحفظها استدع clone; تعلن isAvailable و capabilities و list و requestPermission صيغة الاستدعاء وصيغة Promise لخيط الواجهة; ومزامنة تعريفات camera في Node.js / Bun
+* `ميزة` تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.6.0 (AutoJs6 6.8.1): التحميل المسبق للمحرك عبر prepare و prepareAsync و release, والخيار keepLoaded لـ listen / wake, والخيار background لـ wake (تتوقف الجلسة مؤقتا لصالح جلسات الميكروفون الأخرى) مع الحدثين paused / resumed, وكلمة التنبيه المقيمة speech.resident (get و set و enable و disable و enabled و on و off), ورموز الخطأ FEATURE_UNAVAILABLE و RESIDENT_UNAVAILABLE و LEASE_NOT_FOUND
 
 ### v4.87.0
 

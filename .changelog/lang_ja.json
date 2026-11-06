@@ -32,6 +32,10 @@
         {
           "category": "feature",
           "text": "グローバルモジュール camera / $camera の宣言 (AutoJs6 6.8.1, 3-Prism Camera プラグインが必要): モジュールメソッド, CameraSession セッション, オプション, フレームのメタデータと CameraError; フレームコールバックの画像はコールバックの実行中だけ有効で, 保持するには clone を呼び出します; isAvailable, capabilities, list と requestPermission はコールバック形式と UI スレッドの Promise 形式の両方を宣言; Node.js / Bun の camera 宣言を同期"
+        },
+        {
+          "category": "feature",
+          "text": "speech の宣言に 3-Macaw Speech 1.6.0 の新 API を追加 (AutoJs6 6.8.1): エンジンの事前読み込み prepare, prepareAsync, release, listen / wake の keepLoaded オプション, wake の background オプション (ほかのマイクセッションが来ると一時停止して譲る) と paused / resumed イベント, 常駐ウェイクワード speech.resident (get, set, enable, disable, enabled, on, off), エラーコード FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND"
         }
       ]
     },
