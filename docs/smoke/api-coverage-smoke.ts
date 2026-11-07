@@ -214,3 +214,27 @@ const cameraSession: Internal.Camera.Session = $camera.open({ resolution: '1280x
     .on('close', reason => console.log(reason));
 // @ts-expect-error facing is 'back' or 'front'.
 camera.open({ facing: 'side' });
+// alarms: 3-Chime Alarm (AutoJs6 6.8.1); snapshots with methods, typed events, alarms.system.
+const alarmsAvailable: boolean = alarms.isAvailable();
+const weekdayAlarm: Internal.Alarms.Alarm = alarms.add({ time: '07:30', repeat: [1, 2, 3, 4, 5], label: 'wake', snooze: { minutes: 9, max: 3 }, vibrate: [0, 500, 500, 500] });
+const lastFriday: number[] = $alarms.preview({ time: '18:00', repeat: 'FREQ=MONTHLY;BYDAY=-1FR' }, 3);
+const shiftAlarm: Internal.Alarms.Alarm = alarms.add({ time: { hour: 6, minute: 10 }, date: '2026-11-04', repeat: { freq: 'daily', interval: 3 }, tag: 'shift' });
+const patchedAlarm: Internal.Alarms.Alarm = weekdayAlarm.update({ label: null, sound: { volume: 0.5 } }).disable();
+const alarmBinding: Internal.Alarms.Binding = weekdayAlarm.bind('./after-wake.js', { events: ['dismiss', 'change'] });
+const userAlarms: Internal.Alarms.Alarm[] = alarms.list({ source: ['user', 'intent'], enabled: true, label: /wake/ });
+const alarmSubscription: Internal.Alarms.Subscription = alarms.on('ring', e => console.log(e.snoozeCount, e.occurrence));
+alarms.once('change', e => console.log(e.action, e.source));
+alarmSubscription.off();
+alarms.off('ring');
+const alarmEvent: Internal.Alarms.AlarmEvent | null = alarms.currentEvent();
+if (alarmEvent !== null && alarmEvent.type === 'dismiss') console.log(alarmEvent.by, alarmEvent.scheduledAt);
+const nextSystemAlarm: Internal.Alarms.System.NextAlarm | null = alarms.system.next();
+alarms.system.setAlarm({ hour: 6, minute: 50, days: [1, 2, 3, 4, 5], package: 'com.android.deskclock' });
+alarms.system.dismissAlarm({ mode: 'label', label: 'wake' });
+const alarmHandlers: string[] = alarms.system.handlers('dismissAlarm');
+const defaultRingtone: Internal.Alarms.Ringtone | null = alarms.ringtones.getDefault();
+try { alarms.snooze(null, 5); } catch (e) { if (e instanceof alarms.AlarmError) console.log(e.code, e.hint); }
+// @ts-expect-error a ring event has no action.
+alarms.on('ring', e => console.log(e.action));
+// @ts-expect-error mode is one of the four search modes.
+alarms.system.dismissAlarm({ mode: 'first' });

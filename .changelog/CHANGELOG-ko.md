@@ -20,6 +20,7 @@
 * `기능` settings.categories 및 settings.export 플러그인 분류 선언 (AutoJs6 6.8.1): 분류 목록에 발견된 공식 플러그인을 포함하며 kind는 `'plugin'`이고 label, available, reason 포함, export는 플러그인 분류 id를 받고 skipped 사유에 `'unavailable'` 추가; Settings.PluginCategoryId, Settings.PluginUnavailableReason 타입 추가
 * `기능` ai.agent.status가 반환하는 AgentLinkStatus의 선택 속성 reason (AutoJs6 6.8.1), errorCode가 `'PLUGIN_UNAVAILABLE'`일 때 연결하지 못한 이유를 나타냄; AgentUnavailableReason 타입 포함
 * `기능` 전역 모듈 camera / $camera 선언 (AutoJs6 6.8.1, 3-Prism Camera 플러그인 필요): 모듈 메서드, CameraSession 세션, 옵션, 프레임 메타데이터와 CameraError; 프레임 콜백의 이미지는 콜백이 실행되는 동안에만 유효하며 보관하려면 clone을 호출; isAvailable, capabilities, list와 requestPermission은 콜백 형식과 UI 스레드의 Promise 형식을 모두 선언; Node.js / Bun의 camera 선언 동기화
+* `기능` 전역 모듈 alarms / $alarms 선언 (AutoJs6 6.8.1, 3-Chime Alarm 플러그인 필요, Rhino 전용): 알람의 추가, 조회, 변경과 삭제, 메서드가 있는 알람 스냅숏, 옵션 (반복 규칙의 RRULE 문자열, 요일 배열과 구조화 형식, 벨소리, 진동, 음성 읽기와 다시 알림), patch에서 null은 옵션 해제, 이벤트 이름으로 타입이 정해지는 이벤트 (on / once 콜백 인수, currentEvent와 engines.myEngine().execArgv.alarm), 등록 스크립트, alarms.ringtones, 플러그인이 필요 없는 alarms.system, 기능과 한도 값, hint가 있는 AlarmError
 * `기능` speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
 
 # v4.87.0

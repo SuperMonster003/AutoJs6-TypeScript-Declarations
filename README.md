@@ -185,6 +185,7 @@ npm update @sm003/autojs6-dts
 * `新增` settings.categories 与 settings.export 的插件分类声明 (AutoJs6 6.8.1): 分类列表包含已发现的官方插件, kind 为 `'plugin'` 并带 label, available 与 reason, export 接受插件分类 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 类型
 * `新增` ai.agent.status 返回的 AgentLinkStatus 增加可选属性 reason (AutoJs6 6.8.1), 在 errorCode 为 `'PLUGIN_UNAVAILABLE'` 时说明连接未能建立的原因; 含 AgentUnavailableReason 类型
 * `新增` 全局模块 camera / $camera 的声明 (AutoJs6 6.8.1, 需要 3-Prism Camera 插件): 模块方法, CameraSession 会话, 选项, 帧元数据与 CameraError; 帧回调中的图像只在回调期间有效, 需要保留时调用 clone; isAvailable, capabilities, list 与 requestPermission 同时声明回调形式与 UI 线程的 Promise 形式; 同步 Node.js / Bun 的 camera 声明
+* `新增` 全局模块 alarms / $alarms 的声明 (AutoJs6 6.8.1, 需要 3-Chime Alarm 插件, 仅 Rhino): 闹钟的新建, 查询, 修改与删除, 带方法的闹钟快照, 选项 (重复规则的 RRULE 字符串, 星期数组与结构化写法, 铃声, 振动, 朗读与贪睡), patch 中 null 清除选项, 按事件名区分类型的事件 (on / once 的回调参数, currentEvent 与 engines.myEngine().execArgv.alarm), 登记脚本, alarms.ringtones, 不需要插件的 alarms.system, 能力与限制值, 以及带 hint 的 AlarmError
 * `新增` speech 声明补全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎预热 prepare, prepareAsync 与 release, listen / wake 的 keepLoaded 选项, wake 的 background 选项 (其他麦克风会话到来时暂停让出) 与 paused / resumed 事件, 常驻唤醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及错误码 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 与 LEASE_NOT_FOUND
 
 ### v4.87.0

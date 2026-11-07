@@ -35,6 +35,10 @@
         },
         {
           "category": "feature",
+          "text": "Déclarations du module global alarms / $alarms (AutoJs6 6.8.1, nécessite le plugin 3-Chime Alarm, Rhino uniquement): création, consultation, modification et suppression des alarmes, instantanés d'alarme avec méthodes, options (règles de répétition en chaîne RRULE, tableau de jours ou forme structurée, sonnerie, vibration, lecture vocale et répétition), null pour effacer une option dans un patch, événements typés selon leur nom (argument des écouteurs de on / once, currentEvent et engines.myEngine().execArgv.alarm), scripts liés, alarms.ringtones, alarms.system, qui ne demande aucun plugin, capacités et limites, et AlarmError avec son hint"
+        },
+        {
+          "category": "feature",
           "text": "les déclarations de speech ajoutent la nouvelle API de 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): le préchargement du moteur avec prepare, prepareAsync et release, l'option keepLoaded de listen / wake, l'option background de wake (la session se met en pause pour les autres sessions du microphone) avec les événements paused / resumed, le mot d'activation résident speech.resident (get, set, enable, disable, enabled, on, off) et les codes d'erreur FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE et LEASE_NOT_FOUND"
         }
       ]

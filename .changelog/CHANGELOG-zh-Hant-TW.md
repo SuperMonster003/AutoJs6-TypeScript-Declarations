@@ -20,6 +20,7 @@
 * `新增` settings.categories 與 settings.export 的外掛分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方外掛, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受外掛分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 型別
 * `新增` ai.agent.status 回傳的 AgentLinkStatus 增加選用屬性 reason (AutoJs6 6.8.1), 在 errorCode 為 `'PLUGIN_UNAVAILABLE'` 時說明連線未能建立的原因; 含 AgentUnavailableReason 型別
 * `新增` 全域模組 camera / $camera 的宣告 (AutoJs6 6.8.1, 需要 3-Prism Camera 外掛): 模組方法, CameraSession 工作階段, 選項, 影格中繼資料與 CameraError; 影格回呼中的影像只在回呼期間有效, 需要保留時呼叫 clone; isAvailable, capabilities, list 與 requestPermission 同時宣告回呼形式與 UI 執行緒的 Promise 形式; 同步 Node.js / Bun 的 camera 宣告
+* `新增` 全域性模組 alarms / $alarms 的宣告 (AutoJs6 6.8.1, 需要 3-Chime Alarm 外掛, 僅 Rhino): 鬧鐘的新增, 查詢, 修改與刪除, 帶方法的鬧鐘快照, 選項 (重複規則的 RRULE 字串, 星期陣列與結構化寫法, 鈴聲, 震動, 朗讀與貪睡), patch 中 null 清除選項, 按事件名稱區分型別的事件 (on / once 的回呼參數, currentEvent 與 engines.myEngine().execArgv.alarm), 登記指令碼, alarms.ringtones, 不需要外掛的 alarms.system, 能力與限制值, 以及帶 hint 的 AlarmError
 * `新增` speech 宣告補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預先載入 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風工作階段到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND
 
 # v4.87.0

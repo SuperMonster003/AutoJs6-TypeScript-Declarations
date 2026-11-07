@@ -35,6 +35,10 @@
         },
         {
           "category": "feature",
+          "text": "全域性模組 alarms / $alarms 的宣告 (AutoJs6 6.8.1, 需要 3-Chime Alarm 外掛, 僅 Rhino): 鬧鐘的新增, 查詢, 修改與刪除, 帶方法的鬧鐘快照, 選項 (重複規則的 RRULE 字串, 星期陣列與結構化寫法, 鈴聲, 震動, 朗讀與貪睡), patch 中 null 清除選項, 按事件名稱區分型別的事件 (on / once 的回呼參數, currentEvent 與 engines.myEngine().execArgv.alarm), 登記指令碼, alarms.ringtones, 不需要外掛的 alarms.system, 能力與限制值, 以及帶 hint 的 AlarmError"
+        },
+        {
+          "category": "feature",
           "text": "speech 宣告補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預先載入 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風工作階段到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND"
         }
       ]

@@ -35,6 +35,10 @@
         },
         {
           "category": "feature",
+          "text": "全局模块 alarms / $alarms 的声明 (AutoJs6 6.8.1, 需要 3-Chime Alarm 插件, 仅 Rhino): 闹钟的新建, 查询, 修改与删除, 带方法的闹钟快照, 选项 (重复规则的 RRULE 字符串, 星期数组与结构化写法, 铃声, 振动, 朗读与贪睡), patch 中 null 清除选项, 按事件名区分类型的事件 (on / once 的回调参数, currentEvent 与 engines.myEngine().execArgv.alarm), 登记脚本, alarms.ringtones, 不需要插件的 alarms.system, 能力与限制值, 以及带 hint 的 AlarmError"
+        },
+        {
+          "category": "feature",
           "text": "speech 声明补全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎预热 prepare, prepareAsync 与 release, listen / wake 的 keepLoaded 选项, wake 的 background 选项 (其他麦克风会话到来时暂停让出) 与 paused / resumed 事件, 常驻唤醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及错误码 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 与 LEASE_NOT_FOUND"
         }
       ]
