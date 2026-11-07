@@ -39,6 +39,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the global modules video / $video and audio / $audio (AutoJs6 6.8.1, Rhino only): AutoJs6's own screen and sound recording (the recording handle, the stop callback and its result), and the media processing that needs the 3-Slate Studio plugin: media info, trimming, concatenation, speed changes, transforms, overlays, frame extraction, thumbnails, GIF conversion, extracting and removing the audio track, transcoding, multi-track timeline composition, burning in, reading and writing subtitles, mixing, volume and format conversion, the Async form of each method, the onProgress callback, the shared task queries and the MediaStudioError codes; the options share one source with the option definitions of the plugin, and npm test compares the method and option names of both sides item by item, failing when one side changes and the other does not follow; the Node.js / Bun video / audio declarations are synced (fixing where they differed from the plugin)"
+        },
+        {
+          "category": "feature",
           "text": "speech declarations add the new API of 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): engine preloading with prepare, prepareAsync and release, the keepLoaded option of listen / wake, the background option of wake (the session pauses for other microphone sessions) with the paused / resumed events, the resident wake word speech.resident (get, set, enable, disable, enabled, on, off), and the error codes FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE and LEASE_NOT_FOUND"
         }
       ]

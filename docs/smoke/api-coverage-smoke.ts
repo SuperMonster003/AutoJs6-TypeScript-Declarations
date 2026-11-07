@@ -238,3 +238,47 @@ try { alarms.snooze(null, 5); } catch (e) { if (e instanceof alarms.AlarmError) 
 alarms.on('ring', e => console.log(e.action));
 // @ts-expect-error mode is one of the four search modes.
 alarms.system.dismissAlarm({ mode: 'first' });
+// video / audio: 3-Slate Studio (AutoJs6 6.8.1); host recordings, plugin processing in both argument orders, the timeline.
+const studioAvailable: boolean = video.isAvailable() && audio.isAvailable();
+const studioOps: string[] = $video.version().ops;
+const screenRecording: Internal.Video.ScreenRecording = video.record(null, { audio: 'mic', maxDuration: 10000, onStop: info => console.log(info.reason, info.path) });
+const screenFrame: ImageWrapper = screenRecording.capture();
+screenFrame.recycle();
+const screenSaved: Internal.Video.ScreenRecordingResult = screenRecording.stop();
+const voiceRecording: Internal.Audio.AudioRecording = audio.record({ source: 'playback', format: 'wav', channels: 2 }, '/sdcard/Music/a.wav');
+const voiceStatus: Internal.Audio.AudioRecordingStatus = voiceRecording.status();
+console.log(voiceStatus.recordedMillis, voiceRecording.cancel());
+const trimmed: Internal.MediaStudio.Result = video.trim(screenSaved.path, { start: 0, end: 5000, onProgress: p => console.log(p.stage, p.percent) });
+const trimmedElsewhere: Internal.MediaStudio.Result = video.trim('/sdcard/Movies/a.mp4', '/sdcard/Movies/b.mp4', { duration: 3000 });
+const transcoded: Promise<Internal.MediaStudio.Result> = video.transcodeAsync('/sdcard/Movies/a.mp4', { codec: 'h265', height: 720, audio: { channels: 1 } });
+const stamped: Internal.MediaStudio.Result = video.overlay('/sdcard/Movies/a.mp4', [{ type: 'text', text: 'AutoJs6', y: '8%', fontSize: 48, anchor: 'top' }, { type: 'image', src: '/sdcard/logo.png', scale: 0.3, x: '90%' }], null, { bitRate: 4000000 });
+const framePaths: string[] = video.frames('/sdcard/Movies/a.mp4', { every: 1000, count: 10, format: 'jpg', quality: 80 });
+const stillFrame: ImageWrapper = video.frame('/sdcard/Movies/a.mp4', 1500, { width: 640 });
+stillFrame.recycle();
+const gif: Internal.MediaStudio.Result = video.toGif('/sdcard/Movies/a.mp4', { fps: 10, width: 480, loop: true, dither: true });
+const composed: Internal.MediaStudio.Result = video.compose({
+    width: 1080, height: 1920, frameRate: 30,
+    video: [{ clips: [{ src: '/sdcard/Movies/a.mp4', end: 8000, transform: { rotate: 90, flip: 'both' } }, { src: '/sdcard/Movies/b.mp4', start: 2000, transition: { type: 'slide', duration: 500, direction: 'up' } }] }],
+    audio: [{ clips: [{ src: '/sdcard/Music/bgm.m4a', volume: 0.4, fadeIn: 1000, fadeOut: 2000 }] }],
+    overlays: [{ type: 'text', text: 'Hello', from: 1000, to: 4000 }],
+    subtitles: { cues: [{ start: 0, end: 1500, text: 'Hi' }], style: { align: 'bottom', marginV: '8%' } },
+}, null, { codec: 'h264' });
+const burnt: Internal.MediaStudio.Result = video.burnSubtitles('/sdcard/Movies/a.mp4', '/sdcard/Movies/a.srt', { fontSize: 40, background: '#80000000', codec: 'h265' });
+const cues: Internal.MediaStudio.SubtitleCue[] = video.subtitles.parse('/sdcard/Movies/a.ass');
+video.subtitles.writeAsync('/sdcard/Movies/a.srt', cues, 'srt').then(r => console.log(r.path));
+const mixed: Internal.MediaStudio.Result = audio.mix(['/sdcard/Music/a.m4a', { src: '/sdcard/Music/b.m4a', volume: 0.5, at: 1000 }], { format: 'flac' });
+const louder: Internal.MediaStudio.Result = audio.volume('/sdcard/Music/a.m4a', { normalize: -3, fadeIn: 500 });
+const converted: Internal.MediaStudio.Result = audio.convert('/sdcard/Music/a.wav', { format: 'ogg', sampleRate: 48000 });
+const audioInfo: Internal.MediaStudio.MediaInfo = audio.probe(converted.path);
+console.log(audioInfo.sampleRate, audioInfo.tracks.length, video.tasks().map(t => t.state), audio.cancelAll());
+try { video.removeAudio('/sdcard/Movies/a.mp4'); } catch (e) { if (e instanceof video.MediaStudioError) console.log(e.code, e.taskId); }
+// @ts-expect-error flip is none, horizontal, vertical or both.
+video.transform('/sdcard/Movies/a.mp4', { flip: 'diagonal' });
+// @ts-expect-error dither is a boolean.
+video.toGif('/sdcard/Movies/a.mp4', { dither: 'floyd' });
+// @ts-expect-error frames writes png or jpg.
+video.frames('/sdcard/Movies/a.mp4', { at: 0, format: 'webp' });
+// @ts-expect-error frame takes width only, the height follows.
+video.frame('/sdcard/Movies/a.mp4', 0, { height: 360 });
+// @ts-expect-error a transition type is one of the seven.
+video.compose({ video: [{ clips: [{ src: '/a.mp4' }, { src: '/b.mp4', transition: { type: 'spin' } }] }] });

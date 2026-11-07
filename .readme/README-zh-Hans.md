@@ -186,6 +186,7 @@ npm update @sm003/autojs6-dts
 * `新增` ai.agent.status 返回的 AgentLinkStatus 增加可选属性 reason (AutoJs6 6.8.1), 在 errorCode 为 `'PLUGIN_UNAVAILABLE'` 时说明连接未能建立的原因; 含 AgentUnavailableReason 类型
 * `新增` 全局模块 camera / $camera 的声明 (AutoJs6 6.8.1, 需要 3-Prism Camera 插件): 模块方法, CameraSession 会话, 选项, 帧元数据与 CameraError; 帧回调中的图像只在回调期间有效, 需要保留时调用 clone; isAvailable, capabilities, list 与 requestPermission 同时声明回调形式与 UI 线程的 Promise 形式; 同步 Node.js / Bun 的 camera 声明
 * `新增` 全局模块 alarms / $alarms 的声明 (AutoJs6 6.8.1, 需要 3-Chime Alarm 插件, 仅 Rhino): 闹钟的新建, 查询, 修改与删除, 带方法的闹钟快照, 选项 (重复规则的 RRULE 字符串, 星期数组与结构化写法, 铃声, 振动, 朗读与贪睡), patch 中 null 清除选项, 按事件名区分类型的事件 (on / once 的回调参数, currentEvent 与 engines.myEngine().execArgv.alarm), 登记脚本, alarms.ringtones, 不需要插件的 alarms.system, 能力与限制值, 以及带 hint 的 AlarmError
+* `新增` 全局模块 video / $video 与 audio / $audio 的声明 (AutoJs6 6.8.1, 仅 Rhino): AutoJs6 自带的录屏与录音 (录制句柄, 停止回调与结果), 以及需要 3-Slate Studio 插件的媒体加工: 媒体信息, 裁剪, 拼接, 变速, 变换, 叠加, 抽帧, 缩略图, 转 GIF, 提取与去除音轨, 转码, 多轨时间线合成, 字幕烧录与读写, 混音, 音量与格式转换, 各方法的 Async 形态, onProgress 进度回调, 共用的任务查询与 MediaStudioError 错误码; 选项与插件的选项定义同源, npm test 逐项比对两边的方法名与选项名, 任一边改动而另一边未跟上即失败; 同步 Node.js / Bun 的 video / audio 声明 (修正此前与插件不一致之处)
 * `新增` speech 声明补全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎预热 prepare, prepareAsync 与 release, listen / wake 的 keepLoaded 选项, wake 的 background 选项 (其他麦克风会话到来时暂停让出) 与 paused / resumed 事件, 常驻唤醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及错误码 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 与 LEASE_NOT_FOUND
 
 ### v4.87.0
