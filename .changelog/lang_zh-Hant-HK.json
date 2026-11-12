@@ -44,6 +44,10 @@
         {
           "category": "feature",
           "text": "speech 聲明補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預熱 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風會話到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND"
+        },
+        {
+          "category": "feature",
+          "text": "images.getScreenCaptureOptions 返回的 ScreenCapturer.Options 增加 isShared (也可讀作 shared 屬性) 與 participants (AutoJs6 6.8.1), 分別表示屏幕捕獲會話是否由多個參與者共享及參與者數量; stopScreenCapture 說明共享會話在最後一個參與者退出後才釋放"
         }
       ]
     },

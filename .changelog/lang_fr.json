@@ -44,6 +44,10 @@
         {
           "category": "feature",
           "text": "les déclarations de speech ajoutent la nouvelle API de 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): le préchargement du moteur avec prepare, prepareAsync et release, l'option keepLoaded de listen / wake, l'option background de wake (la session se met en pause pour les autres sessions du microphone) avec les événements paused / resumed, le mot d'activation résident speech.resident (get, set, enable, disable, enabled, on, off) et les codes d'erreur FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE et LEASE_NOT_FOUND"
+        },
+        {
+          "category": "feature",
+          "text": "ScreenCapturer.Options renvoyé par images.getScreenCaptureOptions gagne isShared (lisible aussi comme propriété shared) et participants (AutoJs6 6.8.1), qui indiquent si plusieurs participants partagent la session de capture d'écran et combien de participants elle compte; stopScreenCapture précise qu'une session partagée n'est libérée qu'après le départ de son dernier participant"
         }
       ]
     },

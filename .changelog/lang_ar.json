@@ -44,6 +44,10 @@
         {
           "category": "feature",
           "text": "تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.6.0 (AutoJs6 6.8.1): التحميل المسبق للمحرك عبر prepare و prepareAsync و release, والخيار keepLoaded لـ listen / wake, والخيار background لـ wake (تتوقف الجلسة مؤقتا لصالح جلسات الميكروفون الأخرى) مع الحدثين paused / resumed, وكلمة التنبيه المقيمة speech.resident (get و set و enable و disable و enabled و on و off), ورموز الخطأ FEATURE_UNAVAILABLE و RESIDENT_UNAVAILABLE و LEASE_NOT_FOUND"
+        },
+        {
+          "category": "feature",
+          "text": "أضيف إلى ScreenCapturer.Options الذي تعيده images.getScreenCaptureOptions كل من isShared (ويمكن قراءتها أيضا كخاصية shared) و participants (AutoJs6 6.8.1), وتبينان ما إذا كان عدة مشاركين يتشاركون جلسة التقاط الشاشة وعدد المشاركين فيها; ويوضح وصف stopScreenCapture أن الجلسة المشتركة لا تحرر إلا بعد مغادرة آخر مشارك"
         }
       ]
     },

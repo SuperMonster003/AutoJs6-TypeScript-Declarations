@@ -44,6 +44,10 @@
         {
           "category": "feature",
           "text": "объявления speech добавляют новый API 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): предварительную загрузку движка prepare, prepareAsync и release, параметр keepLoaded у listen / wake, параметр background у wake (сеанс приостанавливается ради других сеансов микрофона) с событиями paused / resumed, постоянное слово активации speech.resident (get, set, enable, disable, enabled, on, off) и коды ошибок FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE и LEASE_NOT_FOUND"
+        },
+        {
+          "category": "feature",
+          "text": "ScreenCapturer.Options, возвращаемый images.getScreenCaptureOptions, получил isShared (читается и как свойство shared) и participants (AutoJs6 6.8.1): используют ли сеанс захвата экрана несколько участников и сколько их; в описании stopScreenCapture сказано, что общий сеанс освобождается только после выхода последнего участника"
         }
       ]
     },

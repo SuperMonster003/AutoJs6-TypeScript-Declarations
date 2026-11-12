@@ -44,6 +44,10 @@
         {
           "category": "feature",
           "text": "speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND"
+        },
+        {
+          "category": "feature",
+          "text": "images.getScreenCaptureOptions 가 반환하는 ScreenCapturer.Options 에 isShared (shared 속성으로도 읽을 수 있음) 와 participants 추가 (AutoJs6 6.8.1), 여러 참여자가 화면 캡처 세션을 공유하는지와 참여자 수를 나타냄; stopScreenCapture 에 공유 세션은 마지막 참여자가 나간 뒤에 해제된다는 설명 추가"
         }
       ]
     },

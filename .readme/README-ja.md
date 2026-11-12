@@ -188,6 +188,7 @@ npm update @sm003/autojs6-dts
 * `機能` グローバルモジュール alarms / $alarms の宣言 (AutoJs6 6.8.1, 3-Chime Alarm プラグインが必要, Rhino のみ): アラームの作成, 取得, 変更と削除, メソッド付きのアラームスナップショット, オプション (繰り返しルールの RRULE 文字列, 曜日配列と構造化形式, 着信音, バイブレーション, 読み上げとスヌーズ), patch で null を指定するとオプションを解除, イベント名で型が決まるイベント (on / once のコールバック引数, currentEvent と engines.myEngine().execArgv.alarm), 登録スクリプト, alarms.ringtones, プラグイン不要の alarms.system, 機能と制限値, hint 付きの AlarmError
 * `機能` グローバルモジュール video / $video と audio / $audio の宣言 (AutoJs6 6.8.1, Rhino のみ): AutoJs6 自体の画面録画と録音 (録画ハンドル, 停止コールバックと結果), および 3-Slate Studio プラグインが必要なメディア加工: メディア情報, トリミング, 結合, 速度変更, 変形, オーバーレイ, フレーム抽出, サムネイル, GIF 変換, 音声トラックの抽出と削除, トランスコード, マルチトラックのタイムライン合成, 字幕の焼き込みと読み書き, ミックス, 音量と形式変換, 各メソッドの Async 形式, 進捗コールバック onProgress, 共通のタスク照会と MediaStudioError のエラーコード; オプションはプラグインのオプション定義と同じソースに基づき, npm test が両側のメソッド名とオプション名を項目ごとに照合し, 片側だけが変わると失敗する; Node.js / Bun の video / audio 宣言を同期 (プラグインとの食い違いを修正)
 * `機能` speech の宣言に 3-Macaw Speech 1.6.0 の新 API を追加 (AutoJs6 6.8.1): エンジンの事前読み込み prepare, prepareAsync, release, listen / wake の keepLoaded オプション, wake の background オプション (ほかのマイクセッションが来ると一時停止して譲る) と paused / resumed イベント, 常駐ウェイクワード speech.resident (get, set, enable, disable, enabled, on, off), エラーコード FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
+* `機能` images.getScreenCaptureOptions が返す ScreenCapturer.Options に isShared (shared プロパティとしても読める) と participants を追加 (AutoJs6 6.8.1), 画面キャプチャセッションを複数の参加者が共有しているかと参加者数を表す; stopScreenCapture に共有セッションは最後の参加者が抜けてから解放されることを記載
 
 ### v4.87.0
 
