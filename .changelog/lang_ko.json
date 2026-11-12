@@ -39,6 +39,10 @@
         },
         {
           "category": "feature",
+          "text": "alarms 선언에 3-Chime Alarm 1.1.0의 타이머 (alarms.timers)와 스톱워치 (alarms.stopwatch) 추가 (AutoJs6 6.8.1): 타이머의 시작, 조회, 일시정지, 재개, 시간 추가와 줄이기, 초기화와 취소, 메서드가 있는 타이머 스냅숏 (bind 포함), TimerOptions, 시간을 나타내는 Duration 타입 (밀리초, 또는 `'25m'`, `'1h 30m'` 같은 문자열), 스톱워치의 상태, 시작, 일시정지, 재개, 랩과 초기화 (StopwatchState와 Lap), kind가 `'timer'`인 이벤트, 한도 값 minTimerMillis, maxTimerMillis와 maxStopwatchLaps; 플러그인 1.0.x에서 호출하면 PLUGIN_INCOMPATIBLE이 발생한다는 점을 주석에 명시"
+        },
+        {
+          "category": "feature",
           "text": "전역 모듈 video / $video 및 audio / $audio 선언 (AutoJs6 6.8.1, Rhino 전용): AutoJs6 자체의 화면 녹화와 녹음 (녹화 핸들, 중지 콜백과 결과), 그리고 3-Slate Studio 플러그인이 필요한 미디어 가공: 미디어 정보, 자르기, 이어 붙이기, 속도 변경, 변형, 오버레이, 프레임 추출, 썸네일, GIF 변환, 오디오 트랙 추출과 제거, 트랜스코딩, 멀티 트랙 타임라인 합성, 자막 입히기와 읽기 / 쓰기, 믹싱, 볼륨과 형식 변환, 각 메서드의 Async 형태, 진행 콜백 onProgress, 공용 작업 조회와 MediaStudioError 오류 코드; 옵션은 플러그인의 옵션 정의와 같은 소스를 따르며 npm test가 양쪽의 메서드 이름과 옵션 이름을 항목별로 대조해 한쪽만 바뀌면 실패; Node.js / Bun의 video / audio 선언 동기화 (플러그인과 어긋나던 부분 수정)"
         },
         {

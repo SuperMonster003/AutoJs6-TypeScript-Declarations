@@ -39,6 +39,10 @@
         },
         {
           "category": "feature",
+          "text": "alarms 宣告補全 3-Chime Alarm 1.1.0 的計時器 (alarms.timers) 與秒錶 (alarms.stopwatch) (AutoJs6 6.8.1): 計時器的開始, 查詢, 暫停, 繼續, 加減時間, 重置與取消, 帶方法的計時器快照 (含 bind), TimerOptions, 時長類型 Duration (毫秒數或 `'25m'`, `'1h 30m'` 這樣的字串), 秒錶的狀態, 開始, 暫停, 繼續, 計圈與重置 (StopwatchState 與 Lap), kind 為 `'timer'` 的事件, 以及限制值 minTimerMillis, maxTimerMillis 與 maxStopwatchLaps; 註釋說明在插件 1.0.x 上調用會拋出 PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "全局模組 video / $video 與 audio / $audio 的宣告 (AutoJs6 6.8.1, 僅 Rhino): AutoJs6 內建的錄屏與錄音 (錄製句柄, 停止回呼與結果), 以及需要 3-Slate Studio 插件的媒體加工: 媒體資訊, 裁剪, 拼接, 變速, 變換, 疊加, 抽幀, 縮圖, 轉 GIF, 提取與移除音軌, 轉碼, 多軌時間線合成, 字幕燒錄與讀寫, 混音, 音量與格式轉換, 各方法的 Async 形態, onProgress 進度回呼, 共用的任務查詢與 MediaStudioError 錯誤碼; 選項與插件的選項定義同源, npm test 逐項比對兩邊的方法名稱與選項名稱, 任一邊改動而另一邊未跟上即失敗; 同步 Node.js / Bun 的 video / audio 宣告 (修正此前與插件不一致之處)"
         },
         {

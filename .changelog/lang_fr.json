@@ -39,6 +39,10 @@
         },
         {
           "category": "feature",
+          "text": "Les déclarations de alarms ajoutent les minuteurs (alarms.timers) et le chronomètre (alarms.stopwatch) de 3-Chime Alarm 1.1.0 (AutoJs6 6.8.1): démarrer, consulter, mettre en pause, reprendre, ajouter ou retirer du temps, réinitialiser et annuler un minuteur, instantanés de minuteur avec méthodes (bind compris), TimerOptions, le type Duration (millisecondes ou chaîne comme `'25m'` ou `'1h 30m'`), état, démarrage, pause, reprise, tours et réinitialisation du chronomètre (StopwatchState et Lap), événements de kind `'timer'`, et les limites minTimerMillis, maxTimerMillis et maxStopwatchLaps; les commentaires précisent qu'un appel avec le plugin 1.0.x lève PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "Déclarations des modules globaux video / $video et audio / $audio (AutoJs6 6.8.1, Rhino uniquement): l'enregistrement de l'écran et du son propre à AutoJs6 (le handle d'enregistrement, le rappel d'arrêt et son résultat), et les traitements média qui nécessitent le plugin 3-Slate Studio: informations média, découpage, concaténation, changement de vitesse, transformations, incrustations, extraction d'images, miniatures, conversion en GIF, extraction et suppression de la piste audio, transcodage, composition d'une timeline multipiste, incrustation, lecture et écriture de sous-titres, mixage, volume et conversion de format, la forme Async de chaque méthode, le rappel onProgress, les requêtes de tâches communes et les codes de MediaStudioError; les options partagent une même source avec les définitions d'options du plugin, et npm test compare point par point les noms de méthodes et d'options des deux côtés, en échouant quand un côté change sans que l'autre suive; les déclarations video / audio de Node.js / Bun sont synchronisées (en corrigeant leurs écarts avec le plugin)"
         },
         {

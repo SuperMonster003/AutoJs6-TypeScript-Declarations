@@ -238,6 +238,26 @@ try { alarms.snooze(null, 5); } catch (e) { if (e instanceof alarms.AlarmError) 
 alarms.on('ring', e => console.log(e.action));
 // @ts-expect-error mode is one of the four search modes.
 alarms.system.dismissAlarm({ mode: 'first' });
+// alarms.timers / alarms.stopwatch: 3-Chime Alarm 1.1.0 (AutoJs6 6.8.1); durations as milliseconds or '25m'.
+const teaTimer: Internal.Alarms.Timer = alarms.timers.start('25m', { label: 'tea', vibrate: [0, 300], autoSilenceMinutes: 3 });
+const shorterTimer: Internal.Alarms.Timer = teaTimer.addTime(-30000).pause();
+const movedTimer: Internal.Alarms.Timer = alarms.timers.addTime(shorterTimer.id, '1m');
+const timerEnd: number | null = alarms.timers.resume(movedTimer.id).endsAt;
+const knownTimer: Internal.Alarms.Timer | null = alarms.timers.get(teaTimer.id);
+const timerStates: Internal.Alarms.TimerState[] = alarms.timers.list().map(t => t.state);
+const timerBinding: Internal.Alarms.Binding = teaTimer.bind('./tea-ready.js', { events: ['dismiss', 'silence'] });
+const timerCancelled: boolean = alarms.timers.reset(teaTimer.id).cancel();
+const stopwatchState: Internal.Alarms.StopwatchState = alarms.stopwatch.start();
+const firstLap: Internal.Alarms.Lap = alarms.stopwatch.lap();
+const lapTotal: number = alarms.stopwatch.pause().laps[0].totalMillis + alarms.stopwatch.resume().elapsedMillis;
+const stopwatchIdle: boolean = alarms.stopwatch.reset().state === 'idle' && alarms.stopwatch.state().laps.length === 0;
+const timerLimits: Internal.Alarms.Limits = alarms.capabilities().limits;
+const timerRange: number = timerLimits.maxTimerMillis - timerLimits.minTimerMillis + timerLimits.maxStopwatchLaps + timerLimits.maxTimers;
+alarms.on('ring', e => { if (e.kind === 'timer') alarms.dismiss(e.alarmId); });
+// @ts-expect-error a timer has no repeat option.
+alarms.timers.start(60000, { repeat: 'daily' });
+// @ts-expect-error a stopwatch state is not a lap.
+const wrongLap: Internal.Alarms.Lap = alarms.stopwatch.state();
 // video / audio: 3-Slate Studio (AutoJs6 6.8.1); host recordings, plugin processing in both argument orders, the timeline.
 const studioAvailable: boolean = video.isAvailable() && audio.isAvailable();
 const studioOps: string[] = $video.version().ops;
