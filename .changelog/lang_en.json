@@ -47,7 +47,7 @@
         },
         {
           "category": "feature",
-          "text": "ScreenCapturer.Options returned by images.getScreenCaptureOptions gains isShared (also readable as the shared property) and participants (AutoJs6 6.8.1), telling whether several participants share the screen capture session and how many participants it has; stopScreenCapture notes that a shared session is released only after its last participant leaves"
+          "text": "ScreenCapturer.Options returned by images.getScreenCaptureOptions gains isShared (also readable as the shared property) and participants (AutoJs6 6.8.1), telling whether several participants share the screen capture session and how many participants it has; stopScreenCapture notes that a shared session is released only after its last participant leaves; the Node.js / Bun getScreenCaptureOptions declarations are synced (the result gains shared and participants)"
         }
       ]
     },

@@ -23,7 +23,7 @@
 * `기능` 전역 모듈 alarms / $alarms 선언 (AutoJs6 6.8.1, 3-Chime Alarm 플러그인 필요, Rhino 전용): 알람의 추가, 조회, 변경과 삭제, 메서드가 있는 알람 스냅숏, 옵션 (반복 규칙의 RRULE 문자열, 요일 배열과 구조화 형식, 벨소리, 진동, 음성 읽기와 다시 알림), patch에서 null은 옵션 해제, 이벤트 이름으로 타입이 정해지는 이벤트 (on / once 콜백 인수, currentEvent와 engines.myEngine().execArgv.alarm), 등록 스크립트, alarms.ringtones, 플러그인이 필요 없는 alarms.system, 기능과 한도 값, hint가 있는 AlarmError
 * `기능` 전역 모듈 video / $video 및 audio / $audio 선언 (AutoJs6 6.8.1, Rhino 전용): AutoJs6 자체의 화면 녹화와 녹음 (녹화 핸들, 중지 콜백과 결과), 그리고 3-Slate Studio 플러그인이 필요한 미디어 가공: 미디어 정보, 자르기, 이어 붙이기, 속도 변경, 변형, 오버레이, 프레임 추출, 썸네일, GIF 변환, 오디오 트랙 추출과 제거, 트랜스코딩, 멀티 트랙 타임라인 합성, 자막 입히기와 읽기 / 쓰기, 믹싱, 볼륨과 형식 변환, 각 메서드의 Async 형태, 진행 콜백 onProgress, 공용 작업 조회와 MediaStudioError 오류 코드; 옵션은 플러그인의 옵션 정의와 같은 소스를 따르며 npm test가 양쪽의 메서드 이름과 옵션 이름을 항목별로 대조해 한쪽만 바뀌면 실패; Node.js / Bun의 video / audio 선언 동기화 (플러그인과 어긋나던 부분 수정)
 * `기능` speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
-* `기능` images.getScreenCaptureOptions 가 반환하는 ScreenCapturer.Options 에 isShared (shared 속성으로도 읽을 수 있음) 와 participants 추가 (AutoJs6 6.8.1), 여러 참여자가 화면 캡처 세션을 공유하는지와 참여자 수를 나타냄; stopScreenCapture 에 공유 세션은 마지막 참여자가 나간 뒤에 해제된다는 설명 추가
+* `기능` images.getScreenCaptureOptions 가 반환하는 ScreenCapturer.Options 에 isShared (shared 속성으로도 읽을 수 있음) 와 participants 추가 (AutoJs6 6.8.1), 여러 참여자가 화면 캡처 세션을 공유하는지와 참여자 수를 나타냄; stopScreenCapture 에 공유 세션은 마지막 참여자가 나간 뒤에 해제된다는 설명 추가; Node.js / Bun의 getScreenCaptureOptions 선언 동기화 (반환값에 shared 와 participants 추가)
 
 # v4.87.0
 
