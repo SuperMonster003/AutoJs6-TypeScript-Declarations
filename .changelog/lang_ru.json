@@ -52,6 +52,10 @@
         {
           "category": "feature",
           "text": "ScreenCapturer.Options, возвращаемый images.getScreenCaptureOptions, получил isShared (читается и как свойство shared) и participants (AutoJs6 6.8.1): используют ли сеанс захвата экрана несколько участников и сколько их; в описании stopScreenCapture сказано, что общий сеанс освобождается только после выхода последнего участника; объявления getScreenCaptureOptions для Node.js / Bun синхронизированы (результат получил shared и participants)"
+        },
+        {
+          "category": "feature",
+          "text": "RequestBuilderOptions модуля http получил параметр proxy, а ClientBuilderOptions - свойство proxy (AutoJs6 6.8.1): proxy верхнего уровня действует только для текущего запроса, client.proxy сохраняется в общем клиенте текущего скрипта, null возвращает системный прокси; добавлены типы Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject и java.net.Proxy) и Http.ProxyObject ({ host, port, type })"
         }
       ]
     },

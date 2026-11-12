@@ -190,6 +190,7 @@ npm update @sm003/autojs6-dts
 * `機能` グローバルモジュール video / $video と audio / $audio の宣言 (AutoJs6 6.8.1, Rhino のみ): AutoJs6 自体の画面録画と録音 (録画ハンドル, 停止コールバックと結果), および 3-Slate Studio プラグインが必要なメディア加工: メディア情報, トリミング, 結合, 速度変更, 変形, オーバーレイ, フレーム抽出, サムネイル, GIF 変換, 音声トラックの抽出と削除, トランスコード, マルチトラックのタイムライン合成, 字幕の焼き込みと読み書き, ミックス, 音量と形式変換, 各メソッドの Async 形式, 進捗コールバック onProgress, 共通のタスク照会と MediaStudioError のエラーコード; オプションはプラグインのオプション定義と同じソースに基づき, npm test が両側のメソッド名とオプション名を項目ごとに照合し, 片側だけが変わると失敗する; Node.js / Bun の video / audio 宣言を同期 (プラグインとの食い違いを修正)
 * `機能` speech の宣言に 3-Macaw Speech 1.6.0 の新 API を追加 (AutoJs6 6.8.1): エンジンの事前読み込み prepare, prepareAsync, release, listen / wake の keepLoaded オプション, wake の background オプション (ほかのマイクセッションが来ると一時停止して譲る) と paused / resumed イベント, 常駐ウェイクワード speech.resident (get, set, enable, disable, enabled, on, off), エラーコード FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
 * `機能` images.getScreenCaptureOptions が返す ScreenCapturer.Options に isShared (shared プロパティとしても読める) と participants を追加 (AutoJs6 6.8.1), 画面キャプチャセッションを複数の参加者が共有しているかと参加者数を表す; stopScreenCapture に共有セッションは最後の参加者が抜けてから解放されることを記載; Node.js / Bun の getScreenCaptureOptions 宣言を同期 (戻り値に shared と participants を追加)
+* `機能` http モジュールの RequestBuilderOptions に proxy オプション, ClientBuilderOptions に proxy プロパティを追加 (AutoJs6 6.8.1): トップレベルの proxy は現在のリクエストにだけ適用され, client.proxy は現在のスクリプトの共有クライアントに保存され, null でシステムのプロキシに戻る; Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject と java.net.Proxy) と Http.ProxyObject ({ host, port, type }) 型を含む
 
 ### v4.87.0
 

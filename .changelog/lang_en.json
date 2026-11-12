@@ -52,6 +52,10 @@
         {
           "category": "feature",
           "text": "ScreenCapturer.Options returned by images.getScreenCaptureOptions gains isShared (also readable as the shared property) and participants (AutoJs6 6.8.1), telling whether several participants share the screen capture session and how many participants it has; stopScreenCapture notes that a shared session is released only after its last participant leaves; the Node.js / Bun getScreenCaptureOptions declarations are synced (the result gains shared and participants)"
+        },
+        {
+          "category": "feature",
+          "text": "RequestBuilderOptions of the http module gains the proxy option and ClientBuilderOptions the proxy property (AutoJs6 6.8.1): the top-level proxy applies to the current request only, client.proxy is kept in the shared client of the current script, and null returns to the system proxy; includes the Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject and java.net.Proxy) and Http.ProxyObject ({ host, port, type }) types"
         }
       ]
     },

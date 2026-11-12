@@ -52,6 +52,10 @@
         {
           "category": "feature",
           "text": "أضيف إلى ScreenCapturer.Options الذي تعيده images.getScreenCaptureOptions كل من isShared (ويمكن قراءتها أيضا كخاصية shared) و participants (AutoJs6 6.8.1), وتبينان ما إذا كان عدة مشاركين يتشاركون جلسة التقاط الشاشة وعدد المشاركين فيها; ويوضح وصف stopScreenCapture أن الجلسة المشتركة لا تحرر إلا بعد مغادرة آخر مشارك; ومزامنة تعريفات getScreenCaptureOptions في Node.js / Bun (مع إضافة shared و participants إلى القيمة المعادة)"
+        },
+        {
+          "category": "feature",
+          "text": "أضيف الخيار proxy إلى RequestBuilderOptions في الوحدة http والخاصية proxy إلى ClientBuilderOptions (AutoJs6 6.8.1): يسري proxy في المستوى الأعلى على الطلب الحالي فقط, ويُحفظ client.proxy في العميل المشترك للسكربت الحالي, وتعيد القيمة null اتباع وكيل النظام; مع النوعين Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, و ProxyObject و java.net.Proxy) و Http.ProxyObject ({ host, port, type })"
         }
       ]
     },

@@ -25,6 +25,7 @@
 * `新增` 全局模块 video / $video 与 audio / $audio 的声明 (AutoJs6 6.8.1, 仅 Rhino): AutoJs6 自带的录屏与录音 (录制句柄, 停止回调与结果), 以及需要 3-Slate Studio 插件的媒体加工: 媒体信息, 裁剪, 拼接, 变速, 变换, 叠加, 抽帧, 缩略图, 转 GIF, 提取与去除音轨, 转码, 多轨时间线合成, 字幕烧录与读写, 混音, 音量与格式转换, 各方法的 Async 形态, onProgress 进度回调, 共用的任务查询与 MediaStudioError 错误码; 选项与插件的选项定义同源, npm test 逐项比对两边的方法名与选项名, 任一边改动而另一边未跟上即失败; 同步 Node.js / Bun 的 video / audio 声明 (修正此前与插件不一致之处)
 * `新增` speech 声明补全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎预热 prepare, prepareAsync 与 release, listen / wake 的 keepLoaded 选项, wake 的 background 选项 (其他麦克风会话到来时暂停让出) 与 paused / resumed 事件, 常驻唤醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及错误码 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 与 LEASE_NOT_FOUND
 * `新增` images.getScreenCaptureOptions 返回的 ScreenCapturer.Options 增加 isShared (也可读作 shared 属性) 与 participants (AutoJs6 6.8.1), 分别表示屏幕捕获会话是否由多个参与者共享与参与者数量; stopScreenCapture 说明共享会话在最后一个参与者退出后才释放; 同步 Node.js / Bun 的 getScreenCaptureOptions 声明 (返回值增加 shared 与 participants)
+* `新增` http 模块的 RequestBuilderOptions 增加 proxy 选项, ClientBuilderOptions 增加 proxy 属性 (AutoJs6 6.8.1): 顶层 proxy 只对本次请求生效, client.proxy 保存到当前脚本的共享客户端, 设为 null 恢复跟随系统代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 与 java.net.Proxy) 与 Http.ProxyObject ({ host, port, type }) 类型
 
 # v4.87.0
 

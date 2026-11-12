@@ -302,3 +302,9 @@ video.frames('/sdcard/Movies/a.mp4', { at: 0, format: 'webp' });
 video.frame('/sdcard/Movies/a.mp4', 0, { height: 360 });
 // @ts-expect-error a transition type is one of the seven.
 video.compose({ video: [{ clips: [{ src: '/a.mp4' }, { src: '/b.mp4', transition: { type: 'spin' } }] }] });
+http.get('https://example.com', { proxy: 'socks5://127.0.0.1:1080' });
+http.get('https://example.com', { proxy: { host: '10.0.2.2', port: 8080, type: 'socks' } });
+http.get('https://example.com', { proxy: java.net.Proxy.NO_PROXY, client: { proxy: '127.0.0.1:8080' } });
+http.get('https://example.com', { client: { proxy: null } });
+// @ts-expect-error a proxy port is a number or a numeric string.
+http.get('https://example.com', { proxy: { host: '10.0.2.2', port: true } });
