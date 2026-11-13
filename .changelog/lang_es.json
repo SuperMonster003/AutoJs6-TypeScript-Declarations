@@ -55,6 +55,10 @@
         },
         {
           "category": "feature",
+          "text": "Declaraciones del módulo global xlsx / $xlsx (AutoJs6 6.8.1, requiere el plugin 3-Tally Sheet): información, lectura, escritura, anexado, conversión, combinación, división, eliminación de duplicados, recálculo, cifrado, descifrado y detección del formato de archivos xlsx / xlsm / xls / csv / tsv, las opciones de estilos, anchos de columna, altos de fila, celdas combinadas, paneles inmovilizados y autofiltro de la escritura y el anexado, la opción outputPassword de merge, los objetos libro Workbook y hoja Sheet devueltos por open / create (celdas, estilos, inserción y eliminación de filas y columnas, hipervínculos, comentarios, imágenes, formatos condicionales, validaciones de datos, búsqueda y ordenación), el escritor en flujo Writer devuelto por createWriter, la sesión del visor SheetViewSession (eventos select / close, reemplazada en el sitio cuando el mismo script vuelve a llamar a view), la forma Async de cada método (una Promise con cancel), la devolución de llamada onProgress, opciones, tipos de resultado y los códigos de XlsxError; los comentarios indican que las aplicaciones empaquetadas también pueden usarlo"
+        },
+        {
+          "category": "feature",
           "text": "Declaraciones xlsx de Node.js / Bun (AutoJs6 6.8.1, requiere el plugin 3-Tally Sheet): lectura, escritura, conversión, combinación, división, eliminación de duplicados, cifrado y visualización de hojas de cálculo, los objetos Workbook y Writer; sincronizadas desde los plugins de entorno de ejecución Node.js / Bun"
         },
         {

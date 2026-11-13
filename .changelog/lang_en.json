@@ -55,6 +55,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the global module xlsx / $xlsx (AutoJs6 6.8.1, needs the 3-Tally Sheet plugin): info, reading, writing, appending, converting, merging, splitting, deduplicating, recalculating, encrypting, decrypting and format sniffing of xlsx / xlsm / xls / csv / tsv files, the styles, column widths, row heights, merged cells, frozen panes and auto filter options of writing and appending, the outputPassword option of merge, the Workbook and Sheet objects returned by open / create (cells, styles, inserting and deleting rows and columns, hyperlinks, comments, images, conditional formats, data validations, find and sort), the Writer streaming writer returned by createWriter, the SheetViewSession viewer session (select / close events, replaced in place when the same script calls view again), the Async form of each method (a Promise with cancel), the onProgress callback, options, result types and the XlsxError codes; the comments note that packaged apps can use it too"
+        },
+        {
+          "category": "feature",
           "text": "Node.js / Bun declarations of xlsx (AutoJs6 6.8.1, needs the 3-Tally Sheet plugin): reading, writing, converting, merging, splitting, deduplicating, encrypting and viewing spreadsheets, the Workbook and Writer objects; synced from the Node.js / Bun runtime plugins"
         },
         {

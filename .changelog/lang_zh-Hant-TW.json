@@ -55,6 +55,10 @@
         },
         {
           "category": "feature",
+          "text": "全域模組 xlsx / $xlsx 的宣告 (AutoJs6 6.8.1, 需要 3-Tally Sheet 外掛): xlsx / xlsm / xls / csv / tsv 檔案的資訊, 讀取, 寫入, 附加, 轉換, 合併, 分割, 移除重複, 重新計算, 加密, 解密與格式偵測, 寫入與附加的樣式, 欄寬, 列高, 合併儲存格, 凍結窗格與自動篩選選項, merge 的 outputPassword 選項, open / create 傳回的 Workbook 活頁簿與 Sheet 工作表物件 (儲存格, 樣式, 插入與刪除欄列, 超連結, 註解, 影像, 設定格式化的條件, 資料驗證, 尋找與排序), createWriter 傳回的 Writer 串流寫入器, SheetViewSession 檢視器工作階段 (select / close 事件, 同一指令碼再次 view 時就地取代), 各方法的 Async 形式 (傳回帶 cancel 的 Promise), onProgress 進度回呼, 選項, 結果型別與 XlsxError 錯誤碼; 註解說明打包應用同樣可用"
+        },
+        {
+          "category": "feature",
           "text": "Node.js / Bun 的 xlsx 宣告 (AutoJs6 6.8.1, 需要 3-Tally Sheet 外掛): 試算表的讀取, 寫入, 轉換, 合併, 分割, 移除重複, 加密與檢視, Workbook 與 Writer 物件; 同步自 Node.js / Bun 執行環境外掛"
         },
         {

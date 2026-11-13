@@ -55,6 +55,10 @@
         },
         {
           "category": "feature",
+          "text": "全局模块 xlsx / $xlsx 的声明 (AutoJs6 6.8.1, 需要 3-Tally Sheet 插件): xlsx / xlsm / xls / csv / tsv 文件的信息, 读取, 写入, 追加, 转换, 合并, 拆分, 去重, 重算, 加密, 解密与格式探测, 写入与追加的样式, 列宽, 行高, 合并单元格, 冻结窗格与自动筛选选项, merge 的 outputPassword 选项, open / create 返回的 Workbook 工作簿与 Sheet 工作表对象 (单元格, 样式, 插入与删除行列, 超链接, 批注, 图片, 条件格式, 数据验证, 查找与排序), createWriter 返回的 Writer 流式写入器, SheetViewSession 查看器会话 (select / close 事件, 同一脚本再次 view 时原地替换), 各方法的 Async 形态 (返回带 cancel 的 Promise), onProgress 进度回调, 选项, 结果类型与 XlsxError 错误码; 注释说明打包应用同样可用"
+        },
+        {
+          "category": "feature",
           "text": "Node.js / Bun 的 xlsx 声明 (AutoJs6 6.8.1, 需要 3-Tally Sheet 插件): 电子表格的读取, 写入, 转换, 合并, 拆分, 去重, 加密与查看, Workbook 与 Writer 对象; 同步自 Node.js / Bun 运行时插件"
         },
         {

@@ -55,6 +55,10 @@
         },
         {
           "category": "feature",
+          "text": "전역 모듈 xlsx / $xlsx 선언 (AutoJs6 6.8.1, 3-Tally Sheet 플러그인 필요): xlsx / xlsm / xls / csv / tsv 파일의 정보, 읽기, 쓰기, 추가, 변환, 병합, 분할, 중복 제거, 재계산, 암호화, 복호화와 형식 감지, 쓰기와 추가의 스타일, 열 너비, 행 높이, 셀 병합, 틀 고정과 자동 필터 옵션, merge의 outputPassword 옵션, open / create가 반환하는 Workbook 통합 문서와 Sheet 시트 객체 (셀, 스타일, 행과 열 삽입과 삭제, 하이퍼링크, 메모, 이미지, 조건부 서식, 데이터 유효성 검사, 찾기와 정렬), createWriter가 반환하는 Writer 스트리밍 작성기, SheetViewSession 뷰어 세션 (select / close 이벤트, 같은 스크립트가 다시 view하면 그 자리에서 교체), 각 메서드의 Async 형태 (cancel이 있는 Promise 반환), 진행 콜백 onProgress, 옵션, 결과 타입과 XlsxError 오류 코드; 패키지 앱에서도 쓸 수 있음을 주석에 명시"
+        },
+        {
+          "category": "feature",
           "text": "Node.js / Bun의 xlsx 선언 (AutoJs6 6.8.1, 3-Tally Sheet 플러그인 필요): 스프레드시트 읽기, 쓰기, 변환, 병합, 분할, 중복 제거, 암호화와 보기, Workbook과 Writer 객체; Node.js / Bun 런타임 플러그인에서 동기화"
         },
         {

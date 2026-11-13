@@ -367,3 +367,70 @@ pdf.text('a.pdf', { layout: true });
 pdfDoc.search('total', { password: 'u' });
 // @ts-expect-error encrypt needs its options.
 pdf.encrypt('a.pdf');
+// xlsx: 3-Tally Sheet (AutoJs6 6.8.1); sync and Async forms, layout options, open workbooks, the streaming writer, rules and the viewer session.
+const xlsxAvailable: boolean = xlsx.isAvailable();
+const xlsxInfo: Internal.Xlsx.SheetFileInfo = xlsx.info('/sdcard/Download/a.xlsx', { password: 'secret' });
+const xlsxInfoFacts: string = `${xlsxInfo.format} ${xlsxInfo.sheets[0].name} ${xlsxInfo.sheets[0].dimension} ${xlsxInfo.encrypted}`;
+const xlsxNames: string[] = $xlsx.sheetNames('a.csv', { encoding: 'GBK', delimiter: ';' });
+const xlsxRows: any[] = xlsx.read('a.xlsx', { sheet: 'Sales', header: true, from: 2, to: 100, formatted: true, mode: 'stream' });
+const xlsxAll: { [sheetName: string]: any[] } = xlsx.readAll('a.xlsx', { range: 'A1:C10', limit: 5 });
+const xlsxReadTask: Internal.Xlsx.XlsxPromise<any[]> = xlsx.readAsync('a.csv', { parseNumbers: false, parseBooleans: true });
+const xlsxReadCancelled: boolean = xlsxReadTask.cancel();
+const xlsxWritten: Internal.Xlsx.SheetResult = xlsx.write('out.xlsx', [['Name', 'Total'], ['A', 3], ['Sum', { f: 'SUM(B2:B2)', style: { numFmt: '0.00' } }]], {
+    header: true,
+    styles: { header: { font: { bold: true, color: '#FFFFFF' }, fill: '#4472C4', border: 'thin' }, body: { align: 'center' }, columns: { B: { numFmt: '#,##0' } } },
+    columnWidths: ['auto', 12, null],
+    rowHeights: { 1: 24 },
+    merges: ['A10:B10'],
+    freeze: { rows: 1, cols: 1 },
+    autoFilter: true,
+    formulas: true,
+});
+xlsx.writeAll('book.xlsx', { Jan: [{ Name: 'A', Total: 1 }], Feb: [] }, { header: ['Name', 'Total'], password: 'p' });
+xlsx.writeAsync('out.csv', [[1, 2]], { bom: true, onProgress: p => console.log(p.stage, p.percent) });
+xlsx.append('log.csv', [[new Date(), 'started']], { createIfMissing: true, header: ['Time', 'Event'], columnWidths: { A: 'auto' } });
+xlsx.convert('old.xls', 'new.xlsx');
+xlsx.convert('a.xlsx', { format: 'csv', sheet: 2, formatted: true });
+xlsx.toCsv('a.xlsx', null, { encoding: 'UTF-16LE', bom: true });
+const xlsxMerged: Internal.Xlsx.SheetResult = xlsx.merge(['a.xlsx', 'b.xlsx'], 'ab.xlsx', { mode: 'rows', header: true, passwords: [null, 'b'], outputPassword: null });
+const xlsxParts: Internal.Xlsx.SplitResult = xlsx.split('all.xlsx', { by: { column: 'B' }, header: true, namePattern: '{name}-{value}' });
+const xlsxPartNames: string[] = xlsxParts.outputs.map(o => `${o.name} ${o.sizeBytes}`);
+const xlsxRemoved: number | undefined = xlsx.dedupe('a.xlsx', { columns: ['A', 3], keep: 'last' }).removed;
+xlsx.recalc('a.xlsx', { output: 'b.xlsx' });
+xlsx.encrypt('a.xlsx', 'locked.xlsx', { password: 'p' });
+xlsx.decryptAsync('locked.xlsx', { password: 'p', onProgress: p => console.log(p.percent) });
+const xlsxSniffed: number = xlsx.sniff('a.txt').confidence;
+const xlsxBook: Internal.Xlsx.Workbook = xlsx.open('a.xlsx', { mode: 'full' });
+const xlsxSheet: Internal.Xlsx.Sheet = xlsxBook.sheet(1);
+const xlsxCount: number = xlsxSheet.eachRow((rows, startRow) => { console.log(startRow, rows.length); return rows.length < 10; }, { batch: 100, header: true });
+const xlsxCell: Internal.Xlsx.CellValue | Internal.Xlsx.CellDetail = xlsxSheet.cell(2, 'B', { cells: true });
+const xlsxStyle: number = xlsxBook.createStyle({ font: { bold: true }, border: { bottom: { style: 'double', color: '#FF0000' } } });
+xlsxSheet.set('D1', { f: 'SUM(B2:B10)', style: xlsxStyle });
+xlsxSheet.setRows(2, [[1, 2], [3, 4]], { style: { fill: '#FFF2CC' } });
+xlsxSheet.addConditionalFormat('B2:B100', { type: 'cellIs', operator: 'gt', value: 100, style: { fill: '#C6EFCE', font: { color: '#006100' } } });
+xlsxSheet.addConditionalFormat('C2:C100', { type: 'colorScale', colors: ['#F8696B', '#63BE7B'], points: ['min', { type: 'percentile', value: 90 }] });
+xlsxSheet.addValidation('E2:E100', { type: 'list', values: ['Yes', 'No'], error: { style: 'warning', text: 'Yes or No' } });
+const xlsxRuleTypes: string[] = [...xlsxSheet.conditionalFormats().map(r => r.type), ...xlsxSheet.validations().map(r => r.type)];
+const xlsxHits: Internal.Xlsx.FindHit[] = xlsxSheet.find('total', { caseSensitive: false, limit: 10 });
+xlsxSheet.sort('B', { desc: true, hasHeader: true });
+xlsxBook.save('a-sum.xlsx', { password: null });
+xlsxBook.saveAsync({ onProgress: p => console.log(p.percent) });
+xlsxBook.close();
+const xlsxWriter: Internal.Xlsx.Writer = xlsx.createWriter('big.xlsx', { header: ['Id', 'Value'], freeze: 1 });
+xlsxWriter.addRow([1, 0.5], { style: { font: { italic: true } } });
+const xlsxWriterResult: Promise<Internal.Xlsx.SheetResult> = xlsxWriter.closeAsync({ onProgress: p => console.log(p.current, p.total) });
+const xlsxView: Internal.Xlsx.SheetViewSession = xlsx.view('a.xlsx', { header: true, selectable: 'row', columns: [{ key: 'A', title: 'Name', align: 'right' }] })
+    .on('select', e => console.log(e.row, e.values))
+    .once('close', e => console.log(e.reason));
+const xlsxVisible: boolean = xlsxView.update([['x', 1]]).select(2).state().visible;
+xlsxView.close({ finish: true });
+try { xlsx.read('missing.xlsx'); } catch (e) { if (e instanceof xlsx.XlsxError) console.log(e.code, e.sheet, e.ref); }
+const xlsxMadeError: Internal.Xlsx.XlsxError = xlsx.XlsxError('too many', 'LIMIT_EXCEEDED');
+// @ts-expect-error synchronous forms take no onProgress.
+xlsx.write('out.xlsx', [[1]], { onProgress: p => console.log(p) });
+// @ts-expect-error isAvailable has no Async form.
+xlsx.isAvailableAsync();
+// @ts-expect-error a read takes `header` as a boolean only.
+xlsx.read('a.xlsx', { header: ['Name'] });
+// @ts-expect-error encrypt needs its options.
+xlsx.encrypt('a.xlsx');
