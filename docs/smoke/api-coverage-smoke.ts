@@ -258,6 +258,20 @@ alarms.on('ring', e => { if (e.kind === 'timer') alarms.dismiss(e.alarmId); });
 alarms.timers.start(60000, { repeat: 'daily' });
 // @ts-expect-error a stopwatch state is not a lap.
 const wrongLap: Internal.Alarms.Lap = alarms.stopwatch.state();
+// alarms.holidays / beforeRing: 3-Chime Alarm 1.2.0 (AutoJs6 6.8.1); holiday data and decisions before a ring.
+const holidayRegions: string[] = alarms.holidays.regions().filter(r => r.hasMakeupWorkdays).map(r => `${r.code} ${r.years[0]}-${r.years[1]}`);
+const workdayToday: boolean = alarms.holidays.isWorkday() && !alarms.holidays.isHoliday(new Date(), 'CN');
+const makeupDays: string[] = alarms.holidays.list(null, 2026).filter(x => x.type === 'workday').map(x => x.date);
+const holidayVersion: string | undefined = alarms.holidays.info()?.version;
+alarms.holidays.refreshAsync().then(info => console.log(info === null ? 'none' : info.updatedAt));
+const workdayAlarm: Internal.Alarms.Alarm = alarms.add({ time: '07:30', label: 'work', holidays: { region: 'CN', mode: 'workdays' } });
+const briefBinding: Internal.Alarms.Binding = workdayAlarm.bind('./weather-brief.js', { events: ['beforeRing'], leadSeconds: 120 });
+alarms.on('beforeRing', e => { if (e.deadline > Date.now()) e.skip('rest day') || e.ring({ label: 'umbrella', speak: { text: 'rain' } }); });
+alarms.on('skip', e => console.log(e.reason === 'script' ? e.detail : e.reason));
+// @ts-expect-error ring overrides take no repeat rule.
+alarms.on('beforeRing', e => e.ring({ repeat: 'daily' }));
+// @ts-expect-error a ring event has no skip decision.
+alarms.on('ring', e => e.skip());
 // video / audio: 3-Slate Studio (AutoJs6 6.8.1); host recordings, plugin processing in both argument orders, the timeline.
 const studioAvailable: boolean = video.isAvailable() && audio.isAvailable();
 const studioOps: string[] = $video.version().ops;

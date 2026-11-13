@@ -43,6 +43,10 @@
         },
         {
           "category": "feature",
+          "text": "alarms の宣言に 3-Chime Alarm 1.2.0 の祝日 (alarms.holidays) と鳴動前の判断 (beforeRing) を追加 (AutoJs6 6.8.1): 祝日データの地域一覧, ある日が祝日か勤務日かの判定, 1 年分の祝日と振替出勤日の一覧, データ情報と更新 (refresh と Promise を返す refreshAsync), HolidayRegion, HolidayEntry と HolidayInfo, アラームの祝日フィルター (HolidayFilter) の説明, beforeRing イベントの skip(reason?) と ring(overrides?) メソッドおよび RingOverrides 型, BindOptions.leadSeconds の説明, skip イベントの理由 `'holiday'` と `'script'`; プラグイン 1.1.0 以前で呼び出すと PLUGIN_INCOMPATIBLE になることをコメントに記載"
+        },
+        {
+          "category": "feature",
           "text": "グローバルモジュール video / $video と audio / $audio の宣言 (AutoJs6 6.8.1, Rhino のみ): AutoJs6 自体の画面録画と録音 (録画ハンドル, 停止コールバックと結果), および 3-Slate Studio プラグインが必要なメディア加工: メディア情報, トリミング, 結合, 速度変更, 変形, オーバーレイ, フレーム抽出, サムネイル, GIF 変換, 音声トラックの抽出と削除, トランスコード, マルチトラックのタイムライン合成, 字幕の焼き込みと読み書き, ミックス, 音量と形式変換, 各メソッドの Async 形式, 進捗コールバック onProgress, 共通のタスク照会と MediaStudioError のエラーコード; オプションはプラグインのオプション定義と同じソースに基づき, npm test が両側のメソッド名とオプション名を項目ごとに照合し, 片側だけが変わると失敗する; Node.js / Bun の video / audio 宣言を同期 (プラグインとの食い違いを修正)"
         },
         {
