@@ -51,6 +51,14 @@
         },
         {
           "category": "feature",
+          "text": "全域模組 pdf / $pdf 的宣告 (AutoJs6 6.8.1, 需要 3-Paper PDF 插件): 文檔資訊, 文本提取 (可選 OCR), 大綱, 搜索, 頁面渲染, 列出與導出內嵌圖片, 合併, 拆分, 抽取, 刪除, 重排與旋轉頁面, 由圖片 / 文本 / HTML 生成 PDF, 加密與解密, PdfDocument 文檔對象, PdfViewSession 檢視器工作階段 (page / close 事件), 各方法的 Async 形態 (返回帶 cancel 的 Promise), onProgress 進度回呼, 選項, 結果類型與 PdfError 錯誤碼; text 返回帶 pages / sources 屬性的字符串數組, render 返回 ImageWrapper; 同步 Node.js / Bun 的 pdf 宣告"
+        },
+        {
+          "category": "feature",
+          "text": "Node.js / Bun 的 xlsx 宣告 (AutoJs6 6.8.1, 需要 3-Tally Sheet 插件): 電子表格的讀取, 寫入, 轉換, 合併, 拆分, 去除重複, 加密與檢視, Workbook 與 Writer 對象; 同步自 Node.js / Bun 運行時插件"
+        },
+        {
+          "category": "feature",
           "text": "speech 聲明補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預熱 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風會話到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND"
         },
         {

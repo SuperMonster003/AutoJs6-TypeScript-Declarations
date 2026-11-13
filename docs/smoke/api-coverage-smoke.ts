@@ -322,3 +322,48 @@ http.get('https://example.com', { proxy: java.net.Proxy.NO_PROXY, client: { prox
 http.get('https://example.com', { client: { proxy: null } });
 // @ts-expect-error a proxy port is a number or a numeric string.
 http.get('https://example.com', { proxy: { host: '10.0.2.2', port: true } });
+// pdf: 3-Paper PDF (AutoJs6 6.8.1); sync and Async forms, optional outputs, documents and the viewer session.
+const pdfAvailable: boolean = pdf.isAvailable();
+const pdfInfo: Internal.Pdf.PdfInfo = pdf.info('/sdcard/Download/a.pdf', { password: 'secret' });
+const pdfInfoFacts: string = `${pdfInfo.title} ${pdfInfo.permissions.copy} ${pdfInfo.pages[0].rotation}`;
+const pdfTexts: Internal.Pdf.Texts = pdf.text('/sdcard/Download/a.pdf', { pages: '1-3,5', layout: 'raw', ocr: 'always', ocrDpi: 200, ocrOptions: { mode: 'paddle' } });
+const pdfTextSources: Array<'text' | 'ocr'> = pdfTexts.sources;
+const pdfFirstText: string = pdfTexts[0] + pdfTexts.pages[0];
+const pdfHits: Internal.Pdf.SearchHit[] = pdf.search('/sdcard/Download/a.pdf', 'total', { caseSensitive: true, limit: 50 });
+const pdfOutline: Internal.Pdf.OutlineItem[] = pdf.outline('a.pdf')[0].children;
+const pdfPage: ImageWrapper = pdf.render('/sdcard/Download/a.pdf', 1, { width: 1080, transparent: true });
+pdfPage.recycle();
+const pdfRendered: Internal.Pdf.RenderedFile = pdf.renderToFile('/sdcard/Download/a.pdf', 2, { format: 'jpg', quality: 80 });
+const pdfRenderedTo: Internal.Pdf.RenderedFile = pdf.renderToFile('/sdcard/Download/a.pdf', 2, null, { dpi: 300 });
+const pdfImageFormats: string[] = pdf.images('a.pdf', { pages: 1 }).map(x => `${x.format} ${x.index}`);
+const pdfMerged: Internal.Pdf.PdfResult = pdf.merge(['a.pdf', 'b.pdf'], 'ab.pdf', { outline: 'merge', passwords: [null, 'b'], displayNames: ['Part A', null] });
+const pdfParts: string[] = pdf.split('book.pdf', { every: 10, namePattern: '{name}-part{index}' }).paths;
+const pdfExtracted: Internal.Pdf.PdfResult = pdf.extract('a.pdf', '1-3');
+const pdfDeleted: Internal.Pdf.PdfResult = pdf.delete('a.pdf', 'b.pdf', [2, '5-']);
+const pdfRotated: Internal.Pdf.PdfResult = pdf.rotate('a.pdf', 90, { pages: 1 });
+const pdfReordered: Promise<Internal.Pdf.PdfResult> = pdf.reorderAsync('a.pdf', null, [3, 1, 2]);
+const pdfFromImages: Internal.Pdf.PdfResult = pdf.fromImages(['/sdcard/DCIM/1.jpg'], { pageSize: 'A4', fit: 'cover', quality: 'lossless', onProgress: p => console.log(p.stage, p.percent) });
+pdf.fromHtml('<h1>Hi</h1>', 'hi.pdf', { pageSize: [595, 842], javaScript: false, timeout: 10000 });
+pdf.encrypt('a.pdf', { userPassword: 'u', permissions: ['print', 'copy'], keyLength: 128 });
+pdf.decrypt('a.pdf', 'plain.pdf', { password: 'u' });
+const pdfTask: Internal.Pdf.PdfPromise<Internal.Pdf.Texts> = pdf.textAsync('a.pdf');
+const pdfTaskCancelled: boolean = pdfTask.cancel();
+const pdfDoc: Internal.Pdf.PdfDocument = $pdf.open('a.pdf', { password: 'u' });
+const pdfDocText: string[] = pdfDoc.text('1-2');
+const pdfDocWidth: number | null = pdfDoc.pageSize(1).width;
+pdfDoc.save('out.pdf', { delete: '2', rotate: { degrees: 180, pages: '1' } });
+pdfDoc.extractImages({ pages: 1 });
+pdfDoc.close();
+const pdfView: Internal.Pdf.PdfViewSession = pdf.view('a.pdf', { page: 2, search: 'total' })
+    .on('page', e => console.log(e.page, e.pageCount))
+    .once('close', e => console.log(e.reason));
+const pdfZoom: number | null = pdfView.goTo(3).state().zoom;
+pdfView.close({ finish: true });
+try { pdf.info('missing.pdf'); } catch (e) { if (e instanceof pdf.PdfError) console.log(e.code, e.cause); }
+const pdfMadeError: Internal.Pdf.PdfError = pdf.PdfError('bad', 'INVALID_ARGUMENT');
+// @ts-expect-error layout is 'reading' or 'raw', not a boolean.
+pdf.text('a.pdf', { layout: true });
+// @ts-expect-error a PdfDocument method takes no password.
+pdfDoc.search('total', { password: 'u' });
+// @ts-expect-error encrypt needs its options.
+pdf.encrypt('a.pdf');

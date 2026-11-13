@@ -51,6 +51,14 @@
         },
         {
           "category": "feature",
+          "text": "Объявления глобального модуля pdf / $pdf (AutoJs6 6.8.1, нужен плагин 3-Paper PDF): сведения о документе, извлечение текста (OCR по желанию), оглавление, поиск, отрисовка страниц, список и экспорт встроенных изображений, объединение, разделение, извлечение, удаление, перестановка и поворот страниц, создание PDF из изображений / текста / HTML, шифрование и расшифровка, объект PdfDocument, сеанс просмотрщика PdfViewSession (события page / close), форма Async каждого метода (Promise с cancel), обратный вызов onProgress, параметры, типы результатов и коды PdfError; text возвращает массив строк со свойствами pages / sources, render возвращает ImageWrapper; объявления pdf для Node.js / Bun синхронизированы"
+        },
+        {
+          "category": "feature",
+          "text": "Объявления xlsx для Node.js / Bun (AutoJs6 6.8.1, нужен плагин 3-Tally Sheet): чтение, запись, преобразование, объединение, разделение, удаление дубликатов, шифрование и просмотр электронных таблиц, объекты Workbook и Writer; синхронизированы из плагинов сред выполнения Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "объявления speech добавляют новый API 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): предварительную загрузку движка prepare, prepareAsync и release, параметр keepLoaded у listen / wake, параметр background у wake (сеанс приостанавливается ради других сеансов микрофона) с событиями paused / resumed, постоянное слово активации speech.resident (get, set, enable, disable, enabled, on, off) и коды ошибок FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE и LEASE_NOT_FOUND"
         },
         {

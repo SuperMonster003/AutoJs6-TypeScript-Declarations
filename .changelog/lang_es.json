@@ -51,6 +51,14 @@
         },
         {
           "category": "feature",
+          "text": "Declaraciones del módulo global pdf / $pdf (AutoJs6 6.8.1, requiere el plugin 3-Paper PDF): información del documento, extracción de texto (OCR opcional), esquema, búsqueda, renderizado de páginas, listado y exportación de imágenes incrustadas, combinación, división, extracción, eliminación, reordenación y rotación de páginas, creación de PDF a partir de imágenes / texto / HTML, cifrado y descifrado, el objeto PdfDocument, la sesión del visor PdfViewSession (eventos page / close), la forma Async de cada método (una Promise con cancel), la devolución de llamada onProgress, opciones, tipos de resultado y los códigos de PdfError; text devuelve un array de cadenas con las propiedades pages / sources, render devuelve un ImageWrapper; se sincronizan las declaraciones pdf de Node.js / Bun"
+        },
+        {
+          "category": "feature",
+          "text": "Declaraciones xlsx de Node.js / Bun (AutoJs6 6.8.1, requiere el plugin 3-Tally Sheet): lectura, escritura, conversión, combinación, división, eliminación de duplicados, cifrado y visualización de hojas de cálculo, los objetos Workbook y Writer; sincronizadas desde los plugins de entorno de ejecución Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "las declaraciones de speech añaden la nueva API de 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): la precarga del motor con prepare, prepareAsync y release, la opción keepLoaded de listen / wake, la opción background de wake (la sesión se pausa ante otras sesiones del micrófono) con los eventos paused / resumed, la palabra de activación residente speech.resident (get, set, enable, disable, enabled, on, off) y los códigos de error FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE y LEASE_NOT_FOUND"
         },
         {

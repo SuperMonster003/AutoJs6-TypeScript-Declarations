@@ -51,6 +51,14 @@
         },
         {
           "category": "feature",
+          "text": "تعريفات الوحدة العامة pdf / $pdf (AutoJs6 6.8.1, تتطلب الإضافة ⁨3-Paper PDF⁩): معلومات المستند, واستخراج النص (مع OCR اختياريا), والفهرس, والبحث, وتصيير الصفحات, وسرد الصور المضمنة وتصديرها, ودمج الصفحات وتقسيمها واستخراجها وحذفها وإعادة ترتيبها وتدويرها, وإنشاء PDF من الصور / النص / HTML, والتشفير وفك التشفير, والكائن PdfDocument, وجلسة العارض PdfViewSession (الحدثان page / close), وصيغة Async لكل طريقة (Promise مع cancel), واستدعاء التقدم onProgress, والخيارات, وأنواع النتائج ورموز PdfError; تعيد text مصفوفة سلاسل نصية مع الخاصيتين pages / sources, وتعيد render كائن ImageWrapper; ومزامنة تعريفات pdf في Node.js / Bun"
+        },
+        {
+          "category": "feature",
+          "text": "تعريفات xlsx في Node.js / Bun (AutoJs6 6.8.1, تتطلب الإضافة ⁨3-Tally Sheet⁩): قراءة جداول البيانات وكتابتها وتحويلها ودمجها وتقسيمها وإزالة التكرار منها وتشفيرها وعرضها, والكائنان Workbook و Writer; مزامنة من إضافات وقت التشغيل Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.6.0 (AutoJs6 6.8.1): التحميل المسبق للمحرك عبر prepare و prepareAsync و release, والخيار keepLoaded لـ listen / wake, والخيار background لـ wake (تتوقف الجلسة مؤقتا لصالح جلسات الميكروفون الأخرى) مع الحدثين paused / resumed, وكلمة التنبيه المقيمة speech.resident (get و set و enable و disable و enabled و on و off), ورموز الخطأ FEATURE_UNAVAILABLE و RESIDENT_UNAVAILABLE و LEASE_NOT_FOUND"
         },
         {
