@@ -67,6 +67,10 @@
         },
         {
           "category": "feature",
+          "text": "تعريفات الوحدة العامة debugging / $debugging (AutoJs6 6.8.1, لـ Rhino فقط): isAttached, وwaitForAttach (تنتظر اتصال مصحح الأخطاء وإنهاء ضبطه, مع مهلة اختيارية), وbreakpoint, وأحداث attach وdetach وpause وresume الخاصة بـ on / once / off (القيمة frontend هي 'editor' أو 'remote' في attach, وreason وthreadName في pause); لا يتصل مصحح الأخطاء أبدا عند إيقاف التصحيح أو في التطبيقات المحزمة"
+        },
+        {
+          "category": "feature",
           "text": "تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.6.0 (AutoJs6 6.8.1): التحميل المسبق للمحرك عبر prepare و prepareAsync و release, والخيار keepLoaded لـ listen / wake, والخيار background لـ wake (تتوقف الجلسة مؤقتا لصالح جلسات الميكروفون الأخرى) مع الحدثين paused / resumed, وكلمة التنبيه المقيمة speech.resident (get و set و enable و disable و enabled و on و off), ورموز الخطأ FEATURE_UNAVAILABLE و RESIDENT_UNAVAILABLE و LEASE_NOT_FOUND"
         },
         {

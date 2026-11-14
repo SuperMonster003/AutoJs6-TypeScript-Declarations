@@ -67,6 +67,10 @@
         },
         {
           "category": "feature",
+          "text": "전역 모듈 debugging / $debugging 선언 (AutoJs6 6.8.1, Rhino 전용): isAttached, waitForAttach (디버거가 연결되고 설정을 마칠 때까지 대기, 시간 제한 선택), breakpoint, 그리고 on / once / off 의 attach, detach, pause, resume 이벤트 (attach 의 frontend 는 'editor' 또는 'remote', pause 의 reason 과 threadName); 디버그가 꺼져 있거나 패키지 앱에서는 연결되지 않음"
+        },
+        {
+          "category": "feature",
           "text": "speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND"
         },
         {

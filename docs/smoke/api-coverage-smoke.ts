@@ -450,3 +450,18 @@ xlsx.read('a.xlsx', { header: ['Name'] });
 xlsx.encrypt('a.xlsx');
 // @ts-expect-error a rule read back sits under `rule`, next to its `range`.
 xlsx.open('a.xlsx').sheet(1).validations().map(e => e.type);
+
+// debugging: the script's own debugger (AutoJs6 6.8.1); typed events, the never-attached case of packaged apps.
+const debuggingAttached: boolean = debugging.isAttached();
+const debuggingReady: boolean = $debugging.waitForAttach(30000) || debugging.waitForAttach(null);
+debugging.breakpoint();
+const debuggingSubscription: Internal.Debugging.Subscription = debugging.on('attach', info => console.log(info.frontend === 'editor'));
+debugging.on('pause', e => console.log(e.reason, e.threadName));
+debugging.once('resume', () => console.log('resumed'));
+debugging.off('pause');
+debugging.off();
+debuggingSubscription.off();
+// @ts-expect-error debugging has no event `stop`.
+debugging.on('stop', () => console.log('stop'));
+// @ts-expect-error the attach info has no `label`.
+debugging.on('attach', info => console.log(info.label));

@@ -67,6 +67,10 @@
         },
         {
           "category": "feature",
+          "text": "グローバルモジュール debugging / $debugging の宣言 (AutoJs6 6.8.1, Rhino のみ): isAttached, waitForAttach (デバッガーのアタッチと設定完了を待つ, タイムアウトは任意), breakpoint, および on / once / off の attach, detach, pause, resume イベント (attach の frontend は 'editor' または 'remote', pause の reason と threadName); デバッグが無効の場合やパッケージアプリではアタッチされない"
+        },
+        {
+          "category": "feature",
           "text": "speech の宣言に 3-Macaw Speech 1.6.0 の新 API を追加 (AutoJs6 6.8.1): エンジンの事前読み込み prepare, prepareAsync, release, listen / wake の keepLoaded オプション, wake の background オプション (ほかのマイクセッションが来ると一時停止して譲る) と paused / resumed イベント, 常駐ウェイクワード speech.resident (get, set, enable, disable, enabled, on, off), エラーコード FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND"
         },
         {

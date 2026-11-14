@@ -67,6 +67,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the global module debugging / $debugging (AutoJs6 6.8.1, Rhino only): isAttached, waitForAttach (waits until a debugger is attached and has ended its configuration, with an optional timeout), breakpoint, and the attach, detach, pause and resume events of on / once / off (frontend 'editor' or 'remote' on attach, reason and threadName on pause); never attached without debugging turned on or in packaged apps"
+        },
+        {
+          "category": "feature",
           "text": "speech declarations add the new API of 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): engine preloading with prepare, prepareAsync and release, the keepLoaded option of listen / wake, the background option of wake (the session pauses for other microphone sessions) with the paused / resumed events, the resident wake word speech.resident (get, set, enable, disable, enabled, on, off), and the error codes FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE and LEASE_NOT_FOUND"
         },
         {

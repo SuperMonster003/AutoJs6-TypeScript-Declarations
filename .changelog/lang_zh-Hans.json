@@ -67,6 +67,10 @@
         },
         {
           "category": "feature",
+          "text": "全局模块 debugging / $debugging 的声明 (AutoJs6 6.8.1, 仅 Rhino): isAttached, waitForAttach (等待调试器附加并结束配置, 可给超时), breakpoint, 以及 on / once / off 的 attach, detach, pause 与 resume 事件 (attach 的 frontend 为 'editor' 或 'remote', pause 的 reason 与 threadName); 未开启调试或打包应用中永远不会附加"
+        },
+        {
+          "category": "feature",
           "text": "speech 声明补全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎预热 prepare, prepareAsync 与 release, listen / wake 的 keepLoaded 选项, wake 的 background 选项 (其他麦克风会话到来时暂停让出) 与 paused / resumed 事件, 常驻唤醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及错误码 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 与 LEASE_NOT_FOUND"
         },
         {
