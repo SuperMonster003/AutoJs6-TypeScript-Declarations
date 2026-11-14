@@ -47,6 +47,10 @@
         },
         {
           "category": "feature",
+          "text": "alarms 声明补全 3-Chime Alarm 1.3.0 的关闭挑战 (AutoJs6 6.8.1): DismissOptions 各成员的说明, 默认值与范围 (挑战 none, math, shake, type 与 script, 算术题的难度与题数, 摇晃次数, 需要输入的文字, script 条件的 fallback, allowSnooze), Ringing 与 ring / dismiss 事件中生效的挑战 challenge, dismiss 事件的 by 为 `'challenge'` 的情形, 设置了挑战时 autoSilenceMinutes 的默认值, 以及功能 `'challenges'`; 注释说明插件 1.2.0 及更早版本上给出非 null 的 dismiss 会抛出 PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "全局模块 video / $video 与 audio / $audio 的声明 (AutoJs6 6.8.1, 仅 Rhino): AutoJs6 自带的录屏与录音 (录制句柄, 停止回调与结果), 以及需要 3-Slate Studio 插件的媒体加工: 媒体信息, 裁剪, 拼接, 变速, 变换, 叠加, 抽帧, 缩略图, 转 GIF, 提取与去除音轨, 转码, 多轨时间线合成, 字幕烧录与读写, 混音, 音量与格式转换, 各方法的 Async 形态, onProgress 进度回调, 共用的任务查询与 MediaStudioError 错误码; 选项与插件的选项定义同源, npm test 逐项比对两边的方法名与选项名, 任一边改动而另一边未跟上即失败; 同步 Node.js / Bun 的 video / audio 声明 (修正此前与插件不一致之处)"
         },
         {

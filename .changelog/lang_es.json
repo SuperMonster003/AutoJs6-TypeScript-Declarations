@@ -47,6 +47,10 @@
         },
         {
           "category": "feature",
+          "text": "Las declaraciones de alarms añaden los desafíos para descartar de 3-Chime Alarm 1.3.0 (AutoJs6 6.8.1): notas, valores predeterminados y rangos de los miembros de DismissOptions (los desafíos none, math, shake, type y script, la dificultad y el número de preguntas de cálculo, el número de sacudidas, el texto que hay que escribir, el desafío de reserva de la condición de script, allowSnooze), el desafío vigente en Ringing y en los eventos ring / dismiss, los casos en que el by de un evento dismiss es `'challenge'`, el valor predeterminado de autoSilenceMinutes con un desafío, y la función `'challenges'`; los comentarios indican que un dismiss no nulo con el plugin 1.2.0 o anterior lanza PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "Declaraciones de los módulos globales video / $video y audio / $audio (AutoJs6 6.8.1, solo Rhino): la grabación de pantalla y de sonido propia de AutoJs6 (el identificador de la grabación, la devolución de llamada de parada y su resultado) y el procesamiento multimedia que requiere el plugin 3-Slate Studio: información multimedia, recorte, concatenación, cambio de velocidad, transformaciones, superposiciones, extracción de fotogramas, miniaturas, conversión a GIF, extracción y eliminación de la pista de audio, transcodificación, composición de una línea de tiempo multipista, incrustación, lectura y escritura de subtítulos, mezcla, volumen y conversión de formato, la forma Async de cada método, la devolución de llamada onProgress, las consultas de tareas comunes y los códigos de MediaStudioError; las opciones comparten una misma fuente con las definiciones de opciones del plugin, y npm test compara punto por punto los nombres de métodos y opciones de ambos lados, fallando cuando un lado cambia y el otro no lo sigue; se sincronizan las declaraciones video / audio de Node.js / Bun (corrigiendo sus diferencias con el plugin)"
         },
         {

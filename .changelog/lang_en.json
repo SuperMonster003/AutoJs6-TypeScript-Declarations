@@ -47,6 +47,10 @@
         },
         {
           "category": "feature",
+          "text": "The alarms declarations add the dismiss challenges of 3-Chime Alarm 1.3.0 (AutoJs6 6.8.1): notes, defaults and ranges for the members of DismissOptions (the challenges none, math, shake, type and script, the difficulty and count of math questions, the number of shakes, the text to type, the fallback of the script condition, allowSnooze), the challenge in effect in Ringing and in ring / dismiss events, when the by of a dismiss event is `'challenge'`, the default of autoSilenceMinutes with a challenge, and the feature `'challenges'`; the comments note that a non-null dismiss with plugin 1.2.0 or earlier throws PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "Declarations of the global modules video / $video and audio / $audio (AutoJs6 6.8.1, Rhino only): AutoJs6's own screen and sound recording (the recording handle, the stop callback and its result), and the media processing that needs the 3-Slate Studio plugin: media info, trimming, concatenation, speed changes, transforms, overlays, frame extraction, thumbnails, GIF conversion, extracting and removing the audio track, transcoding, multi-track timeline composition, burning in, reading and writing subtitles, mixing, volume and format conversion, the Async form of each method, the onProgress callback, the shared task queries and the MediaStudioError codes; the options share one source with the option definitions of the plugin, and npm test compares the method and option names of both sides item by item, failing when one side changes and the other does not follow; the Node.js / Bun video / audio declarations are synced (fixing where they differed from the plugin)"
         },
         {

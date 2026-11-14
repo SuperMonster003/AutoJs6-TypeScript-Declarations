@@ -47,6 +47,10 @@
         },
         {
           "category": "feature",
+          "text": "alarms 宣告補全 3-Chime Alarm 1.3.0 的關閉挑戰 (AutoJs6 6.8.1): DismissOptions 各成員的說明, 預設值與範圍 (挑戰 none, math, shake, type 與 script, 算術題的難度與題數, 搖晃次數, 需要輸入的文字, script 條件的 fallback, allowSnooze), Ringing 與 ring / dismiss 事件中生效的挑戰 challenge, dismiss 事件的 by 為 `'challenge'` 的情形, 設定了挑戰時 autoSilenceMinutes 的預設值, 以及功能 `'challenges'`; 註解說明在外掛 1.2.0 及更早版本上給出非 null 的 dismiss 會擲出 PLUGIN_INCOMPATIBLE"
+        },
+        {
+          "category": "feature",
           "text": "全域模組 video / $video 與 audio / $audio 的宣告 (AutoJs6 6.8.1, 僅 Rhino): AutoJs6 內建的螢幕錄影與錄音 (錄製控制代碼, 停止回呼與結果), 以及需要 3-Slate Studio 外掛的媒體處理: 媒體資訊, 裁剪, 串接, 變速, 變換, 疊加, 擷取影格, 縮圖, 轉 GIF, 擷取與移除音軌, 轉碼, 多軌時間軸合成, 字幕燒錄與讀寫, 混音, 音量與格式轉換, 各方法的 Async 形式, onProgress 進度回呼, 共用的工作查詢與 MediaStudioError 錯誤碼; 選項與外掛的選項定義同源, npm test 逐項比對兩邊的方法名稱與選項名稱, 任一邊變更而另一邊未跟上即失敗; 同步 Node.js / Bun 的 video / audio 宣告 (修正先前與外掛不一致之處)"
         },
         {

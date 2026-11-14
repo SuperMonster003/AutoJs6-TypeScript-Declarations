@@ -272,6 +272,17 @@ alarms.on('skip', e => console.log(e.reason === 'script' ? e.detail : e.reason))
 alarms.on('beforeRing', e => e.ring({ repeat: 'daily' }));
 // @ts-expect-error a ring event has no skip decision.
 alarms.on('ring', e => e.skip());
+// dismiss challenges: 3-Chime Alarm 1.3.0 (AutoJs6 6.8.1); dismiss options, the challenge in events and in Ringing.
+const mathAlarm: Internal.Alarms.Alarm = alarms.add({ time: '06:30', dismiss: { challenge: 'math', math: { difficulty: 3, count: 5 }, allowSnooze: false } });
+const scriptAlarm: Internal.Alarms.Alarm = alarms.add({ time: '06:40', dismiss: { challenge: 'script', script: { fallback: 'shake' } }, autoSilenceMinutes: 45 });
+alarms.on('ring', e => { if (e.challenge === 'script' && e.alarmId === scriptAlarm.id) alarms.dismiss(e.alarmId); });
+alarms.on('dismiss', e => console.log(e.by === 'challenge' ? e.challenge : e.by));
+const ringingChallenges: (string | null)[] = alarms.ringing().map(r => r.challenge);
+const plainAgain: Internal.Alarms.Alarm = mathAlarm.update({ dismiss: null });
+// @ts-expect-error the fallback is not the script condition itself.
+alarms.add({ time: '06:50', dismiss: { challenge: 'script', script: { fallback: 'script' } } });
+// @ts-expect-error a snooze is never by a challenge.
+alarms.on('snooze', e => e.by === 'challenge');
 // video / audio: 3-Slate Studio (AutoJs6 6.8.1); host recordings, plugin processing in both argument orders, the timeline.
 const studioAvailable: boolean = video.isAvailable() && audio.isAvailable();
 const studioOps: string[] = $video.version().ops;
