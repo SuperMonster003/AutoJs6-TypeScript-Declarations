@@ -404,13 +404,16 @@ const xlsxBook: Internal.Xlsx.Workbook = xlsx.open('a.xlsx', { mode: 'full' });
 const xlsxSheet: Internal.Xlsx.Sheet = xlsxBook.sheet(1);
 const xlsxCount: number = xlsxSheet.eachRow((rows, startRow) => { console.log(startRow, rows.length); return rows.length < 10; }, { batch: 100, header: true });
 const xlsxCell: Internal.Xlsx.CellValue | Internal.Xlsx.CellDetail = xlsxSheet.cell(2, 'B', { cells: true });
+const xlsxCellStyleId: number = (xlsxCell as Internal.Xlsx.CellDetail).style;
+const xlsxCellMerged: string | undefined = (xlsxCell as Internal.Xlsx.CellDetail).merged;
 const xlsxStyle: number = xlsxBook.createStyle({ font: { bold: true }, border: { bottom: { style: 'double', color: '#FF0000' } } });
 xlsxSheet.set('D1', { f: 'SUM(B2:B10)', style: xlsxStyle });
 xlsxSheet.setRows(2, [[1, 2], [3, 4]], { style: { fill: '#FFF2CC' } });
 xlsxSheet.addConditionalFormat('B2:B100', { type: 'cellIs', operator: 'gt', value: 100, style: { fill: '#C6EFCE', font: { color: '#006100' } } });
 xlsxSheet.addConditionalFormat('C2:C100', { type: 'colorScale', colors: ['#F8696B', '#63BE7B'], points: ['min', { type: 'percentile', value: 90 }] });
 xlsxSheet.addValidation('E2:E100', { type: 'list', values: ['Yes', 'No'], error: { style: 'warning', text: 'Yes or No' } });
-const xlsxRuleTypes: string[] = [...xlsxSheet.conditionalFormats().map(r => r.type), ...xlsxSheet.validations().map(r => r.type)];
+const xlsxRuleTypes: string[] = [...xlsxSheet.conditionalFormats().map(e => e.rule.type), ...xlsxSheet.validations().map(e => e.rule.type)];
+const xlsxRuleRanges: string[] = xlsxSheet.conditionalFormats().map(e => e.range);
 const xlsxHits: Internal.Xlsx.FindHit[] = xlsxSheet.find('total', { caseSensitive: false, limit: 10 });
 xlsxSheet.sort('B', { desc: true, hasHeader: true });
 xlsxBook.save('a-sum.xlsx', { password: null });
@@ -434,3 +437,5 @@ xlsx.isAvailableAsync();
 xlsx.read('a.xlsx', { header: ['Name'] });
 // @ts-expect-error encrypt needs its options.
 xlsx.encrypt('a.xlsx');
+// @ts-expect-error a rule read back sits under `rule`, next to its `range`.
+xlsx.open('a.xlsx').sheet(1).validations().map(e => e.type);
