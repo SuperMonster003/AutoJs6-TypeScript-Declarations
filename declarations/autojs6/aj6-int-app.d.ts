@@ -613,6 +613,15 @@ declare namespace Intent {
 
     namespace ShortForm {
 
+        /**
+         * Activity short forms of app.startActivity and app.startDualActivity.
+         * In packaged apps (AutoJs6 6.8.1 and later) only 'settings' / 'preferences' / 'pref' (the packaged app's own settings page)
+         * and 'console' / 'log' (its own log page) are available; the other short forms belong to pages of AutoJs6 itself and throw
+         * an error that names them.
+         * zh-CN: app.startActivity 与 app.startDualActivity 的页面简称.
+         * 打包应用中 (AutoJs6 6.8.1 起) 只能使用 'settings' / 'preferences' / 'pref' (打包应用自己的设置页) 与 'console' / 'log' (它自己的日志页);
+         * 其余简称对应 AutoJs6 自身的页面, 抛出含该简称的错误.
+         */
         type Activity = 'settings' | 'preferences' | 'pref' | 'console' | 'log' | 'homepage' | 'home' | 'about' | 'build' | 'documentation' | 'doc' | 'docs';
 
         type Broadcast = 'inspect_layout_bounds' | 'layout_bounds' | 'bounds' | 'inspect_layout_hierarchy' | 'layout_hierarchy' | 'hierarchy';
