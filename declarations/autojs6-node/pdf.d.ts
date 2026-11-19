@@ -144,6 +144,14 @@ declare module "pdf" {
         readonly children: OutlineItem[];
     }
 
+    /**
+     * The outline as a tree (an empty array when there is none), with the non-enumerable `truncated`: true when the
+     * outline is larger than one answer of the plugin (about 320,000 characters, about 7,500 entries with short titles)
+     * and only its first entries came back, false otherwise. A new array (`concat`, `slice`, `map`, a JSON round trip)
+     * does not carry it; the array fits `setOutline` as it is.
+     */
+    type Outline = OutlineItem[] & { readonly truncated: boolean };
+
     /** `rect` is the union of `rects` (`[left, top, right, bottom]` in points); a hit that wraps lines has several rects. */
     interface SearchHit {
         readonly page: number;
@@ -567,8 +575,8 @@ declare module "pdf" {
         infoAsync(path: string, options?: PasswordOptions | null): PdfPromise<PdfInfo>;
         text(path: string, options?: TextOptions | null): PdfPromise<TextResult>;
         textAsync(path: string, options?: TextOptions | null): PdfPromise<TextResult>;
-        outline(path: string, options?: PasswordOptions | null): PdfPromise<OutlineItem[]>;
-        outlineAsync(path: string, options?: PasswordOptions | null): PdfPromise<OutlineItem[]>;
+        outline(path: string, options?: PasswordOptions | null): PdfPromise<Outline>;
+        outlineAsync(path: string, options?: PasswordOptions | null): PdfPromise<Outline>;
         search(path: string, keyword: string, options?: SearchOptions | null): PdfPromise<SearchHit[]>;
         searchAsync(path: string, keyword: string, options?: SearchOptions | null): PdfPromise<SearchHit[]>;
         render(path: string, page: number, options: ModuleRenderOptions & { encoding: 'base64' }): PdfPromise<RenderedBase64>;
@@ -679,8 +687,8 @@ declare module "pdf" {
         pageSizeAsync(page: number): PdfPromise<PageInfo>;
         text(pagesOrOptions?: PageRange | TextOptions | null): PdfPromise<TextResult>;
         textAsync(pagesOrOptions?: PageRange | TextOptions | null): PdfPromise<TextResult>;
-        outline(): PdfPromise<OutlineItem[]>;
-        outlineAsync(): PdfPromise<OutlineItem[]>;
+        outline(): PdfPromise<Outline>;
+        outlineAsync(): PdfPromise<Outline>;
         search(keyword: string, options?: SearchOptions | null): PdfPromise<SearchHit[]>;
         searchAsync(keyword: string, options?: SearchOptions | null): PdfPromise<SearchHit[]>;
         render(page: number, options: ModuleRenderOptions & { encoding: 'base64' }): PdfPromise<RenderedBase64>;

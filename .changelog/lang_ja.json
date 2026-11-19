@@ -55,7 +55,7 @@
         },
         {
           "category": "feature",
-          "text": "グローバルモジュール pdf / $pdf の宣言 (AutoJs6 6.8.1, 3-Paper PDF プラグインが必要): 文書情報, テキスト抽出 (OCR は任意), アウトライン, 検索, ページのレンダリング, 埋め込み画像の一覧と書き出し, ページの結合, 分割, 抽出, 削除, 並べ替えと回転, 画像 / テキスト / HTML からの PDF 作成, 暗号化と復号, PdfDocument 文書オブジェクト, PdfViewSession ビューアーセッション (page / close イベント), 各メソッドの Async 形式 (cancel 付きの Promise を返す), 進捗コールバック onProgress, オプション, 結果の型と PdfError のエラーコード; text は pages / sources プロパティ付きの文字列配列を, render は ImageWrapper を返す; Node.js / Bun の pdf 宣言を同期"
+          "text": "グローバルモジュール pdf / $pdf の宣言 (AutoJs6 6.8.1, 3-Paper PDF プラグインが必要): 文書情報, テキスト抽出 (OCR は任意), アウトライン, 検索, ページのレンダリング, 埋め込み画像の一覧と書き出し, ページの結合, 分割, 抽出, 削除, 並べ替えと回転, 画像 / テキスト / HTML からの PDF 作成, 暗号化と復号, PdfDocument 文書オブジェクト, PdfViewSession ビューアーセッション (page / close イベント), 各メソッドの Async 形式 (cancel 付きの Promise を返す), 進捗コールバック onProgress, オプション, 結果の型と PdfError のエラーコード; text は pages / sources プロパティ付きの文字列配列を, outline は truncated プロパティ付きのアウトライン配列 (アウトラインがプラグインの 1 回の応答に収まらず先頭部分だけが返されたときは true) を, render は ImageWrapper を返す; Node.js / Bun の pdf 宣言を同期"
         },
         {
           "category": "feature",

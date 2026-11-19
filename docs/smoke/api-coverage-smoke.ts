@@ -342,6 +342,7 @@ const pdfTextSources: Array<'text' | 'ocr'> = pdfTexts.sources;
 const pdfFirstText: string = pdfTexts[0] + pdfTexts.pages[0];
 const pdfHits: Internal.Pdf.SearchHit[] = pdf.search('/sdcard/Download/a.pdf', 'total', { caseSensitive: true, limit: 50 });
 const pdfOutline: Internal.Pdf.OutlineItem[] = pdf.outline('a.pdf')[0].children;
+const pdfOutlineTruncated: boolean = pdf.outline('a.pdf').truncated;
 const pdfPage: ImageWrapper = pdf.render('/sdcard/Download/a.pdf', 1, { width: 1080, transparent: true });
 pdfPage.recycle();
 const pdfRendered: Internal.Pdf.RenderedFile = pdf.renderToFile('/sdcard/Download/a.pdf', 2, { format: 'jpg', quality: 80 });

@@ -92,12 +92,15 @@ declare namespace Internal {
         /**
          * The bookmarks (outline) of a document as a tree; an empty array when it has none. One answer holds about
          * 320,000 characters of outline (about 7,500 entries with short titles): a larger outline answers its first
-         * entries only, without a mark. The answer fits {@link setOutline} as it is.
+         * entries only, and the non-enumerable `truncated` of the array says so. The answer fits {@link setOutline} as it is.
+         * @example
+         * let items = pdf.outline(path);
+         * if (items.truncated) console.warn(`Only the first ${items.length} top-level entries came back`);
          * @since 6.8.1
          */
-        outline(path: string, options?: Pdf.PasswordOptions | null): Pdf.OutlineItem[];
+        outline(path: string, options?: Pdf.PasswordOptions | null): Pdf.Outline;
         /** @since 6.8.1 */
-        outlineAsync(path: string, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.OutlineItem[]>;
+        outlineAsync(path: string, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.Outline>;
 
         /**
          * Finds `keyword` (1 to 256 characters) in the text layer; at most `limit` hits (1000 by default and at most).
@@ -613,6 +616,13 @@ declare namespace Internal {
             readonly children: OutlineItem[];
         }
 
+        /**
+         * The outline as a tree, with the non-enumerable read-only `truncated`: true when the outline is larger than one
+         * answer of the plugin (about 320,000 characters) and only its first entries came back, false otherwise. A new
+         * array (`concat`, `slice`, `map`, a JSON round trip) does not carry it.
+         */
+        type Outline = OutlineItem[] & { readonly truncated: boolean };
+
         interface DocumentSearchOptions extends PageOptions {
             /** Default false. */
             caseSensitive?: boolean;
@@ -1042,8 +1052,8 @@ declare namespace Internal {
             /** A page range, or the options. */
             text(pagesOrOptions?: PageRange | DocumentTextOptions | null): Texts;
             textAsync(pagesOrOptions?: PageRange | DocumentTextOptions | null): PdfPromise<Texts>;
-            outline(): OutlineItem[];
-            outlineAsync(): PdfPromise<OutlineItem[]>;
+            outline(): Outline;
+            outlineAsync(): PdfPromise<Outline>;
             search(keyword: string, options?: DocumentSearchOptions | null): SearchHit[];
             searchAsync(keyword: string, options?: DocumentSearchOptions | null): PdfPromise<SearchHit[]>;
             /** The image is the script's to recycle. */
