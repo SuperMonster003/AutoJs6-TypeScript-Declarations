@@ -3,7 +3,7 @@
 // Definitions by: SuperMonster003 <https://github.com/SuperMonster003>
 // TypeScript Version: 5.1.3
 //
-// Last modified: Nov 13, 2026
+// Last modified: Nov 19, 2026
 
 /// <reference path="./index.d.ts" />
 
@@ -15,6 +15,7 @@
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/modules/pdf/PdfJsErrors.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/pdf/PdfMethods.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/pdf/PdfScriptArguments.kt
+ * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/pdf/PdfEditArguments.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/pdf/PdfScriptValues.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/core/plugin/pdf/PdfOcr.kt
  * @Source %AutoJs6%/plugin-api/pdf-api/src/main/java/org/autojs/plugin/pdf/api/PdfContract.kt
@@ -42,6 +43,11 @@ declare namespace Internal {
      * or `undefined`, and is left out when it is any other value (that value is then the next argument). The default
      * output is `/sdcard/Documents/3-Paper PDF/<source>-<operation>-<time>.pdf` (`<source>-render-p<page>-<time>.<ext>`
      * for {@link renderToFile}); results carry the real path. Page numbers start at 1.
+     *
+     * Forms, watermarks and stamps, searchable PDFs, compression and document properties ({@link forms} to
+     * {@link makeSearchable}) need 3-Paper PDF 1.1.0 or later: with 1.0.x they throw (or reject with) `UNSUPPORTED`.
+     * They write copies like the page operations do; an encrypted input needs its owner password (`PERMISSION_DENIED`
+     * otherwise) and the copy is not encrypted.
      *
      * @see https://docs.autojs6.com/#/pdf
      */
@@ -84,7 +90,9 @@ declare namespace Internal {
         textAsync(path: string, options?: Pdf.TextOptions | null): Pdf.PdfPromise<Pdf.Texts>;
 
         /**
-         * The bookmarks (outline) of a document as a tree; an empty array when it has none.
+         * The bookmarks (outline) of a document as a tree; an empty array when it has none. One answer holds about
+         * 320,000 characters of outline (about 7,500 entries with short titles): a larger outline answers its first
+         * entries only, without a mark. The answer fits {@link setOutline} as it is.
          * @since 6.8.1
          */
         outline(path: string, options?: Pdf.PasswordOptions | null): Pdf.OutlineItem[];
@@ -283,6 +291,135 @@ declare namespace Internal {
         decryptAsync(path: string, options?: Pdf.PasswordOptions): Pdf.PdfPromise<Pdf.PdfResult>;
 
         /**
+         * The fields of the document's form, empty without one. Needs 3-Paper PDF 1.1.0 or later, like the methods below
+         * up to {@link makeSearchable}.
+         * @since 6.8.1
+         * @example
+         * let names = pdf.forms('./application.pdf').filter(f => f.type === 'text' && !f.readOnly).map(f => f.name);
+         */
+        forms(path: string, options?: Pdf.PasswordOptions | null): Pdf.PdfFormField[];
+        /** @since 6.8.1 */
+        formsAsync(path: string, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.PdfFormField[]>;
+
+        /**
+         * Fills fields by their fully qualified names and writes a copy; an XFA form is `UNSUPPORTED`, a name the form does
+         * not have is `INVALID_ARGUMENT` unless `ignoreMissing`. `NeedAppearances` is not set. The system renderer of
+         * Android 14 and earlier (also {@link render}, the plugin's viewer and file previews) does not draw form fields:
+         * use `flatten` for values that have to show or print there.
+         * @since 6.8.1
+         * @example
+         * pdf.fillForm('./application.pdf', './application-filled.pdf', { 'applicant.name': 'Alex', agree: true }, { flatten: true });
+         */
+        fillForm(path: string, output: Pdf.Output, values: Pdf.FormValues, options?: Pdf.FillFormOptions | null): Pdf.FillFormResult;
+        /** @since 6.8.1 */
+        fillForm(path: string, values: Pdf.FormValues, options?: Pdf.FillFormOptions | null): Pdf.FillFormResult;
+        /** @since 6.8.1 */
+        fillFormAsync(path: string, output: Pdf.Output, values: Pdf.FormValues, options?: Pdf.FillFormOptions | null): Pdf.PdfPromise<Pdf.FillFormResult>;
+        /** @since 6.8.1 */
+        fillFormAsync(path: string, values: Pdf.FormValues, options?: Pdf.FillFormOptions | null): Pdf.PdfPromise<Pdf.FillFormResult>;
+
+        /**
+         * Writes a copy with a text or image watermark on the pages.
+         * @since 6.8.1
+         * @example
+         * pdf.watermark('./report.pdf', { text: 'DRAFT', pages: '2-' });
+         */
+        watermark(path: string, output: Pdf.Output, options: Pdf.WatermarkOptions): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        watermark(path: string, options: Pdf.WatermarkOptions): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        watermarkAsync(path: string, output: Pdf.Output, options: Pdf.WatermarkOptions): Pdf.PdfPromise<Pdf.PdfResult>;
+        /** @since 6.8.1 */
+        watermarkAsync(path: string, options: Pdf.WatermarkOptions): Pdf.PdfPromise<Pdf.PdfResult>;
+
+        /**
+         * Writes a copy with page numbers, a header, a footer and stamp items.
+         * @since 6.8.1
+         * @example
+         * pdf.stamp('./report.pdf', { pageNumbers: { format: '{page} / {total}', start: 3 }, header: { right: '{name}' } });
+         */
+        stamp(path: string, output: Pdf.Output, options: Pdf.StampOptions): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        stamp(path: string, options: Pdf.StampOptions): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        stampAsync(path: string, output: Pdf.Output, options: Pdf.StampOptions): Pdf.PdfPromise<Pdf.PdfResult>;
+        /** @since 6.8.1 */
+        stampAsync(path: string, options: Pdf.StampOptions): Pdf.PdfPromise<Pdf.PdfResult>;
+
+        /**
+         * Writes recognized lines as an invisible text layer and writes a copy; pages with a text layer are skipped unless
+         * `force`. An empty `layers` still writes the copy.
+         * @since 6.8.1
+         */
+        addTextLayer(path: string, output: Pdf.Output, layers: Pdf.TextLayerPage[], options?: Pdf.AddTextLayerOptions | null): Pdf.TextLayerResult;
+        /** @since 6.8.1 */
+        addTextLayer(path: string, layers: Pdf.TextLayerPage[], options?: Pdf.AddTextLayerOptions | null): Pdf.TextLayerResult;
+        /** @since 6.8.1 */
+        addTextLayerAsync(path: string, output: Pdf.Output, layers: Pdf.TextLayerPage[], options?: Pdf.AddTextLayerOptions | null): Pdf.PdfPromise<Pdf.TextLayerResult>;
+        /** @since 6.8.1 */
+        addTextLayerAsync(path: string, layers: Pdf.TextLayerPage[], options?: Pdf.AddTextLayerOptions | null): Pdf.PdfPromise<Pdf.TextLayerResult>;
+
+        /**
+         * Writes a smaller copy: images above the target resolution are recompressed and unused objects dropped; the
+         * result may still be larger than the source.
+         * @since 6.8.1
+         * @example
+         * let r = pdf.compress('./scan.pdf', { preset: 'low' });
+         * console.log(r.sourceBytes, r.sizeBytes, r.images.recompressed);
+         */
+        compress(path: string, output?: Pdf.Output, options?: Pdf.CompressOptions | null): Pdf.CompressResult;
+        /** @since 6.8.1 */
+        compress(path: string, options: Pdf.CompressOptions): Pdf.CompressResult;
+        /** @since 6.8.1 */
+        compressAsync(path: string, output?: Pdf.Output, options?: Pdf.CompressOptions | null): Pdf.PdfPromise<Pdf.CompressResult>;
+        /** @since 6.8.1 */
+        compressAsync(path: string, options: Pdf.CompressOptions): Pdf.PdfPromise<Pdf.CompressResult>;
+
+        /**
+         * Writes a copy with the given document information entries changed.
+         * @since 6.8.1
+         * @example
+         * pdf.setInfo('./report.pdf', null, { title: 'Annual report', keywords: null });
+         */
+        setInfo(path: string, output: Pdf.Output, info: Pdf.InfoFields, options?: Pdf.PasswordOptions | null): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        setInfo(path: string, info: Pdf.InfoFields, options?: Pdf.PasswordOptions | null): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        setInfoAsync(path: string, output: Pdf.Output, info: Pdf.InfoFields, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.PdfResult>;
+        /** @since 6.8.1 */
+        setInfoAsync(path: string, info: Pdf.InfoFields, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.PdfResult>;
+
+        /**
+         * Writes a copy whose outline is `items` (an empty array or `null` removes it); {@link outline} answers fit as
+         * they are. With two arguments a `null` second argument is `items`.
+         * @since 6.8.1
+         */
+        setOutline(path: string, output: Pdf.Output, items: Pdf.OutlineEntry[] | null, options?: Pdf.PasswordOptions | null): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        setOutline(path: string, items: Pdf.OutlineEntry[] | null, options?: Pdf.PasswordOptions | null): Pdf.PdfResult;
+        /** @since 6.8.1 */
+        setOutlineAsync(path: string, output: Pdf.Output, items: Pdf.OutlineEntry[] | null, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.PdfResult>;
+        /** @since 6.8.1 */
+        setOutlineAsync(path: string, items: Pdf.OutlineEntry[] | null, options?: Pdf.PasswordOptions | null): Pdf.PdfPromise<Pdf.PdfResult>;
+
+        /**
+         * Recognizes the pages without a text layer with the OCR plugin and writes a copy with an invisible text layer;
+         * `OCR_UNAVAILABLE` without an OCR engine. An encrypted input without its owner password fails with
+         * `PERMISSION_DENIED` once the recognition is done.
+         * @since 6.8.1
+         * @example
+         * let r = pdf.makeSearchable('./scan.pdf', './scan-searchable.pdf', { ocrOptions: { mode: 'paddle' } });
+         * console.log(r.ocrPages, r.lines);
+         */
+        makeSearchable(path: string, output?: Pdf.Output, options?: Pdf.MakeSearchableOptions | null): Pdf.SearchableResult;
+        /** @since 6.8.1 */
+        makeSearchable(path: string, options: Pdf.MakeSearchableOptions): Pdf.SearchableResult;
+        /** @since 6.8.1 */
+        makeSearchableAsync(path: string, output?: Pdf.Output, options?: Pdf.MakeSearchableOptions | null): Pdf.PdfPromise<Pdf.SearchableResult>;
+        /** @since 6.8.1 */
+        makeSearchableAsync(path: string, options: Pdf.MakeSearchableOptions): Pdf.PdfPromise<Pdf.SearchableResult>;
+
+        /**
          * Opens a document in the plugin and keeps it open until its `close()` or the script exits (at most 8 per script,
          * else `LIMIT_EXCEEDED`), so several calls skip the repeated opening.
          * @since 6.8.1
@@ -363,7 +500,8 @@ declare namespace Internal {
             readonly prototype: PdfError;
         }
 
-        type ProgressStage = 'opening' | 'processing' | 'writing' | 'ocr' | string;
+        /** `'verifying'` follows the writing of {@link Pdf.compress}; {@link Pdf.makeSearchable} reports `'ocr'` before writing. */
+        type ProgressStage = 'opening' | 'processing' | 'writing' | 'verifying' | 'ocr' | string;
 
         interface Progress {
             /** The id of the call. */
@@ -429,6 +567,10 @@ declare namespace Internal {
             readonly encrypted: boolean;
             readonly permissions: Permissions;
             readonly sizeBytes: number | null;
+            /** The number of form fields (a radio group counts once); 3-Paper PDF 1.1.0 or later. */
+            readonly formFieldCount?: number;
+            /** Only for a document with an XFA form, which {@link Pdf.fillForm} does not fill; 3-Paper PDF 1.1.0 or later. */
+            readonly xfa?: 'static' | 'dynamic';
         }
 
         /** One string per requested page, with the non-enumerable `pages` and `sources` in the same order. */
@@ -648,6 +790,239 @@ declare namespace Internal {
             rotate?: number | { degrees: number, pages?: PageRange };
         }
 
+        type FormFieldType = 'text' | 'checkbox' | 'radio' | 'combo' | 'list' | 'button' | 'signature' | string;
+
+        /** A form field value: text, a check state, the chosen values of a list, or null for none. */
+        type FormValue = string | boolean | string[] | null;
+
+        /** `[left, top, right, bottom]` in points on the displayed page, like search hits. */
+        type Rect = [number, number, number, number];
+
+        /**
+         * A field of the document's form ({@link Pdf.forms}). `page` and `rect` are those of the first widget, null for a
+         * field without a widget on a page; `options` comes with radio, combo and list fields (a choice without a label
+         * shows its value), `multiline`, `password` and `maxLength` with text fields, `multiSelect` with list fields and
+         * `signed` with signature fields.
+         */
+        interface PdfFormField {
+            /** The fully qualified name {@link Pdf.fillForm} takes. */
+            readonly name: string;
+            readonly type: FormFieldType;
+            readonly value: FormValue;
+            readonly defaultValue: FormValue;
+            readonly label: string | null;
+            readonly readOnly: boolean;
+            readonly required: boolean;
+            readonly page: number | null;
+            readonly rect: Rect | null;
+            readonly widgets: Array<{ readonly page: number; readonly rect: Rect | null }>;
+            readonly options?: Array<{ readonly value: string; readonly label: string }>;
+            readonly multiline?: boolean;
+            readonly password?: boolean;
+            readonly maxLength?: number | null;
+            readonly multiSelect?: boolean;
+            readonly signed?: boolean;
+        }
+
+        /**
+         * Fully qualified field names to a text, a check state, the chosen values, or null (back to the default value); a
+         * finite number is taken as its text. A field called `onProgress` cannot be filled: it is read as the call's
+         * progress listener.
+         */
+        type FormValues = Record<string, FormValue | number>;
+
+        interface FillFormOptions extends PasswordOptions {
+            /** `true` flattens every field, an array the fields it names; flattened fields are no longer editable. */
+            flatten?: boolean | string[];
+            /** Skips names the form does not have instead of `INVALID_ARGUMENT`. */
+            ignoreMissing?: boolean;
+        }
+
+        /** A written PDF file of {@link Pdf.fillForm}, with the number of fields it filled. */
+        interface FillFormResult extends PdfResult {
+            readonly filled: number;
+        }
+
+        type StampPositionName = 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center' | 'center-right'
+            | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+        /** A position name or `[x, y]` in points. */
+        type StampPosition = StampPositionName | [number, number];
+
+        /** `#RRGGBB` or `#AARRGGBB`. */
+        type StampColor = string;
+
+        /** The keys of every stamp item. */
+        interface StampItemPlacement {
+            pages?: PageRange;
+            position?: StampPosition;
+            offsetX?: number;
+            offsetY?: number;
+            /** Degrees counterclockwise. */
+            rotation?: number;
+            /** 0 to 1. */
+            opacity?: number;
+            /** Repeats the item over the page, `gapX` / `gapY` points apart; at most 4096 copies per item and page (else `LIMIT_EXCEEDED`). */
+            tile?: boolean;
+            gapX?: number;
+            gapY?: number;
+            /** `'over'` the page content (default) or `'under'` it. */
+            layer?: 'over' | 'under';
+            margin?: number;
+        }
+
+        /** Placeholders `{page}`, `{total}`, `{date}` and `{name}` (the source file name); at most 4096 characters. */
+        interface StampTextKeys {
+            text: string;
+            fontSize?: number;
+            color?: StampColor;
+            bold?: boolean;
+            italic?: boolean;
+        }
+
+        /**
+         * `image` is a path (64 MiB and 16,000,000 pixels at most); `width` / `height` in points, or `scale`. A JPEG is
+         * embedded as it is, other images are re-encoded losslessly.
+         */
+        interface StampImageKeys {
+            image: string;
+            width?: number;
+            height?: number;
+            scale?: number;
+        }
+
+        /**
+         * One of `text` and `image`. Text: counterclockwise 45 degrees, opacity 0.3 and grey by default, sized to half the
+         * page width and centered; image: rotation 0 and opacity 0.3 by default. Keys of the other kind are `INVALID_ARGUMENT`.
+         */
+        type WatermarkOptions = StampItemPlacement & PasswordOptions & (
+            | (StampTextKeys & { fontPath?: string })
+            | StampImageKeys);
+
+        /** A complete stamp item of `stamp`'s `items`; `pageOffset` adds to the `{page}` it shows. */
+        type StampItem = StampItemPlacement & (
+            | ({ type: 'text', pageOffset?: number } & StampTextKeys)
+            | ({ type: 'image' } & StampImageKeys));
+
+        /** The style keys of `pageNumbers`, `header` and `footer`, over the top-level defaults of {@link Pdf.stamp}. */
+        interface StampTextStyle {
+            pages?: PageRange;
+            fontSize?: number;
+            color?: StampColor;
+            opacity?: number;
+            bold?: boolean;
+            italic?: boolean;
+            offsetX?: number;
+            offsetY?: number;
+            margin?: number;
+            layer?: 'over' | 'under';
+        }
+
+        interface PageNumbersOptions extends StampTextStyle {
+            /** `'{page} / {total}'` by default. */
+            format?: string;
+            /** `'bottom-center'` by default. */
+            position?: StampPosition;
+            /** The number the first page they are drawn on shows (1 to 1000000); later pages count on from it. */
+            start?: number;
+        }
+
+        /** A string is centered; an object names the `left`, `center` and `right` texts. */
+        type StampRow = string | ({ left?: string, center?: string, right?: string } & StampTextStyle);
+
+        /** At least one of `pageNumbers`, `header`, `footer` and a non-empty `items`; 64 items and 16 images at most. */
+        interface StampOptions extends PasswordOptions {
+            /** `true`: `'{page} / {total}'` at the bottom center. */
+            pageNumbers?: boolean | PageNumbersOptions;
+            header?: StampRow;
+            footer?: StampRow;
+            items?: StampItem[];
+            /** Defaults of `pageNumbers`, `header` and `footer` (not of `items`); `fontSize` is 10 by default. */
+            fontSize?: number;
+            color?: StampColor;
+            margin?: number;
+            pages?: PageRange;
+            /** Draws every text of the call. */
+            fontPath?: string;
+        }
+
+        /** `bounds` in pixels of the `width` x `height` image the lines were recognized on: `[l, t, r, b]` or an object. */
+        interface TextLayerLine {
+            text: string;
+            bounds: [number, number, number, number] | { left: number, top: number, right: number, bottom: number };
+        }
+
+        interface TextLayerPage {
+            page: number;
+            width: number;
+            height: number;
+            lines: TextLayerLine[];
+        }
+
+        interface AddTextLayerOptions extends PasswordOptions {
+            /** Also writes pages that have a text layer already (skipped by default). */
+            force?: boolean;
+        }
+
+        /** A written PDF file with an invisible text layer: the pages and lines written and the pages skipped. */
+        interface TextLayerResult extends PdfResult {
+            readonly layerPages: number;
+            readonly skippedPages: number;
+            readonly lines: number;
+        }
+
+        /** `low` (96 dpi, quality 60), `medium` (default, 150 dpi, quality 75) or `high` (220 dpi, quality 85). */
+        interface CompressOptions extends PasswordOptions {
+            preset?: 'low' | 'medium' | 'high';
+            /** 36 to 1200; before the preset's. */
+            imageDpi?: number;
+            /** 1 to 100; before the preset's. */
+            imageQuality?: number;
+            removeMetadata?: boolean;
+            objectStreams?: boolean;
+        }
+
+        /** `sizeBytes` may exceed `sourceBytes`. */
+        interface CompressResult extends PdfResult {
+            readonly sourceBytes: number | null;
+            readonly images: { readonly total: number; readonly recompressed: number; readonly skipped: number };
+            readonly objectStreams: boolean;
+        }
+
+        /** Null clears an entry, a key left out keeps it; the producer and the dates are written by the plugin. */
+        interface InfoFields {
+            title?: string | null;
+            author?: string | null;
+            subject?: string | null;
+            keywords?: string | null;
+            creator?: string | null;
+        }
+
+        /** {@link Pdf.outline} answers fit as they are (`level` is ignored); `page` null or 0 for an entry without a destination. */
+        interface OutlineEntry {
+            title: string;
+            page?: number | null;
+            children?: OutlineEntry[];
+        }
+
+        interface MakeSearchableOptions extends PasswordOptions {
+            /** All pages by default. */
+            pages?: PageRange;
+            /** Also recognizes pages that have a text layer already (by default only pages without one). */
+            force?: boolean;
+            /** 1 to 2400, 300 by default. */
+            ocrDpi?: number;
+            ocrOptions?: OcrOptions;
+        }
+
+        /** A written PDF file of {@link Pdf.makeSearchable}: the pages recognized, the pages and lines written, the pages skipped. */
+        interface SearchableResult extends TextLayerResult {
+            readonly ocrPages: number;
+        }
+
+        /** The options of a {@link PdfDocument} method: the document's password applies, `password` is `INVALID_ARGUMENT`. */
+        type DocumentOptions<T> = T extends unknown ? Omit<T, 'password'> : never;
+
         /**
          * A document kept open by {@link Pdf.open}. No method takes a `password` (the document is already open); each has
          * an `xxxAsync` form as on the module. Calls after `close()` are `SESSION_CLOSED`; the script's exit closes it.
@@ -690,6 +1065,78 @@ declare namespace Internal {
             save(options?: SaveOptions): PdfResult;
             saveAsync(output: Output, options?: SaveOptions | null): PdfPromise<PdfResult>;
             saveAsync(options?: SaveOptions): PdfPromise<PdfResult>;
+            /**
+             * The module methods of 3-Paper PDF 1.1.0 ({@link Pdf.forms} to {@link Pdf.makeSearchable}) on the file of
+             * this document, with the password it was opened with; `setInfo` and `setOutline` take no options here.
+             * @since 6.8.1
+             */
+            forms(): PdfFormField[];
+            /** @since 6.8.1 */
+            formsAsync(): PdfPromise<PdfFormField[]>;
+            /** @since 6.8.1 */
+            fillForm(output: Output, values: FormValues, options?: DocumentOptions<FillFormOptions> | null): FillFormResult;
+            /** @since 6.8.1 */
+            fillForm(values: FormValues, options?: DocumentOptions<FillFormOptions> | null): FillFormResult;
+            /** @since 6.8.1 */
+            fillFormAsync(output: Output, values: FormValues, options?: DocumentOptions<FillFormOptions> | null): PdfPromise<FillFormResult>;
+            /** @since 6.8.1 */
+            fillFormAsync(values: FormValues, options?: DocumentOptions<FillFormOptions> | null): PdfPromise<FillFormResult>;
+            /** @since 6.8.1 */
+            watermark(output: Output, options: DocumentOptions<WatermarkOptions>): PdfResult;
+            /** @since 6.8.1 */
+            watermark(options: DocumentOptions<WatermarkOptions>): PdfResult;
+            /** @since 6.8.1 */
+            watermarkAsync(output: Output, options: DocumentOptions<WatermarkOptions>): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            watermarkAsync(options: DocumentOptions<WatermarkOptions>): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            stamp(output: Output, options: DocumentOptions<StampOptions>): PdfResult;
+            /** @since 6.8.1 */
+            stamp(options: DocumentOptions<StampOptions>): PdfResult;
+            /** @since 6.8.1 */
+            stampAsync(output: Output, options: DocumentOptions<StampOptions>): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            stampAsync(options: DocumentOptions<StampOptions>): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            addTextLayer(output: Output, layers: TextLayerPage[], options?: DocumentOptions<AddTextLayerOptions> | null): TextLayerResult;
+            /** @since 6.8.1 */
+            addTextLayer(layers: TextLayerPage[], options?: DocumentOptions<AddTextLayerOptions> | null): TextLayerResult;
+            /** @since 6.8.1 */
+            addTextLayerAsync(output: Output, layers: TextLayerPage[], options?: DocumentOptions<AddTextLayerOptions> | null): PdfPromise<TextLayerResult>;
+            /** @since 6.8.1 */
+            addTextLayerAsync(layers: TextLayerPage[], options?: DocumentOptions<AddTextLayerOptions> | null): PdfPromise<TextLayerResult>;
+            /** @since 6.8.1 */
+            compress(output?: Output, options?: DocumentOptions<CompressOptions> | null): CompressResult;
+            /** @since 6.8.1 */
+            compress(options: DocumentOptions<CompressOptions>): CompressResult;
+            /** @since 6.8.1 */
+            compressAsync(output?: Output, options?: DocumentOptions<CompressOptions> | null): PdfPromise<CompressResult>;
+            /** @since 6.8.1 */
+            compressAsync(options: DocumentOptions<CompressOptions>): PdfPromise<CompressResult>;
+            /** @since 6.8.1 */
+            setInfo(output: Output, info: InfoFields): PdfResult;
+            /** @since 6.8.1 */
+            setInfo(info: InfoFields): PdfResult;
+            /** @since 6.8.1 */
+            setInfoAsync(output: Output, info: InfoFields): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            setInfoAsync(info: InfoFields): PdfPromise<PdfResult>;
+            /** With one argument, `doc.setOutline(null)` removes the outline (`null` is `items`). @since 6.8.1 */
+            setOutline(output: Output, items: OutlineEntry[] | null): PdfResult;
+            /** @since 6.8.1 */
+            setOutline(items: OutlineEntry[] | null): PdfResult;
+            /** @since 6.8.1 */
+            setOutlineAsync(output: Output, items: OutlineEntry[] | null): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            setOutlineAsync(items: OutlineEntry[] | null): PdfPromise<PdfResult>;
+            /** @since 6.8.1 */
+            makeSearchable(output?: Output, options?: DocumentOptions<MakeSearchableOptions> | null): SearchableResult;
+            /** @since 6.8.1 */
+            makeSearchable(options: DocumentOptions<MakeSearchableOptions>): SearchableResult;
+            /** @since 6.8.1 */
+            makeSearchableAsync(output?: Output, options?: DocumentOptions<MakeSearchableOptions> | null): PdfPromise<SearchableResult>;
+            /** @since 6.8.1 */
+            makeSearchableAsync(options: DocumentOptions<MakeSearchableOptions>): PdfPromise<SearchableResult>;
             /** Closes the document in the plugin; idempotent. */
             close(): void;
             /** `PdfDocument { path: ... }`, with `, closed` once closed. */

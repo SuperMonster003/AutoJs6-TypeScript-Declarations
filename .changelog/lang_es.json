@@ -59,6 +59,10 @@
         },
         {
           "category": "feature",
+          "text": "Declaraciones de los métodos de 3-Paper PDF 1.1.0 del módulo global pdf / $pdf (AutoJs6 6.8.1): lectura y relleno de formularios (forms, fillForm), marcas de agua de texto o imagen (watermark), números de página, encabezados, pies de página y sellos (stamp), escritura de una capa de texto (addTextLayer), compresión (compress), cambio de la información del documento y del esquema (setInfo, setOutline), creación de un PDF con búsqueda a partir de documentos escaneados (makeSearchable), la forma Async de cada método, los métodos homónimos de PdfDocument, tipos de opciones y de resultados como PdfFormField, formFieldCount / xfa de PdfInfo y la etapa de progreso verifying; con el plugin 1.0.x estos métodos fallan con UNSUPPORTED; se sincronizan las declaraciones pdf de Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "Declaraciones del módulo global xlsx / $xlsx (AutoJs6 6.8.1, requiere el plugin 3-Tally Sheet): información, lectura, escritura, anexado, conversión, combinación, división, eliminación de duplicados, recálculo, cifrado, descifrado y detección del formato de archivos xlsx / xlsm / xls / csv / tsv, las opciones de estilos, anchos de columna, altos de fila, celdas combinadas, paneles inmovilizados y autofiltro de la escritura y el anexado, la opción outputPassword de merge, los objetos libro Workbook y hoja Sheet devueltos por open / create (celdas, estilos, inserción y eliminación de filas y columnas, hipervínculos, comentarios, imágenes, formatos condicionales, validaciones de datos, búsqueda y ordenación), el escritor en flujo Writer devuelto por createWriter, la sesión del visor SheetViewSession (eventos select / close, reemplazada en el sitio cuando el mismo script vuelve a llamar a view), la forma Async de cada método (una Promise con cancel), la devolución de llamada onProgress, opciones, tipos de resultado y los códigos de XlsxError; los comentarios indican que las aplicaciones empaquetadas también pueden usarlo"
         },
         {

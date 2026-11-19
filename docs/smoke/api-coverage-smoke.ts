@@ -378,6 +378,40 @@ pdf.text('a.pdf', { layout: true });
 pdfDoc.search('total', { password: 'u' });
 // @ts-expect-error encrypt needs its options.
 pdf.encrypt('a.pdf');
+// pdf: 3-Paper PDF 1.1.0 (AutoJs6 6.8.1); forms, watermarks and stamps, text layers, compression and document properties.
+const pdfFields: Internal.Pdf.PdfFormField[] = pdf.forms('form.pdf', { password: 'owner-password' });
+const pdfFieldFacts: string = `${pdfFields[0].name} ${pdfFields[0].type} ${pdfFields[0].widgets[0].page} ${pdfFields[0].options?.[0].label}`;
+const pdfFormFieldCount: number | undefined = pdf.info('form.pdf').formFieldCount;
+const pdfFilled: number = pdf.fillForm('form.pdf', 'filled.pdf', { 'applicant.name': 'Alex', agree: true, colors: ['red'], age: 30, note: null }, { flatten: ['applicant.name'], ignoreMissing: true }).filled;
+pdf.fillForm('form.pdf', { agree: false });
+const pdfWatermarked: Promise<Internal.Pdf.PdfResult> = pdf.watermarkAsync('a.pdf', null, { text: 'DRAFT', rotation: 30, tile: true, gapX: 40, layer: 'under', color: '#80FF0000' });
+pdf.watermark('a.pdf', { image: '/sdcard/logo.png', position: 'bottom-right', scale: 0.5, opacity: 0.5 });
+pdf.stamp('a.pdf', { pageNumbers: { format: '{page} / {total}', start: 3 }, header: { right: '{name}', fontSize: 8 }, footer: '{date}', items: [{ type: 'image', image: 'seal.png', position: [400, 60] }] });
+const pdfLayered: Internal.Pdf.TextLayerResult = pdf.addTextLayer('scan.pdf', 'layered.pdf', [{ page: 1, width: 1240, height: 1754, lines: [{ text: 'Total', bounds: [100, 200, 300, 240] }] }], { force: true });
+const pdfLayerFacts: number = pdfLayered.layerPages + pdfLayered.skippedPages + pdfLayered.lines;
+const pdfCompressed: Internal.Pdf.CompressResult = pdf.compress('scan.pdf', { preset: 'low', imageDpi: 120, removeMetadata: true });
+const pdfCompressFacts: string = `${pdfCompressed.sourceBytes} ${pdfCompressed.images.recompressed} ${pdfCompressed.objectStreams}`;
+pdf.setInfo('a.pdf', null, { title: 'Report', keywords: null });
+pdf.setOutline('a.pdf', [{ title: 'Intro', page: 1, children: [{ title: 'Scope', page: 2 }] }]);
+pdf.setOutline('a.pdf', 'no-outline.pdf', null);
+const pdfSearchable: Internal.Pdf.PdfPromise<Internal.Pdf.SearchableResult> = pdf.makeSearchableAsync('scan.pdf', { pages: '1-3', ocrDpi: 300, ocrOptions: { mode: 'paddle' }, onProgress: p => console.log(p.stage) });
+const pdfFormDoc: Internal.Pdf.PdfDocument = pdf.open('form.pdf', { password: 'owner-password' });
+const pdfDocFields: string[] = pdfFormDoc.forms().map(f => f.name);
+pdfFormDoc.fillForm({ agree: true }, { flatten: true });
+pdfFormDoc.stamp('stamped.pdf', { pageNumbers: true });
+const pdfDocOcrPages: Promise<number> = pdfFormDoc.makeSearchableAsync().then(r => r.ocrPages);
+pdfFormDoc.setOutline(pdfFormDoc.outline());
+pdfFormDoc.setOutline(null);
+pdfFormDoc.setInfo({ author: 'Alex' });
+pdfFormDoc.close();
+// @ts-expect-error a watermark needs text or image.
+pdf.watermark('a.pdf', { opacity: 0.5 });
+// @ts-expect-error compress presets are 'low', 'medium' and 'high'.
+pdf.compress('a.pdf', { preset: 'max' });
+// @ts-expect-error a PdfDocument method takes no password.
+pdfFormDoc.fillForm({ agree: true }, { password: 'owner-password' });
+// @ts-expect-error setInfo of a PdfDocument takes no options.
+pdfFormDoc.setInfo('info.pdf', { title: 'Report' }, { onProgress: null });
 // xlsx: 3-Tally Sheet (AutoJs6 6.8.1); sync and Async forms, layout options, open workbooks, the streaming writer, rules and the viewer session.
 const xlsxAvailable: boolean = xlsx.isAvailable();
 const xlsxInfo: Internal.Xlsx.SheetFileInfo = xlsx.info('/sdcard/Download/a.xlsx', { password: 'secret' });

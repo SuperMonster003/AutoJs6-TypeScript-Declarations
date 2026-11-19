@@ -59,6 +59,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the 3-Paper PDF 1.1.0 methods of the global module pdf / $pdf (AutoJs6 6.8.1): reading and filling forms (forms, fillForm), text or image watermarks (watermark), page numbers, headers, footers and stamps (stamp), writing a text layer (addTextLayer), compression (compress), changing the document information and outline (setInfo, setOutline), making scanned documents searchable (makeSearchable), the Async form of each method, the PdfDocument methods of the same names, option and result types such as PdfFormField, formFieldCount / xfa of PdfInfo and the progress stage verifying; with plugin 1.0.x these methods fail with UNSUPPORTED; the Node.js / Bun pdf declarations are synced"
+        },
+        {
+          "category": "feature",
           "text": "Declarations of the global module xlsx / $xlsx (AutoJs6 6.8.1, needs the 3-Tally Sheet plugin): info, reading, writing, appending, converting, merging, splitting, deduplicating, recalculating, encrypting, decrypting and format sniffing of xlsx / xlsm / xls / csv / tsv files, the styles, column widths, row heights, merged cells, frozen panes and auto filter options of writing and appending, the outputPassword option of merge, the Workbook and Sheet objects returned by open / create (cells, styles, inserting and deleting rows and columns, hyperlinks, comments, images, conditional formats, data validations, find and sort), the Writer streaming writer returned by createWriter, the SheetViewSession viewer session (select / close events, replaced in place when the same script calls view again), the Async form of each method (a Promise with cancel), the onProgress callback, options, result types and the XlsxError codes; the comments note that packaged apps can use it too"
         },
         {

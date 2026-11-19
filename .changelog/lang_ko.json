@@ -59,6 +59,10 @@
         },
         {
           "category": "feature",
+          "text": "전역 모듈 pdf / $pdf의 3-Paper PDF 1.1.0 메서드 선언 (AutoJs6 6.8.1): 양식 읽기와 채우기 (forms, fillForm), 텍스트 또는 이미지 워터마크 (watermark), 페이지 번호, 머리글, 바닥글, 스탬프 (stamp), 텍스트 레이어 쓰기 (addTextLayer), 압축 (compress), 문서 정보와 개요 변경 (setInfo, setOutline), 스캔 문서로 검색 가능한 PDF 만들기 (makeSearchable), 각 메서드의 Async 형태, PdfDocument의 같은 이름 메서드, PdfFormField 등 옵션과 결과 타입, PdfInfo의 formFieldCount / xfa와 진행 단계 verifying; 플러그인이 1.0.x이면 이 메서드들은 UNSUPPORTED로 실패; Node.js / Bun의 pdf 선언 동기화"
+        },
+        {
+          "category": "feature",
           "text": "전역 모듈 xlsx / $xlsx 선언 (AutoJs6 6.8.1, 3-Tally Sheet 플러그인 필요): xlsx / xlsm / xls / csv / tsv 파일의 정보, 읽기, 쓰기, 추가, 변환, 병합, 분할, 중복 제거, 재계산, 암호화, 복호화와 형식 감지, 쓰기와 추가의 스타일, 열 너비, 행 높이, 셀 병합, 틀 고정과 자동 필터 옵션, merge의 outputPassword 옵션, open / create가 반환하는 Workbook 통합 문서와 Sheet 시트 객체 (셀, 스타일, 행과 열 삽입과 삭제, 하이퍼링크, 메모, 이미지, 조건부 서식, 데이터 유효성 검사, 찾기와 정렬), createWriter가 반환하는 Writer 스트리밍 작성기, SheetViewSession 뷰어 세션 (select / close 이벤트, 같은 스크립트가 다시 view하면 그 자리에서 교체), 각 메서드의 Async 형태 (cancel이 있는 Promise 반환), 진행 콜백 onProgress, 옵션, 결과 타입과 XlsxError 오류 코드; 패키지 앱에서도 쓸 수 있음을 주석에 명시"
         },
         {

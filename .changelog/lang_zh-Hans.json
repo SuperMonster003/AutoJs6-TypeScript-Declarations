@@ -59,6 +59,10 @@
         },
         {
           "category": "feature",
+          "text": "全局模块 pdf / $pdf 的声明补充 3-Paper PDF 1.1.0 的方法 (AutoJs6 6.8.1): 读取与填写表单 (forms, fillForm), 文字或图片水印 (watermark), 页码, 页眉, 页脚与印章 (stamp), 写入文本层 (addTextLayer), 压缩 (compress), 修改文档信息与大纲 (setInfo, setOutline), 为扫描件生成可搜索 PDF (makeSearchable), 各方法的 Async 形态, PdfDocument 的同名方法, PdfFormField 等选项与结果类型, PdfInfo 的 formFieldCount / xfa 与进度阶段 verifying; 插件为 1.0.x 时这些方法失败于 UNSUPPORTED; 同步 Node.js / Bun 的 pdf 声明"
+        },
+        {
+          "category": "feature",
           "text": "全局模块 xlsx / $xlsx 的声明 (AutoJs6 6.8.1, 需要 3-Tally Sheet 插件): xlsx / xlsm / xls / csv / tsv 文件的信息, 读取, 写入, 追加, 转换, 合并, 拆分, 去重, 重算, 加密, 解密与格式探测, 写入与追加的样式, 列宽, 行高, 合并单元格, 冻结窗格与自动筛选选项, merge 的 outputPassword 选项, open / create 返回的 Workbook 工作簿与 Sheet 工作表对象 (单元格, 样式, 插入与删除行列, 超链接, 批注, 图片, 条件格式, 数据验证, 查找与排序), createWriter 返回的 Writer 流式写入器, SheetViewSession 查看器会话 (select / close 事件, 同一脚本再次 view 时原地替换), 各方法的 Async 形态 (返回带 cancel 的 Promise), onProgress 进度回调, 选项, 结果类型与 XlsxError 错误码; 注释说明打包应用同样可用"
         },
         {

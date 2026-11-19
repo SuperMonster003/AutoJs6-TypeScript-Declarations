@@ -59,6 +59,10 @@
         },
         {
           "category": "feature",
+          "text": "グローバルモジュール pdf / $pdf の 3-Paper PDF 1.1.0 メソッドの宣言 (AutoJs6 6.8.1): フォームの読み取りと入力 (forms, fillForm), テキストまたは画像の透かし (watermark), ページ番号, ヘッダー, フッター, スタンプ (stamp), テキストレイヤーの書き込み (addTextLayer), 圧縮 (compress), 文書情報とアウトラインの変更 (setInfo, setOutline), スキャン文書からの検索可能な PDF の作成 (makeSearchable), 各メソッドの Async 形式, PdfDocument の同名メソッド, PdfFormField などのオプションと結果の型, PdfInfo の formFieldCount / xfa と進捗段階 verifying; プラグインが 1.0.x のときこれらのメソッドは UNSUPPORTED で失敗; Node.js / Bun の pdf 宣言を同期"
+        },
+        {
+          "category": "feature",
           "text": "グローバルモジュール xlsx / $xlsx の宣言 (AutoJs6 6.8.1, 3-Tally Sheet プラグインが必要): xlsx / xlsm / xls / csv / tsv ファイルの情報, 読み込み, 書き込み, 追記, 変換, 結合, 分割, 重複削除, 再計算, 暗号化, 復号と形式の判定, 書き込みと追記のスタイル, 列幅, 行の高さ, セル結合, ウィンドウ枠の固定とオートフィルターのオプション, merge の outputPassword オプション, open / create が返す Workbook ブックと Sheet シートのオブジェクト (セル, スタイル, 行と列の挿入と削除, ハイパーリンク, コメント, 画像, 条件付き書式, データの入力規則, 検索と並べ替え), createWriter が返す Writer ストリーミングライター, SheetViewSession ビューアーセッション (select / close イベント, 同じスクリプトが再び view するとその場で置き換え), 各メソッドの Async 形式 (cancel 付きの Promise を返す), 進捗コールバック onProgress, オプション, 結果の型と XlsxError のエラーコード; パッケージアプリでも使えることをコメントに記載"
         },
         {
