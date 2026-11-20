@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "http 모듈의 RequestBuilderOptions 에 proxy 옵션, ClientBuilderOptions 에 proxy 속성 추가 (AutoJs6 6.8.1): 최상위 proxy 는 현재 요청에만 적용되고, client.proxy 는 현재 스크립트의 공유 클라이언트에 저장되며, null 이면 시스템 프록시를 다시 따름; Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 와 java.net.Proxy) 과 Http.ProxyObject ({ host, port, type }) 타입 포함"
+        },
+        {
+          "category": "fix",
+          "text": "app.intentToShell 예제로 AutoJs6 설정 페이지를 열 수 없고 (패키지 이름과 클래스 이름이 더 이상 유효하지 않음) app.fileProviderAuthority의 타입도 이전 패키지 이름을 쓰던 문제"
         }
       ]
     },

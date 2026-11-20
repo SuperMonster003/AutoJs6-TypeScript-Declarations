@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "RequestBuilderOptions du module http gagne l'option proxy et ClientBuilderOptions la propriété proxy (AutoJs6 6.8.1): le proxy de premier niveau ne s'applique qu'à la requête en cours, client.proxy est conservé dans le client partagé du script en cours, et null revient au proxy du système; avec les types Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject et java.net.Proxy) et Http.ProxyObject ({ host, port, type })"
+        },
+        {
+          "category": "fix",
+          "text": "L'exemple de app.intentToShell n'ouvrait pas la page des paramètres d'AutoJs6 (noms de paquet et de classe obsolètes), et le type de app.fileProviderAuthority utilisait l'ancien nom de paquet"
         }
       ]
     },

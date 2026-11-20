@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "http 模組的 RequestBuilderOptions 增加 proxy 選項, ClientBuilderOptions 增加 proxy 屬性 (AutoJs6 6.8.1): 頂層 proxy 只對本次請求生效, client.proxy 儲存到目前指令碼的共用客戶端, 設為 null 恢復跟隨系統代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 與 java.net.Proxy) 與 Http.ProxyObject ({ host, port, type }) 型別"
+        },
+        {
+          "category": "fix",
+          "text": "app.intentToShell 方法的範例無法開啟 AutoJs6 設定頁面 (套件名稱與類別名稱已失效) 及 app.fileProviderAuthority 屬性的型別使用舊套件名稱的問題"
         }
       ]
     },

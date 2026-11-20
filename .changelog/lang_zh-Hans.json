@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "http 模块的 RequestBuilderOptions 增加 proxy 选项, ClientBuilderOptions 增加 proxy 属性 (AutoJs6 6.8.1): 顶层 proxy 只对本次请求生效, client.proxy 保存到当前脚本的共享客户端, 设为 null 恢复跟随系统代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 与 java.net.Proxy) 与 Http.ProxyObject ({ host, port, type }) 类型"
+        },
+        {
+          "category": "fix",
+          "text": "app.intentToShell 方法的示例无法打开 AutoJs6 设置页面 (包名与类名已失效) 及 app.fileProviderAuthority 属性的类型使用旧包名的问题"
         }
       ]
     },

@@ -648,7 +648,7 @@ declare function importPackage(...pkg: Array<string | object>): void;
 declare let runtime: Internal.Runtime;
 
 /**
- * @Source org.autojs.autojs.ScriptEngineService
+ * @Source org.autojs.autojs.engine.ScriptEngineService
  */
 
 declare let context: Internal.Context;

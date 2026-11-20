@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "أضيف الخيار proxy إلى RequestBuilderOptions في الوحدة http والخاصية proxy إلى ClientBuilderOptions (AutoJs6 6.8.1): يسري proxy في المستوى الأعلى على الطلب الحالي فقط, ويُحفظ client.proxy في العميل المشترك للسكربت الحالي, وتعيد القيمة null اتباع وكيل النظام; مع النوعين Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, و ProxyObject و java.net.Proxy) و Http.ProxyObject ({ host, port, type })"
+        },
+        {
+          "category": "fix",
+          "text": "مثال app.intentToShell لم يكن يفتح صفحة إعدادات AutoJs6 (اسما الحزمة والفئة قديمان), ونوع app.fileProviderAuthority كان يستخدم اسم الحزمة القديم"
         }
       ]
     },

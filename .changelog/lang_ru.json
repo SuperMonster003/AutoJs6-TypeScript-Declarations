@@ -84,6 +84,10 @@
         {
           "category": "feature",
           "text": "RequestBuilderOptions модуля http получил параметр proxy, а ClientBuilderOptions - свойство proxy (AutoJs6 6.8.1): proxy верхнего уровня действует только для текущего запроса, client.proxy сохраняется в общем клиенте текущего скрипта, null возвращает системный прокси; добавлены типы Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject и java.net.Proxy) и Http.ProxyObject ({ host, port, type })"
+        },
+        {
+          "category": "fix",
+          "text": "Пример app.intentToShell не открывал страницу настроек AutoJs6 (устаревшие имена пакета и класса), а тип app.fileProviderAuthority содержал старое имя пакета"
         }
       ]
     },

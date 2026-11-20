@@ -38,7 +38,7 @@ declare namespace Internal {
          * @example Source code summary (zh-CN: 源代码摘要)
          * context.packageName + ".fileprovider"
          */
-        fileProviderAuthority: 'org.autojs.autojs.fileprovider' | string;
+        fileProviderAuthority: 'org.autojs.autojs6.fileprovider' | string;
 
         /**
          * @example Source code summary (zh-CN: 源代码摘要)
@@ -284,8 +284,8 @@ declare namespace Internal {
         /**
          * @example
          * shell("am start " + app.intentToShell({
-         *     packageName: "org.autojs.autojs",
-         *     className: "org.autojs.autojs.ui.settings.SettingsActivity_"
+         *     packageName: "org.autojs.autojs6",
+         *     className: "org.autojs.autojs.ui.settings.PreferencesActivity"
          * }), true);
          * @example Source code summary (zh-CN: 源代码摘要)
          * app.intentToShell = function (i) {
