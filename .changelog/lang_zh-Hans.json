@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "全局模块 xlsx / $xlsx 的声明: XlsxError 增加 maxScale 属性 (转图片超出单张图片上限时能放下的最大 scale), FillOptions 增加 format 选项 (fill 的输出格式, 优先于输出路径的扩展名); 同步 Node.js / Bun 的 xlsx 声明, 其 XlsxError 另带 cause, sheet 与 ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "全局模块 debugging / $debugging 的声明 (AutoJs6 6.8.1, 仅 Rhino): isAttached, waitForAttach (等待调试器附加并结束配置, 可给超时), breakpoint, 以及 on / once / off 的 attach, detach, pause 与 resume 事件 (attach 的 frontend 为 'editor' 或 'remote', pause 的 reason 与 threadName); 未开启调试或打包应用中永远不会附加"
         },
         {

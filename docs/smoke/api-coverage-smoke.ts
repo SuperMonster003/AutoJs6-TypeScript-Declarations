@@ -494,6 +494,7 @@ const xlsxOdsFacts: string = `${xlsxOdsInfo.mode} ${xlsxOdsInfo.dateSystem} ${(x
 const xlsxOdsCopy: Internal.Xlsx.SheetResult = xlsx.convert('budget.xlsx', { format: 'ods' });
 const xlsxFilled: Internal.Xlsx.SheetResult = xlsx.fill('template.xlsx', 'november.xlsx', { title: 'November', rows: [{ name: 'A', amount: 1 }] }, { missing: 'keep', outputPassword: null, dateFormat: 'yyyy-mm-dd' });
 const xlsxFillTask: Internal.Xlsx.XlsxPromise<Internal.Xlsx.SheetResult> = xlsx.fillAsync('template.ods', null, {}, { evaluate: false, onProgress: p => console.log(p.stage, p.current) });
+const xlsxFilledAsOds: Internal.Xlsx.SheetResult = xlsx.fill('template.xlsx', 'november.data', {}, { format: 'ods' });
 const xlsxImage: ImageWrapper = xlsx.renderImage('report.xlsx', { range: 'A1:F20', scale: 2, sheet: 'Sales' });
 const xlsxImageOfRows: ImageWrapper = xlsx.renderImage([['City', 'Sales'], ['A', 1]], null, { title: 'November', header: true, columns: [{ key: 'A', title: 'City' }, { key: 'B', align: 'right' }] });
 const xlsxRendered: Internal.Xlsx.RenderResult = xlsx.renderImage('report.xlsx', 'report.jpg', { format: 'jpeg', quality: 80, background: '#00000000', headers: true, gridLines: false });
@@ -501,6 +502,9 @@ const xlsxRenderedPages: Internal.Xlsx.PagedRenderResult = xlsx.renderImage('big
 const xlsxPageRanges: string[] = xlsxRenderedPages.pages.map(p => `${p.index} ${p.path} ${p.range} ${p.width}x${p.height}`);
 const xlsxRenderTask: Internal.Xlsx.XlsxPromise<Internal.Xlsx.PagedRenderResult> = xlsx.renderImageAsync('big.xlsx', 'big.webp', { pages: true, onProgress: p => console.log(p.percent) });
 const xlsxRenderMaybePaged: Internal.Xlsx.RenderResult | Internal.Xlsx.PagedRenderResult = xlsx.renderImage('big.xlsx', 'big.png', { pages: Math.random() > 0.5 });
+try { xlsx.renderImage('big.xlsx', 'big.png', { scale: 4 }); } catch (e) {
+    if (e instanceof xlsx.XlsxError && e.code === 'LIMIT_EXCEEDED' && e.maxScale !== undefined) xlsx.renderImage('big.xlsx', 'big.png', { scale: e.maxScale });
+}
 const xlsxChartBook: Internal.Xlsx.Workbook = xlsx.open('sales.ods');
 const xlsxChartSheet: Internal.Xlsx.Sheet = xlsxChartBook.sheet(1);
 const xlsxChartRef: Internal.Xlsx.ChartRef = xlsxChartSheet.addChart({
@@ -533,8 +537,10 @@ xlsxChartSheet.renderImage('preview.png', { title: 'Preview' });
 xlsxChartSheet.addChart({ type: 'pie' });
 // @ts-expect-error the chart types that can be written do not include stock charts.
 xlsxChartSheet.addChart({ type: 'stock', series: [{ values: 'B2:B9' }] });
-// @ts-expect-error fill takes no `format`; the output's extension picks it.
-xlsx.fill('template.xlsx', 'out.ods', {}, { format: 'ods' });
+// @ts-expect-error fill writes a workbook; `format` takes no csv or tsv.
+xlsx.fill('template.xlsx', 'out.csv', {}, { format: 'csv' });
+// @ts-expect-error maxScale is a number.
+const xlsxScaleText: string = xlsxMadeError.maxScale;
 // @ts-expect-error synchronous fill takes no onProgress.
 xlsx.fill('template.xlsx', null, {}, { onProgress: p => console.log(p) });
 

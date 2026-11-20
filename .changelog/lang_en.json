@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the global module xlsx / $xlsx: maxScale of XlsxError (the largest scale that fits when a render goes beyond the limits of one image) and format of FillOptions (the output format of fill, ahead of the extension of the output path); the synced Node.js / Bun xlsx declarations, whose XlsxError also carries cause, sheet and ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "Declarations of the global module debugging / $debugging (AutoJs6 6.8.1, Rhino only): isAttached, waitForAttach (waits until a debugger is attached and has ended its configuration, with an optional timeout), breakpoint, and the attach, detach, pause and resume events of on / once / off (frontend 'editor' or 'remote' on attach, reason and threadName on pause); never attached without debugging turned on or in packaged apps"
         },
         {

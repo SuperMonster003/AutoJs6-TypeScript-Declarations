@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "グローバルモジュール xlsx / $xlsx の宣言: XlsxError の maxScale プロパティ (画像化が 1 枚の画像の上限を超えたときに収まる最大の scale), FillOptions の format オプション (fill の出力形式, 出力パスの拡張子より優先); 同期した Node.js / Bun の xlsx 宣言では XlsxError が cause, sheet, ref も持つ (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "グローバルモジュール debugging / $debugging の宣言 (AutoJs6 6.8.1, Rhino のみ): isAttached, waitForAttach (デバッガーのアタッチと設定完了を待つ, タイムアウトは任意), breakpoint, および on / once / off の attach, detach, pause, resume イベント (attach の frontend は 'editor' または 'remote', pause の reason と threadName); デバッグが無効の場合やパッケージアプリではアタッチされない"
         },
         {

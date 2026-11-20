@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "全域模組 xlsx / $xlsx 的宣告: XlsxError 增加 maxScale 屬性 (轉圖片超出單張圖片上限時能容納的最大 scale), FillOptions 增加 format 選項 (fill 的輸出格式, 優先於輸出路徑的副檔名); 同步 Node.js / Bun 的 xlsx 宣告, 其 XlsxError 另帶 cause, sheet 與 ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "全域模組 debugging / $debugging 的宣告 (AutoJs6 6.8.1, 僅 Rhino): isAttached, waitForAttach (等待除錯器附加並結束設定, 可指定逾時), breakpoint, 以及 on / once / off 的 attach, detach, pause 與 resume 事件 (attach 的 frontend 為 'editor' 或 'remote', pause 的 reason 與 threadName); 未開啟除錯或打包應用程式中永遠不會附加"
         },
         {

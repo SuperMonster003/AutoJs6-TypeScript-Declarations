@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "Объявления глобального модуля xlsx / $xlsx: maxScale в XlsxError (наибольший масштаб (scale), при котором отрисовка помещается, если она выходит за пределы одного изображения) и format в FillOptions (выходной формат fill, имеет приоритет над расширением выходного пути); синхронизированные объявления xlsx для Node.js / Bun, где XlsxError также содержит cause, sheet и ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "Объявления глобального модуля debugging / $debugging (AutoJs6 6.8.1, только Rhino): isAttached, waitForAttach (ждет, пока отладчик подключится и завершит настройку, с необязательным таймаутом), breakpoint и события attach, detach, pause и resume для on / once / off (frontend 'editor' или 'remote' у attach, reason и threadName у pause); без включенной отладки и в упакованных приложениях отладчик не подключается"
         },
         {

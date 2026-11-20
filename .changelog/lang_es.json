@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "Declaraciones del módulo global xlsx / $xlsx: maxScale de XlsxError (la mayor escala (scale) que cabe cuando un renderizado supera los límites de una sola imagen) y format de FillOptions (el formato de salida de fill, con prioridad sobre la extensión de la ruta de salida); las declaraciones xlsx sincronizadas de Node.js / Bun, cuyo XlsxError también incluye cause, sheet y ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "Declaraciones del módulo global debugging / $debugging (AutoJs6 6.8.1, solo Rhino): isAttached, waitForAttach (espera a que un depurador se conecte y termine su configuración, con un tiempo de espera opcional), breakpoint y los eventos attach, detach, pause y resume de on / once / off (frontend 'editor' o 'remote' en attach, reason y threadName en pause); nunca se conecta sin la depuración activada ni en apps empaquetadas"
         },
         {

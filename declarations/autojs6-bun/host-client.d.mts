@@ -9612,10 +9612,21 @@ export namespace RuntimeXlsx {
         | 'IO_ERROR'
         | 'INTERNAL';
 
-    /** `name` is `'XlsxError'`; `toString()` yields `XlsxError [CODE]: message`; only `code` is enumerable. */
+    /** `name` is `'XlsxError'`; `toString()` yields `XlsxError [CODE]: message`; `message` is not enumerable. */
     interface XlsxError extends Error {
         readonly name: 'XlsxError';
         readonly code: ErrorCode | string;
+        /** The text of the underlying failure when there is one. */
+        readonly cause?: string;
+        /** The sheet the failure concerns, when known. */
+        readonly sheet?: string;
+        /** The cell or range the failure concerns, when known. */
+        readonly ref?: string;
+        /**
+         * LIMIT_EXCEEDED of a render beyond the ceilings of one image: the largest `scale` (0.25 to 4, in hundredths) at which it
+         * fits, absent when even 0.25 does not fit (3-Tally Sheet 1.1.0 with host 6.8.1).
+         */
+        readonly maxScale?: number;
     }
 
     interface XlsxErrorConstructor {
@@ -9950,7 +9961,7 @@ export namespace RuntimeXlsx {
     interface FillOptions {
         /** The password of the template. */
         password?: string | null;
-        /** Encrypts the output (xlsx / xlsm). */
+        /** Left out, the output keeps the template's encryption; null or '' writes it plain; a string encrypts it. */
         outputPassword?: string | null;
         /** A missing path: 'blank' (the default) leaves the cell empty, 'keep' keeps the placeholder, 'error' rejects; each is listed in `warnings`. */
         missing?: 'blank' | 'keep' | 'error';
@@ -9958,6 +9969,8 @@ export namespace RuntimeXlsx {
         evaluate?: boolean;
         /** The format of dates mixed with text. */
         dateFormat?: string;
+        /** The output format (xlsx, xlsm, xls or ods; csv and tsv reject with UNSUPPORTED_FORMAT); it wins over the output's extension. */
+        format?: 'xlsx' | 'xlsm' | 'xls' | 'ods';
     }
 
     /** `pages` of a render: a tall range becomes several images (an output is needed). */
@@ -9971,7 +9984,7 @@ export namespace RuntimeXlsx {
     }
 
     interface SheetRenderOptions {
-        /** An A1 range; the used range when left out. */
+        /** An A1 range; from A1 to the last used cell when left out. */
         range?: string;
         /** 0.25 to 4 (1 by default). */
         scale?: number;
@@ -10149,7 +10162,10 @@ export namespace RuntimeXlsx {
          */
         view(pathOrRows: string | Rows, options?: ViewOptions | null): XlsxPromise<SheetViewSession>;
         viewAsync(pathOrRows: string | Rows, options?: ViewOptions | null): XlsxPromise<SheetViewSession>;
-        /** Fills a template with `data` into `output` (xlsx, xlsm or ods, as the template); `onProgress` may also ride on `data` when no options follow. */
+        /**
+         * Fills a template with `data` into `output` (xlsx, xlsm, xls or ods: `format`, else the output's extension, else the template's format);
+         * `onProgress` may also ride on `data` when no options follow.
+         */
         fill(template: string, output: Output, data: object, options?: (FillOptions & ProgressOptions) | null): XlsxPromise<SheetResult>;
         fillAsync(template: string, output: Output, data: object, options?: (FillOptions & ProgressOptions) | null): XlsxPromise<SheetResult>;
         /** Draws a range of a file or rows as an image file; without an output, an image handle of the runtime (single page, png). */

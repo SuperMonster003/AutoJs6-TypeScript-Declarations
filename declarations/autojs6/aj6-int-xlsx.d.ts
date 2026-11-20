@@ -335,8 +335,8 @@ declare namespace Internal {
          * `{{>path}}` ... `{{/path}}` repeats columns, `{{?path}}` / `{{^path}}` ... `{{/path}}` keep what they enclose when
          * the value is truthy / falsy, `{{image:path}}` places a picture, and `{{$index}}`, `{{$number}}`, `{{$first}}`,
          * `{{$last}}` and `{{.}}` are loop variables. Styles, merges, pictures, charts, rules and the formulas referring to a
-         * block follow it as it grows. The output's extension picks its format (one of the same four, `UNSUPPORTED_FORMAT`
-         * otherwise); the default output keeps the template's. `data` serializes to at most 64 MiB of JSON. Needs 3-Tally
+         * block follow it as it grows. The output format is `format`, else the output's extension (one of the same four,
+         * `UNSUPPORTED_FORMAT` otherwise), else the template's format (the default output). `data` serializes to at most 64 MiB of JSON. Needs 3-Tally
          * Sheet 1.1.0.
          * @since 6.8.1
          * @see https://docs.autojs6.com/#/xlsx?id=m-fill
@@ -355,8 +355,9 @@ declare namespace Internal {
         /**
          * Draws a range of a sheet of a file (the first sheet by default), or rows given by the script, as a PNG, JPEG or WebP
          * image. Without `range` it draws from A1 to the last used cell; hidden rows and columns are skipped, pictures and
-         * charts are drawn. One image holds at most 16,000,000 pixels and 16,384 per side (`LIMIT_EXCEEDED`, the message giving
-         * the largest `scale` that fits); `pages` splits the range by rows into several images instead. With an output it
+         * charts are drawn. One image holds at most 16,000,000 pixels and 16,384 per side (`LIMIT_EXCEEDED`, its
+         * {@link Xlsx.XlsxError.maxScale} and the message giving the largest `scale` that fits); `pages` splits the range by rows
+         * into several images instead. With an output it
          * writes the file and answers a {@link Xlsx.RenderResult} ({@link Xlsx.PagedRenderResult} with `pages`); without one it
          * answers a one-page PNG `ImageWrapper` to recycle when done. Needs 3-Tally Sheet 1.1.0.
          * @since 6.8.1
@@ -467,6 +468,11 @@ declare namespace Internal {
             readonly sheet?: string;
             /** The cell or range the failure concerns, when known. */
             readonly ref?: string;
+            /**
+             * `LIMIT_EXCEEDED` of a render beyond the ceilings of one image: the largest `scale` (0.25 to 4, in hundredths) at
+             * which it fits; absent when even 0.25 does not fit. @since 6.8.1
+             */
+            readonly maxScale?: number;
         }
 
         /** Callable with or without `new`. */
@@ -1201,6 +1207,8 @@ declare namespace Internal {
             evaluate?: boolean;
             /** The number format of dates in cells without a date format, and of dates within other text. */
             dateFormat?: string;
+            /** The output format; it wins over the output's extension. csv and tsv are `UNSUPPORTED_FORMAT`. */
+            format?: 'xlsx' | 'xlsm' | 'xls' | 'ods';
         }
 
         /** `'jpeg'` counts as `'jpg'`. */

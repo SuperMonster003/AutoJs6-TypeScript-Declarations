@@ -75,6 +75,10 @@
         },
         {
           "category": "feature",
+          "text": "تعريفات الوحدة العامة xlsx / $xlsx: الخاصية maxScale في XlsxError (أكبر قيمة scale تتسع لها الصورة عندما يتجاوز الرسم حدود الصورة الواحدة) والخيار format في FillOptions (صيغة إخراج fill, وله الأولوية على امتداد مسار الإخراج); وتعريفات xlsx المتزامنة لـ Node.js / Bun التي يحمل فيها XlsxError أيضا cause و sheet و ref (AutoJs6 6.8.1)"
+        },
+        {
+          "category": "feature",
           "text": "تعريفات الوحدة العامة debugging / $debugging (AutoJs6 6.8.1, لـ Rhino فقط): isAttached, وwaitForAttach (تنتظر اتصال مصحح الأخطاء وإنهاء ضبطه, مع مهلة اختيارية), وbreakpoint, وأحداث attach وdetach وpause وresume الخاصة بـ on / once / off (القيمة frontend هي 'editor' أو 'remote' في attach, وreason وthreadName في pause); لا يتصل مصحح الأخطاء أبدا عند إيقاف التصحيح أو في التطبيقات المحزمة"
         },
         {
