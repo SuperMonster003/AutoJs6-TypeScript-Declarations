@@ -3,7 +3,7 @@
 // Definitions by: SuperMonster003 <https://github.com/SuperMonster003>
 // TypeScript Version: 5.1.3
 //
-// Last modified: Nov 14, 2026
+// Last modified: Nov 20, 2026
 
 /// <reference path="./index.d.ts" />
 
@@ -19,6 +19,8 @@
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/modules/xlsx/XlsxViewSession.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxOperations.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxRequests.kt
+ * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxV2Operations.kt
+ * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxV2Requests.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxHandles.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxLayout.kt
  * @Source %AutoJs6%/app/src/main/java/org/autojs/autojs/runtime/api/xlsx/XlsxRuns.kt
@@ -34,17 +36,21 @@ declare namespace Internal {
     /**
      * The global `xlsx` object (also `$xlsx`), available since AutoJs6 6.8.1 through the external 3-Tally Sheet plugin:
      * reading, writing (with styles and layout), appending, converting, merging, splitting, deduplicating, recalculating and
-     * encrypting xlsx, xlsm, xls, csv and tsv files, workbooks kept open (`open` / `create`), streaming writers and the
-     * plugin's viewer. AutoJs6 has no spreadsheet implementation of its own: while the plugin is missing, disabled or
-     * incompatible every call throws (or rejects with) an `XlsxError` whose `code` is `PLUGIN_UNAVAILABLE`,
-     * `PLUGIN_DISABLED` or `PLUGIN_INCOMPATIBLE`; {@link isAvailable} probes without throwing.
+     * encrypting xlsx, xlsm, xls, ods, csv and tsv files, workbooks kept open (`open` / `create`), streaming writers, the
+     * plugin's viewer, template filling, rendering sheets as images and charts. AutoJs6 has no spreadsheet implementation of
+     * its own: while the plugin is missing, disabled or incompatible every call throws (or rejects with) an `XlsxError` whose
+     * `code` is `PLUGIN_UNAVAILABLE`, `PLUGIN_DISABLED` or `PLUGIN_INCOMPATIBLE`; {@link isAvailable} probes without throwing.
+     *
+     * ods files, {@link fill}, {@link renderImage} (and `Sheet.renderImage`) and the chart methods of `Sheet` and `Writer` need
+     * 3-Tally Sheet 1.1.0 or later: with a 1.0.x plugin they fail with `UNSUPPORTED` before reaching it, the message naming the
+     * version needed, and write nothing; the other methods keep working.
      *
      * Every method except {@link isAvailable} has a synchronous form `x(...)` and an `xAsync(...)` form with the same
      * arguments and result. The synchronous form blocks the script thread (stopping the script cancels the call); the
      * `Async` form returns a Promise settled on the script thread with a non-enumerable `cancel()`, rejects (instead of
      * throwing) on argument errors too, and has no timeout. `onProgress` belongs to the `Async` forms of `write`, `writeAll`,
-     * `append`, `convert`, `toCsv`, `merge`, `split`, `dedupe`, `recalc`, `encrypt`, `decrypt` and `sniff` (and of
-     * `Workbook.save` and `Writer.close`); a synchronous form given a non-null `onProgress` is `INVALID_ARGUMENT`, other
+     * `append`, `convert`, `toCsv`, `merge`, `split`, `dedupe`, `recalc`, `encrypt`, `decrypt`, `sniff`, `fill` and
+     * `renderImage` (and of `Workbook.save`, `Writer.close` and `Sheet.renderImage`); a synchronous form given a non-null `onProgress` is `INVALID_ARGUMENT`, other
      * `Async` forms ignore it. Unknown option keys are `INVALID_ARGUMENT`.
      *
      * Paths are file paths resolved like `files.path` (URIs are not accepted). An optional `output` / `outputDir` argument is
@@ -155,7 +161,7 @@ declare namespace Internal {
         appendAsync(path: string, rows: Xlsx.Rows, options?: (Xlsx.AppendOptions & Xlsx.ProgressOptions) | null): Xlsx.XlsxPromise<Xlsx.SheetResult>;
 
         /**
-         * Converts between the five formats; the target format comes from `format` or the output's extension
+         * Converts between the six formats; the target format comes from `format` or the output's extension
          * (`UNSUPPORTED_FORMAT` when neither says it). A workbook converted to csv or tsv writes one sheet (`sheet`, the
          * first by default).
          * @since 6.8.1
@@ -295,8 +301,9 @@ declare namespace Internal {
         createAsync(options?: Xlsx.CreateOptions | null): Xlsx.XlsxPromise<Xlsx.Workbook>;
 
         /**
-         * A streaming writer for large outputs (xlsx, xlsm, csv and tsv; xls is `UNSUPPORTED_FORMAT`): rows go to the file
-         * in chunks, `close()` moves it into place, `abort()` or the script's exit discards it.
+         * A streaming writer for large outputs (xlsx, xlsm, csv and tsv; xls is `UNSUPPORTED_FORMAT`, ods `UNSUPPORTED`, so
+         * write xlsx and `convert` it): rows go to the file in chunks, `close()` moves it into place, `abort()` or the script's
+         * exit discards it.
          * @since 6.8.1
          * @example
          * let writer = xlsx.createWriter('/sdcard/Documents/big.xlsx', { header: ['Id', 'Value'] });
@@ -321,6 +328,67 @@ declare namespace Internal {
         view(pathOrRows: string | Xlsx.Rows, options?: Xlsx.ViewOptions | null): Xlsx.SheetViewSession;
         /** @since 6.8.1 */
         viewAsync(pathOrRows: string | Xlsx.Rows, options?: Xlsx.ViewOptions | null): Xlsx.XlsxPromise<Xlsx.SheetViewSession>;
+
+        /**
+         * Fills `data` into the placeholders of a template workbook (xlsx, xlsm, xls or ods) and writes a new file; the
+         * template itself stays. `{{path}}` fills a value, `{{#path}}` ... `{{/path}}` repeats rows per array item,
+         * `{{>path}}` ... `{{/path}}` repeats columns, `{{?path}}` / `{{^path}}` ... `{{/path}}` keep what they enclose when
+         * the value is truthy / falsy, `{{image:path}}` places a picture, and `{{$index}}`, `{{$number}}`, `{{$first}}`,
+         * `{{$last}}` and `{{.}}` are loop variables. Styles, merges, pictures, charts, rules and the formulas referring to a
+         * block follow it as it grows. The output's extension picks its format (one of the same four, `UNSUPPORTED_FORMAT`
+         * otherwise); the default output keeps the template's. `data` serializes to at most 64 MiB of JSON. Needs 3-Tally
+         * Sheet 1.1.0.
+         * @since 6.8.1
+         * @see https://docs.autojs6.com/#/xlsx?id=m-fill
+         * @example
+         * let r = xlsx.fill('./invoice-template.xlsx', null, {
+         *     no: 'A-1024',
+         *     date: new Date(),
+         *     items: [{ name: 'Keyboard', qty: 2, price: 199 }, { name: 'Mouse', qty: 1, price: 89 }],
+         * });
+         * r.warnings.forEach(w => console.warn(w));
+         */
+        fill(template: string, output: Xlsx.Output, data: { [key: string]: any }, options?: Xlsx.FillOptions | null): Xlsx.SheetResult;
+        /** @since 6.8.1 */
+        fillAsync(template: string, output: Xlsx.Output, data: { [key: string]: any }, options?: (Xlsx.FillOptions & Xlsx.ProgressOptions) | null): Xlsx.XlsxPromise<Xlsx.SheetResult>;
+
+        /**
+         * Draws a range of a sheet of a file (the first sheet by default), or rows given by the script, as a PNG, JPEG or WebP
+         * image. Without `range` it draws from A1 to the last used cell; hidden rows and columns are skipped, pictures and
+         * charts are drawn. One image holds at most 16,000,000 pixels and 16,384 per side (`LIMIT_EXCEEDED`, the message giving
+         * the largest `scale` that fits); `pages` splits the range by rows into several images instead. With an output it
+         * writes the file and answers a {@link Xlsx.RenderResult} ({@link Xlsx.PagedRenderResult} with `pages`); without one it
+         * answers a one-page PNG `ImageWrapper` to recycle when done. Needs 3-Tally Sheet 1.1.0.
+         * @since 6.8.1
+         * @see https://docs.autojs6.com/#/xlsx?id=m-renderimage
+         * @example
+         * let img = xlsx.renderImage('./report.xlsx', { range: 'A1:F20', scale: 2 });
+         * try {
+         *     img.saveTo('./report.png');
+         * } finally {
+         *     img.recycle();
+         * }
+         * xlsx.renderImage([['City', 'Sales'], ['Hangzhou', 120]], './sales.png', { title: 'November', header: true });
+         */
+        renderImage(pathOrRows: string | Xlsx.Rows, output: string, options: Xlsx.RenderImageOptions & Xlsx.PagedRenderOptions): Xlsx.PagedRenderResult;
+        /** @since 6.8.1 */
+        renderImage(pathOrRows: string | Xlsx.Rows, output: string, options?: (Xlsx.RenderImageOptions & Xlsx.SingleRenderOptions) | null): Xlsx.RenderResult;
+        /** @since 6.8.1 */
+        renderImage(pathOrRows: string | Xlsx.Rows, output: string, options?: (Xlsx.RenderImageOptions & Xlsx.MaybePagedRenderOptions) | null): Xlsx.RenderResult | Xlsx.PagedRenderResult;
+        /** @since 6.8.1 */
+        renderImage(pathOrRows: string | Xlsx.Rows, output: null | undefined, options?: (Xlsx.RenderImageOptions & Xlsx.ImageRenderOptions) | null): ImageWrapper;
+        /** @since 6.8.1 */
+        renderImage(pathOrRows: string | Xlsx.Rows, options?: Xlsx.RenderImageOptions & Xlsx.ImageRenderOptions): ImageWrapper;
+        /** @since 6.8.1 */
+        renderImageAsync(pathOrRows: string | Xlsx.Rows, output: string, options: Xlsx.RenderImageOptions & Xlsx.PagedRenderOptions & Xlsx.ProgressOptions): Xlsx.XlsxPromise<Xlsx.PagedRenderResult>;
+        /** @since 6.8.1 */
+        renderImageAsync(pathOrRows: string | Xlsx.Rows, output: string, options?: (Xlsx.RenderImageOptions & Xlsx.SingleRenderOptions & Xlsx.ProgressOptions) | null): Xlsx.XlsxPromise<Xlsx.RenderResult>;
+        /** @since 6.8.1 */
+        renderImageAsync(pathOrRows: string | Xlsx.Rows, output: string, options?: (Xlsx.RenderImageOptions & Xlsx.MaybePagedRenderOptions & Xlsx.ProgressOptions) | null): Xlsx.XlsxPromise<Xlsx.RenderResult | Xlsx.PagedRenderResult>;
+        /** @since 6.8.1 */
+        renderImageAsync(pathOrRows: string | Xlsx.Rows, output: null | undefined, options?: (Xlsx.RenderImageOptions & Xlsx.ImageRenderOptions & Xlsx.ProgressOptions) | null): Xlsx.XlsxPromise<ImageWrapper>;
+        /** @since 6.8.1 */
+        renderImageAsync(pathOrRows: string | Xlsx.Rows, options?: Xlsx.RenderImageOptions & Xlsx.ImageRenderOptions & Xlsx.ProgressOptions): Xlsx.XlsxPromise<ImageWrapper>;
     }
 
     namespace Xlsx {
@@ -333,7 +401,11 @@ declare namespace Internal {
         /** A path; `null` or `undefined` for the default output. */
         type Output = string | null | undefined;
 
-        type Format = 'xlsx' | 'xlsm' | 'xls' | 'csv' | 'tsv';
+        /**
+         * `'ods'` (OpenDocument, 3-Tally Sheet 1.1.0) is converted to the xlsx model and back: what ods cannot hold is dropped
+         * with an `ODS_LOSSY` warning, the full-load and save limits are half those of xlsx, and `createWriter` cannot write it.
+         */
+        type Format = 'xlsx' | 'xlsm' | 'xls' | 'ods' | 'csv' | 'tsv';
 
         /** A cell value: strings, numbers, booleans, dates (Date) and null for an empty cell; an error cell reads as its text (`'#DIV/0!'`). */
         type CellValue = string | number | boolean | Date | null;
@@ -749,6 +821,8 @@ declare namespace Internal {
 
         interface SheetFileInfo {
             readonly format: Format | string;
+            /** How the file loads: `xlsx.info` judges it as `mode: 'auto'` would, `Workbook.info` answers the mode in use. */
+            readonly mode: 'full' | 'stream' | string;
             readonly sheets: SheetSummary[];
             readonly sizeBytes: number;
             readonly encrypted: boolean;
@@ -756,8 +830,10 @@ declare namespace Internal {
             readonly encoding: string | null;
             readonly delimiter: string | null;
             readonly hasBom: boolean | null;
-            /** `'1900'` or `'1904'` for workbooks. */
-            readonly dateSystem: string | null;
+            /** `1900` or `1904`. */
+            readonly dateSystem: number;
+            /** Load warnings, such as the `ODS_LOSSY` of an ods file (3-Tally Sheet 1.1.0); absent when there are none. */
+            readonly warnings?: string[];
         }
 
         /** A written file. */
@@ -766,6 +842,11 @@ declare namespace Internal {
             readonly format: Format | string;
             readonly sheets: Array<{ readonly name: string, readonly rows: number, readonly cols: number }>;
             readonly sizeBytes: number;
+            /**
+             * English texts. Warnings added in 3-Tally Sheet 1.1.0 start with a code, such as `ODS_LOSSY: charts 1`: `ODS_LOSSY`,
+             * `ODS_FORMULA_KEPT_VALUE`, `CHART_UNSUPPORTED_TYPE`, `TEMPLATE_MISSING_VALUE`, `TEMPLATE_IMAGE_FAILED` and
+             * `RENDER_PLACEHOLDER`.
+             */
             readonly warnings: string[];
             /** `dedupe` only: the rows removed. */
             readonly removed?: number;
@@ -933,8 +1014,8 @@ declare namespace Internal {
 
         /**
          * A sheet of a {@link Workbook}, addressed by its current name (renames follow). `index`, `rows`, `cols` and
-         * `dimension` are read from the plugin on each access. Each method has an `xxxAsync` form; none reports progress.
-         * Calls after its removal are `SHEET_NOT_FOUND`; edits of a stream-mode workbook are `READ_ONLY`.
+         * `dimension` are read from the plugin on each access. Each method has an `xxxAsync` form; only `renderImageAsync`
+         * reports progress. Calls after its removal are `SHEET_NOT_FOUND`; edits of a stream-mode workbook are `READ_ONLY`.
          * @see https://docs.autojs6.com/#/xlsxSheetType
          */
         interface Sheet {
@@ -1022,6 +1103,46 @@ declare namespace Internal {
             /** Sorts the rows (of `range`, or the used range) by a column. */
             sort(col: ColumnRef, options?: { desc?: boolean, hasHeader?: boolean, range?: string } | null): void;
             sortAsync(col: ColumnRef, options?: { desc?: boolean, hasHeader?: boolean, range?: string } | null): XlsxPromise<void>;
+            /**
+             * Draws this sheet as it is in memory, unsaved changes included (a stream-mode workbook draws values only). The
+             * options are those of {@link Xlsx.renderImage} without `sheet`, `password`, `title`, `columns` and `header`. Needs
+             * 3-Tally Sheet 1.1.0.
+             * @example
+             * let r = sheet.renderImage('./preview.png', { range: 'A1:C20', headers: true });
+             * console.log(r.width, r.height);
+             */
+            renderImage(output: string, options: SheetRenderOptions & PagedRenderOptions): PagedRenderResult;
+            renderImage(output: string, options?: (SheetRenderOptions & SingleRenderOptions) | null): RenderResult;
+            renderImage(output: string, options?: (SheetRenderOptions & MaybePagedRenderOptions) | null): RenderResult | PagedRenderResult;
+            renderImage(output?: null, options?: (SheetRenderOptions & ImageRenderOptions) | null): ImageWrapper;
+            renderImage(options?: SheetRenderOptions & ImageRenderOptions): ImageWrapper;
+            renderImageAsync(output: string, options: SheetRenderOptions & PagedRenderOptions & ProgressOptions): XlsxPromise<PagedRenderResult>;
+            renderImageAsync(output: string, options?: (SheetRenderOptions & SingleRenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult>;
+            renderImageAsync(output: string, options?: (SheetRenderOptions & MaybePagedRenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult | PagedRenderResult>;
+            renderImageAsync(output?: null, options?: (SheetRenderOptions & ImageRenderOptions & ProgressOptions) | null): XlsxPromise<ImageWrapper>;
+            renderImageAsync(options?: SheetRenderOptions & ImageRenderOptions & ProgressOptions): XlsxPromise<ImageWrapper>;
+            /**
+             * Adds a chart (xlsx, xlsm and ods; `UNSUPPORTED` for xls, csv and tsv, `READ_ONLY` in stream mode). Needs 3-Tally
+             * Sheet 1.1.0.
+             * @example
+             * let ref = sheet.addChart({ type: 'column', categories: 'A2:A13', series: [{ name: 'B1', values: 'B2:B13' }], anchor: 'E2:L20' });
+             */
+            addChart(spec: ChartSpec): ChartRef;
+            addChartAsync(spec: ChartSpec): XlsxPromise<ChartRef>;
+            /** The charts of this sheet in drawing order (`UNSUPPORTED` for xls, csv, tsv and in stream mode). Needs 3-Tally Sheet 1.1.0. */
+            charts(): ChartInfo[];
+            chartsAsync(): XlsxPromise<ChartInfo[]>;
+            /**
+             * Changes chart `index` (from 1) with the keys given, see {@link ChartUpdate}; an index out of range is
+             * `INVALID_ARGUMENT`. Needs 3-Tally Sheet 1.1.0.
+             * @example
+             * sheet.updateChart(1, { type: 'bar', legend: false, axes: { x: { min: 0 } } });
+             */
+            updateChart(index: number, spec: ChartUpdate): ChartRef;
+            updateChartAsync(index: number, spec: ChartUpdate): XlsxPromise<ChartRef>;
+            /** Removes chart `index` (from 1); the later charts move up by one. Needs 3-Tally Sheet 1.1.0. */
+            removeChart(index: number): void;
+            removeChartAsync(index: number): XlsxPromise<void>;
             /** `Sheet { name: ... }`, with `, removed` once removed. */
             toString(): string;
         }
@@ -1048,6 +1169,13 @@ declare namespace Internal {
             addRowAsync(values: CellInput[] | { [column: string]: CellInput }, options?: { style?: StyleSpec } | null): XlsxPromise<void>;
             addRows(rows: Rows): void;
             addRowsAsync(rows: Rows): XlsxPromise<void>;
+            /**
+             * Adds a chart to the current sheet after sending the buffered rows (xlsx writers only; csv and tsv are
+             * `UNSUPPORTED`). The chart keeps range references without cached values, which spreadsheet programs compute on
+             * opening; a left-out `anchor` counts the columns written so far. Needs 3-Tally Sheet 1.1.0.
+             */
+            addChart(spec: ChartSpec): ChartRef;
+            addChartAsync(spec: ChartSpec): XlsxPromise<ChartRef>;
             /** Completes the file and moves it into place. */
             close(): SheetResult;
             closeAsync(options?: ProgressOptions | null): XlsxPromise<SheetResult>;
@@ -1056,6 +1184,219 @@ declare namespace Internal {
             abortAsync(): XlsxPromise<void>;
             /** `Writer { format: ..., rowCount: ... }`. */
             toString(): string;
+        }
+
+        /** The options of {@link Xlsx.fill} (3-Tally Sheet 1.1.0). */
+        interface FillOptions {
+            /** Opens an encrypted template. */
+            password?: string | null;
+            /** Left out, the output keeps the template's encryption; `null` or `''` writes it plain; a string encrypts it. */
+            outputPassword?: string | null;
+            /**
+             * A value missing from `data`: `'blank'` (default) fills nothing, `'keep'` keeps the placeholder text (both warn
+             * `TEMPLATE_MISSING_VALUE` once per path), `'error'` is `INVALID_ARGUMENT`.
+             */
+            missing?: 'blank' | 'keep' | 'error';
+            /** Computes the formulas after filling; default true. */
+            evaluate?: boolean;
+            /** The number format of dates in cells without a date format, and of dates within other text. */
+            dateFormat?: string;
+        }
+
+        /** `'jpeg'` counts as `'jpg'`. */
+        type ImageFormat = 'png' | 'jpg' | 'jpeg' | 'webp';
+
+        /** The image options shared by {@link Xlsx.renderImage} and {@link Sheet.renderImage} (3-Tally Sheet 1.1.0). */
+        interface SheetRenderOptions {
+            /**
+             * The A1 range to draw; from A1 to the last used cell by default, blank leading rows and columns included. A
+             * whole-column range (`'A:C'`) stops at the last used row, a whole-row range (`'1:5'`) at the last used column.
+             */
+            range?: string;
+            /** 0.25 to 4; default 1, where 1 dp is 1 pixel. */
+            scale?: number;
+            /** Draws the row numbers and column letters; default false. */
+            headers?: boolean;
+            /** Default true. */
+            gridLines?: boolean;
+            /** `'#RRGGBB'` or `'#AARRGGBB'`, white by default; `'#00000000'` is transparent in PNG and WebP, white in JPEG. */
+            background?: string;
+            /** The image format; the output's extension, then PNG, by default. */
+            format?: ImageFormat;
+            /** JPEG and WebP: 0 to 100; default 90. */
+            quality?: number;
+        }
+
+        /** The options of {@link Xlsx.renderImage}: `sheet` and `password` for files, `title`, `columns` and `header` for rows. */
+        interface RenderImageOptions extends SheetRenderOptions {
+            /** Files: the sheet to draw; the first by default. */
+            sheet?: SheetRef;
+            /** Files: opens an encrypted file. */
+            password?: string;
+            /** Rows: a title line above the table on every page, 28 dp times `scale` high. */
+            title?: string;
+            /** Rows: the columns to draw, as in {@link ViewOptions.columns}; a column `title` makes a bold header row. */
+            columns?: ColumnRef[] | ViewColumn[];
+            /** Rows: the first row is a header, drawn in bold and repeated like frozen rows. */
+            header?: boolean;
+        }
+
+        /**
+         * Splits the range by rows into pages, each within the size limits, never inside a merge; at most 200 pages. The
+         * pages go to the output's directory as `<name>-<n>.<ext>` and appear only once all are drawn.
+         */
+        interface RenderPages {
+            /** Rows per page at most, at least 1. */
+            maxRows?: number;
+            /** Pixels per page at most, 1 to 16,384. */
+            maxHeight?: number;
+            /** Rows repeated at the top of every page from the second on; the frozen rows by default. */
+            repeatRows?: number;
+        }
+
+        /** A paged render (an output is needed). */
+        interface PagedRenderOptions {
+            pages: true | RenderPages;
+        }
+
+        /** A render into one image. */
+        interface SingleRenderOptions {
+            pages?: false | null;
+        }
+
+        /** A render whose `pages` is known only at run time. */
+        interface MaybePagedRenderOptions {
+            pages?: boolean | RenderPages | null;
+        }
+
+        /** A render without an output: one PNG page (`pages` or another `format` is `INVALID_ARGUMENT`). */
+        interface ImageRenderOptions {
+            pages?: false | null;
+            format?: 'png';
+        }
+
+        /** One image written by a render. */
+        interface RenderResult {
+            readonly path: string;
+            readonly format: 'png' | 'jpg' | 'webp';
+            /** The range drawn (A1). */
+            readonly range: string;
+            /** Pixels. */
+            readonly width: number;
+            readonly height: number;
+            readonly sizeBytes: number;
+            /** Such as `RENDER_PLACEHOLDER` (an object drawn as a box) and `CHART_UNSUPPORTED_TYPE`. */
+            readonly warnings: string[];
+        }
+
+        interface RenderPage {
+            /** From 1. */
+            readonly index: number;
+            readonly path: string;
+            /** The rows of the page (A1), without the rows repeated at its top. */
+            readonly range: string;
+            readonly width: number;
+            readonly height: number;
+            readonly sizeBytes: number;
+        }
+
+        /** The images of a paged render. */
+        interface PagedRenderResult {
+            /** In page order. */
+            readonly paths: string[];
+            readonly format: 'png' | 'jpg' | 'webp';
+            readonly pages: RenderPage[];
+            readonly warnings: string[];
+        }
+
+        /** The chart types that can be written (3-Tally Sheet 1.1.0). */
+        type ChartType = 'column' | 'bar' | 'line' | 'pie' | 'doughnut' | 'area' | 'scatter' | 'radar' | 'bubble';
+
+        interface ChartSeries {
+            /** A cell reference or a literal text. */
+            name?: string;
+            /** The A1 range of the values; it may name a sheet, such as `'Sheet2!B2:B9'`. */
+            values: string;
+            /** Scatter and bubble charts: the range of the x values. */
+            x?: string;
+            /** Bubble charts: the range of the bubble sizes. */
+            size?: string;
+            /** `'#RRGGBB'`; the Office palette (or the accents of the file's theme) by default. */
+            color?: string;
+        }
+
+        interface ChartAxis {
+            title?: string;
+            min?: number;
+            max?: number;
+        }
+
+        /**
+         * A chart to add with {@link Sheet.addChart} or {@link Writer.addChart} (3-Tally Sheet 1.1.0). Only xlsx, xlsm and ods
+         * keep charts. Unknown keys, and keys the type does not take (`axes` for a pie, `smooth: true` for a column chart),
+         * are `INVALID_ARGUMENT`, as are wrong ranges and sheets that do not exist.
+         * @see https://docs.autojs6.com/#/xlsx?id=chartspec
+         */
+        interface ChartSpec {
+            type: ChartType;
+            title?: string;
+            /** The A1 range of the categories; scatter and bubble charts use the series' `x`. */
+            categories?: string;
+            /** 1 to 255 series. */
+            series: ChartSeries[];
+            /**
+             * A cell range (`'E2:L20'`), or the top left cell with a size in pixels (480 x 288 by default). Left out, the chart
+             * is 480 x 288 pixels from row 2, two columns right of the rightmost column of this sheet the spec refers to, and
+             * moves below the charts it would overlap.
+             */
+            anchor?: string | { from: string, width?: number, height?: number };
+            /** Column, bar, area and line charts: `true` stacks, `'percent'` stacks to 100%; default false. */
+            stacked?: boolean | 'percent';
+            /** Default `'right'`; `false` hides it. */
+            legend?: 'right' | 'top' | 'bottom' | 'left' | false;
+            /** Default false. */
+            dataLabels?: boolean;
+            /** The axis titles and ranges; pie and doughnut charts have no axes. */
+            axes?: { x?: ChartAxis, y?: ChartAxis };
+            /** Line and scatter charts; default false. */
+            smooth?: boolean;
+            /** Doughnut charts: the hole in percent, 0 to 100; default 50. */
+            holeSize?: number;
+            /** A color per data point; default true for pie and doughnut charts, false otherwise. */
+            varyColors?: boolean;
+        }
+
+        /**
+         * The keys {@link Sheet.updateChart} changes; the others stay. `series` replaces all series (keeping their
+         * categories), `categories` replaces the categories of every series, `axes` merges per axis and field, `title: ''`
+         * removes the title and `null` restores a key's default. Options the new `type` does not take are dropped, but giving
+         * one is `INVALID_ARGUMENT`.
+         */
+        type ChartUpdate = { [K in keyof ChartSpec]?: ChartSpec[K] | null };
+
+        /** The chart added or changed. */
+        interface ChartRef {
+            /** From 1, in drawing order. */
+            readonly index: number;
+            readonly name: string;
+        }
+
+        /** A chart read back by {@link Sheet.charts}. */
+        interface ChartInfo {
+            /** From 1, in drawing order; removing a chart moves the later ones up by one. */
+            readonly index: number;
+            readonly name: string;
+            /** `'other'` for the types that cannot be written, such as stock and surface charts. */
+            readonly type: ChartType | 'other' | string;
+            /** Whether the file holds it as a 3-D chart, which is read and drawn flat. */
+            readonly threeD: boolean;
+            readonly title: string | null;
+            /** The cells it covers (A1). */
+            readonly anchor: string;
+            readonly categories: string | null;
+            readonly series: Array<{ readonly name: string | null, readonly values: string | null, readonly x: string | null, readonly size: string | null }>;
+            /** Whether it can be changed and fully drawn; changing an unsupported chart is `UNSUPPORTED`. */
+            readonly supported: boolean;
         }
 
         interface SelectEvent {

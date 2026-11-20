@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "全域模組 xlsx / $xlsx 的宣告補充 3-Tally Sheet 1.1.0 的功能 (AutoJs6 6.8.1): ods 檔案 (Format 增加 ods, SheetFileInfo 的 mode 與 warnings), 範本填入 (fill), 表格轉圖片 (renderImage 與 Sheet.renderImage, 依參數傳回 ImageWrapper, RenderResult 或分頁的 PagedRenderResult), 圖表 (Sheet 的 addChart, charts, updateChart, removeChart 與 Writer.addChart), 各方法的 Async 形式, FillOptions, ChartSpec, ChartInfo 等選項與結果型別, 結果 warnings 中以代碼開頭的新警告; 外掛為 1.0.x 時這些呼叫失敗於 UNSUPPORTED; SheetFileInfo 的 dateSystem 改為數字 1900 或 1904; 同步 Node.js / Bun 的 xlsx 宣告"
+        },
+        {
+          "category": "feature",
           "text": "全域模組 debugging / $debugging 的宣告 (AutoJs6 6.8.1, 僅 Rhino): isAttached, waitForAttach (等待除錯器附加並結束設定, 可指定逾時), breakpoint, 以及 on / once / off 的 attach, detach, pause 與 resume 事件 (attach 的 frontend 為 'editor' 或 'remote', pause 的 reason 與 threadName); 未開啟除錯或打包應用程式中永遠不會附加"
         },
         {

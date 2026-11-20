@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "전역 모듈 xlsx / $xlsx의 3-Tally Sheet 1.1.0 기능 선언 (AutoJs6 6.8.1): ods 파일 (Format에 ods 추가, SheetFileInfo의 mode와 warnings), 템플릿 채우기 (fill), 표를 이미지로 그리기 (renderImage와 Sheet.renderImage, 인수에 따라 ImageWrapper, RenderResult 또는 페이지로 나눈 PagedRenderResult 반환), 차트 (Sheet의 addChart, charts, updateChart, removeChart와 Writer.addChart), 각 메서드의 Async 형태, FillOptions, ChartSpec, ChartInfo 등 옵션과 결과 타입, 결과 warnings에서 코드로 시작하는 새 경고; 플러그인이 1.0.x이면 이 호출들은 UNSUPPORTED로 실패; SheetFileInfo의 dateSystem을 숫자 1900 또는 1904로 변경; Node.js / Bun의 xlsx 선언 동기화"
+        },
+        {
+          "category": "feature",
           "text": "전역 모듈 debugging / $debugging 선언 (AutoJs6 6.8.1, Rhino 전용): isAttached, waitForAttach (디버거가 연결되고 설정을 마칠 때까지 대기, 시간 제한 선택), breakpoint, 그리고 on / once / off 의 attach, detach, pause, resume 이벤트 (attach 의 frontend 는 'editor' 또는 'remote', pause 의 reason 과 threadName); 디버그가 꺼져 있거나 패키지 앱에서는 연결되지 않음"
         },
         {

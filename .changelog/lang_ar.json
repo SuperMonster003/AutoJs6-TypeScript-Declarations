@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "تعريفات ميزات ⁨3-Tally Sheet 1.1.0⁩ في الوحدة العامة xlsx / $xlsx (AutoJs6 6.8.1): ملفات ods (القيمة ods في Format, والحقلان mode و warnings في SheetFileInfo), وتعبئة القوالب (fill), ورسم الجداول كصور (renderImage و Sheet.renderImage, وتعيدان حسب الوسائط ImageWrapper أو RenderResult أو PagedRenderResult المقسم إلى صفحات), والمخططات (addChart و charts و updateChart و removeChart في Sheet, و Writer.addChart), وصيغة Async لكل طريقة, وأنواع الخيارات والنتائج مثل FillOptions و ChartSpec و ChartInfo, والتحذيرات الجديدة في warnings النتائج التي تبدأ برمز; مع الإضافة 1.0.x تفشل هذه الاستدعاءات بالخطأ UNSUPPORTED; وأصبح dateSystem في SheetFileInfo الرقم 1900 أو 1904; ومزامنة تعريفات xlsx في Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "تعريفات الوحدة العامة debugging / $debugging (AutoJs6 6.8.1, لـ Rhino فقط): isAttached, وwaitForAttach (تنتظر اتصال مصحح الأخطاء وإنهاء ضبطه, مع مهلة اختيارية), وbreakpoint, وأحداث attach وdetach وpause وresume الخاصة بـ on / once / off (القيمة frontend هي 'editor' أو 'remote' في attach, وreason وthreadName في pause); لا يتصل مصحح الأخطاء أبدا عند إيقاف التصحيح أو في التطبيقات المحزمة"
         },
         {

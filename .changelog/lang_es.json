@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "Declaraciones de las funciones de 3-Tally Sheet 1.1.0 del módulo global xlsx / $xlsx (AutoJs6 6.8.1): archivos ods (ods en Format, mode y warnings de SheetFileInfo), relleno de plantillas (fill), conversión de hojas en imágenes (renderImage y Sheet.renderImage, que devuelven ImageWrapper, RenderResult o PagedRenderResult paginado según los argumentos), gráficos (addChart, charts, updateChart y removeChart de Sheet, y Writer.addChart), la forma Async de cada método, tipos de opciones y de resultados como FillOptions, ChartSpec y ChartInfo, y los nuevos avisos de los resultados que empiezan por un código; con el plugin 1.0.x estas llamadas fallan con UNSUPPORTED; dateSystem de SheetFileInfo pasa a ser el número 1900 o 1904; se sincronizan las declaraciones xlsx de Node.js / Bun"
+        },
+        {
+          "category": "feature",
           "text": "Declaraciones del módulo global debugging / $debugging (AutoJs6 6.8.1, solo Rhino): isAttached, waitForAttach (espera a que un depurador se conecte y termine su configuración, con un tiempo de espera opcional), breakpoint y los eventos attach, detach, pause y resume de on / once / off (frontend 'editor' o 'remote' en attach, reason y threadName en pause); nunca se conecta sin la depuración activada ni en apps empaquetadas"
         },
         {

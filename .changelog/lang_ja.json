@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "グローバルモジュール xlsx / $xlsx の 3-Tally Sheet 1.1.0 機能の宣言 (AutoJs6 6.8.1): ods ファイル (Format に ods を追加, SheetFileInfo の mode と warnings), テンプレートへの差し込み (fill), 表の画像化 (renderImage と Sheet.renderImage, 引数に応じて ImageWrapper, RenderResult またはページ分割の PagedRenderResult を返す), グラフ (Sheet の addChart, charts, updateChart, removeChart と Writer.addChart), 各メソッドの Async 形式, FillOptions, ChartSpec, ChartInfo などのオプションと結果の型, 結果の warnings でコードから始まる新しい警告; プラグインが 1.0.x のときこれらの呼び出しは UNSUPPORTED で失敗; SheetFileInfo の dateSystem を数値 1900 または 1904 に変更; Node.js / Bun の xlsx 宣言を同期"
+        },
+        {
+          "category": "feature",
           "text": "グローバルモジュール debugging / $debugging の宣言 (AutoJs6 6.8.1, Rhino のみ): isAttached, waitForAttach (デバッガーのアタッチと設定完了を待つ, タイムアウトは任意), breakpoint, および on / once / off の attach, detach, pause, resume イベント (attach の frontend は 'editor' または 'remote', pause の reason と threadName); デバッグが無効の場合やパッケージアプリではアタッチされない"
         },
         {

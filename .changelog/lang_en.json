@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "Declarations of the 3-Tally Sheet 1.1.0 features of the global module xlsx / $xlsx (AutoJs6 6.8.1): ods files (ods in Format, mode and warnings of SheetFileInfo), template filling (fill), rendering sheets as images (renderImage and Sheet.renderImage, returning ImageWrapper, RenderResult or the paged PagedRenderResult depending on the arguments), charts (addChart, charts, updateChart and removeChart of Sheet, and Writer.addChart), the Async form of each method, option and result types such as FillOptions, ChartSpec and ChartInfo, and the new warnings in results that start with a code; with plugin 1.0.x these calls fail with UNSUPPORTED; dateSystem of SheetFileInfo is now the number 1900 or 1904; the Node.js / Bun xlsx declarations are synced"
+        },
+        {
+          "category": "feature",
           "text": "Declarations of the global module debugging / $debugging (AutoJs6 6.8.1, Rhino only): isAttached, waitForAttach (waits until a debugger is attached and has ended its configuration, with an optional timeout), breakpoint, and the attach, detach, pause and resume events of on / once / off (frontend 'editor' or 'remote' on attach, reason and threadName on pause); never attached without debugging turned on or in packaged apps"
         },
         {

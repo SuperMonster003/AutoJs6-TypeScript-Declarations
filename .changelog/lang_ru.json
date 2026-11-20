@@ -71,6 +71,10 @@
         },
         {
           "category": "feature",
+          "text": "Объявления возможностей 3-Tally Sheet 1.1.0 глобального модуля xlsx / $xlsx (AutoJs6 6.8.1): файлы ods (ods в Format, mode и warnings в SheetFileInfo), заполнение шаблонов (fill), отрисовка таблиц в изображения (renderImage и Sheet.renderImage, которые в зависимости от аргументов возвращают ImageWrapper, RenderResult или постраничный PagedRenderResult), диаграммы (addChart, charts, updateChart и removeChart у Sheet и Writer.addChart), форма Async каждого метода, типы параметров и результатов, например FillOptions, ChartSpec и ChartInfo, и новые предупреждения в результатах, начинающиеся с кода; с плагином 1.0.x эти вызовы завершаются ошибкой UNSUPPORTED; dateSystem в SheetFileInfo теперь число 1900 или 1904; объявления xlsx для Node.js / Bun синхронизированы"
+        },
+        {
+          "category": "feature",
           "text": "Объявления глобального модуля debugging / $debugging (AutoJs6 6.8.1, только Rhino): isAttached, waitForAttach (ждет, пока отладчик подключится и завершит настройку, с необязательным таймаутом), breakpoint и события attach, detach, pause и resume для on / once / off (frontend 'editor' или 'remote' у attach, reason и threadName у pause); без включенной отладки и в упакованных приложениях отладчик не подключается"
         },
         {

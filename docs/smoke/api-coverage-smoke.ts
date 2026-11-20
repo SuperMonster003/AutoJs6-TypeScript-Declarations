@@ -488,6 +488,56 @@ xlsx.encrypt('a.xlsx');
 // @ts-expect-error a rule read back sits under `rule`, next to its `range`.
 xlsx.open('a.xlsx').sheet(1).validations().map(e => e.type);
 
+// xlsx (3-Tally Sheet 1.1.0): ods, fill, renderImage and charts.
+const xlsxOdsInfo: Internal.Xlsx.SheetFileInfo = xlsx.info('budget.ods');
+const xlsxOdsFacts: string = `${xlsxOdsInfo.mode} ${xlsxOdsInfo.dateSystem} ${(xlsxOdsInfo.warnings ?? []).join('; ')}`;
+const xlsxOdsCopy: Internal.Xlsx.SheetResult = xlsx.convert('budget.xlsx', { format: 'ods' });
+const xlsxFilled: Internal.Xlsx.SheetResult = xlsx.fill('template.xlsx', 'november.xlsx', { title: 'November', rows: [{ name: 'A', amount: 1 }] }, { missing: 'keep', outputPassword: null, dateFormat: 'yyyy-mm-dd' });
+const xlsxFillTask: Internal.Xlsx.XlsxPromise<Internal.Xlsx.SheetResult> = xlsx.fillAsync('template.ods', null, {}, { evaluate: false, onProgress: p => console.log(p.stage, p.current) });
+const xlsxImage: ImageWrapper = xlsx.renderImage('report.xlsx', { range: 'A1:F20', scale: 2, sheet: 'Sales' });
+const xlsxImageOfRows: ImageWrapper = xlsx.renderImage([['City', 'Sales'], ['A', 1]], null, { title: 'November', header: true, columns: [{ key: 'A', title: 'City' }, { key: 'B', align: 'right' }] });
+const xlsxRendered: Internal.Xlsx.RenderResult = xlsx.renderImage('report.xlsx', 'report.jpg', { format: 'jpeg', quality: 80, background: '#00000000', headers: true, gridLines: false });
+const xlsxRenderedPages: Internal.Xlsx.PagedRenderResult = xlsx.renderImage('big.xlsx', 'big.png', { pages: { maxRows: 50, repeatRows: 1 } });
+const xlsxPageRanges: string[] = xlsxRenderedPages.pages.map(p => `${p.index} ${p.path} ${p.range} ${p.width}x${p.height}`);
+const xlsxRenderTask: Internal.Xlsx.XlsxPromise<Internal.Xlsx.PagedRenderResult> = xlsx.renderImageAsync('big.xlsx', 'big.webp', { pages: true, onProgress: p => console.log(p.percent) });
+const xlsxRenderMaybePaged: Internal.Xlsx.RenderResult | Internal.Xlsx.PagedRenderResult = xlsx.renderImage('big.xlsx', 'big.png', { pages: Math.random() > 0.5 });
+const xlsxChartBook: Internal.Xlsx.Workbook = xlsx.open('sales.ods');
+const xlsxChartSheet: Internal.Xlsx.Sheet = xlsxChartBook.sheet(1);
+const xlsxChartRef: Internal.Xlsx.ChartRef = xlsxChartSheet.addChart({
+    type: 'column',
+    title: 'Monthly sales',
+    categories: 'A2:A13',
+    series: [{ name: 'B1', values: 'B2:B13' }, { name: 'C1', values: 'Sheet2!C2:C13', color: '#ED7D31' }],
+    anchor: { from: 'E2', width: 640, height: 360 },
+    stacked: 'percent',
+    legend: 'bottom',
+    axes: { y: { title: 'Units', min: 0 } },
+});
+xlsxChartSheet.addChart({ type: 'doughnut', series: [{ values: 'B2:B5' }], holeSize: 60, varyColors: true, legend: false });
+xlsxChartSheet.updateChart(xlsxChartRef.index, { stacked: true, dataLabels: true, axes: { y: { max: 100 } }, title: '', anchor: null });
+const xlsxCharts: string[] = xlsxChartSheet.charts().map(c => `${c.index} ${c.name} ${c.type} ${c.threeD} ${c.anchor} ${c.supported} ${c.series[0].values}`);
+xlsxChartSheet.removeChartAsync(1).then(() => xlsxChartSheet.chartsAsync());
+const xlsxSheetImage: ImageWrapper = xlsxChartSheet.renderImage();
+const xlsxSheetRendered: Internal.Xlsx.RenderResult = xlsxChartSheet.renderImage('preview.png', { range: 'A1:C20' });
+const xlsxSheetPagesTask: Internal.Xlsx.XlsxPromise<Internal.Xlsx.PagedRenderResult> = xlsxChartSheet.renderImageAsync('preview.png', { pages: { maxHeight: 4096 }, onProgress: p => console.log(p.current, p.total) });
+xlsxChartBook.save('sales-copy.ods');
+const xlsxChartWriter: Internal.Xlsx.Writer = xlsx.createWriter('daily.xlsx', { header: ['Date', 'Visits'] });
+const xlsxWriterChart: Promise<Internal.Xlsx.ChartRef> = xlsxChartWriter.addChartAsync({ type: 'line', categories: 'A2:A31', series: [{ name: 'B1', values: 'B2:B31' }], smooth: true });
+// @ts-expect-error an image held in memory has one page; `pages` needs an output path.
+xlsx.renderImage('big.xlsx', { pages: true });
+// @ts-expect-error an image held in memory is a PNG.
+xlsx.renderImage('report.xlsx', null, { format: 'jpg' });
+// @ts-expect-error Sheet.renderImage takes no `sheet`, `password`, `title`, `columns` or `header`.
+xlsxChartSheet.renderImage('preview.png', { title: 'Preview' });
+// @ts-expect-error a chart needs its series.
+xlsxChartSheet.addChart({ type: 'pie' });
+// @ts-expect-error the chart types that can be written do not include stock charts.
+xlsxChartSheet.addChart({ type: 'stock', series: [{ values: 'B2:B9' }] });
+// @ts-expect-error fill takes no `format`; the output's extension picks it.
+xlsx.fill('template.xlsx', 'out.ods', {}, { format: 'ods' });
+// @ts-expect-error synchronous fill takes no onProgress.
+xlsx.fill('template.xlsx', null, {}, { onProgress: p => console.log(p) });
+
 // debugging: the script's own debugger (AutoJs6 6.8.1); typed events, the never-attached case of packaged apps.
 const debuggingAttached: boolean = debugging.isAttached();
 const debuggingReady: boolean = $debugging.waitForAttach(30000) || debugging.waitForAttach(null);
