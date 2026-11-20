@@ -55,7 +55,7 @@
         },
         {
           "category": "feature",
-          "text": "全域模組 pdf / $pdf 的宣告 (AutoJs6 6.8.1, 需要 3-Paper PDF 外掛): 文件資訊, 文字擷取 (可選用 OCR), 大綱, 搜尋, 頁面渲染, 列出與匯出內嵌影像, 合併, 分割, 抽取, 刪除, 重新排序與旋轉頁面, 由影像 / 文字 / HTML 產生 PDF, 加密與解密, PdfDocument 文件物件, PdfViewSession 檢視器工作階段 (page / close 事件), 各方法的 Async 形式 (傳回帶 cancel 的 Promise), onProgress 進度回呼, 選項, 結果型別與 PdfError 錯誤碼; text 傳回帶 pages / sources 屬性的字串陣列, outline 傳回帶 truncated 屬性的大綱陣列 (大綱超出外掛單次回應的上限而只傳回前面一部分時為 true), render 傳回 ImageWrapper; 同步 Node.js / Bun 的 pdf 宣告"
+          "text": "全域模組 pdf / $pdf 的宣告 (AutoJs6 6.8.1, 需要 3-Paper PDF 外掛): 文件資訊, 文字擷取 (可選用 OCR), 大綱, 搜尋, 頁面渲染, 列出與匯出內嵌影像, 合併, 分割, 抽取, 刪除, 重新排序與旋轉頁面, 由影像 / 文字 / HTML 產生 PDF, 加密與解密, PdfDocument 文件物件, PdfViewSession 檢視器工作階段 (page / close 事件), 各方法的 Async 形式 (傳回帶 cancel 的 Promise), onProgress 進度回呼, 選項, 結果型別與 PdfError 錯誤碼; text 傳回帶 pages / sources 屬性的字串陣列, outline 傳回帶 truncated 屬性的大綱陣列 (大綱超出外掛單次回應的上限而只傳回前面一部分時為 true), render 傳回 ImageWrapper, 寫入檔案的結果在 warnings (英文提示) 旁另帶 warningCodes, 每則提示對應一個固定代碼 (WarningCode), 方便依代碼顯示自己的文字 (需要 3-Paper PDF 1.1.0, 較早的版本為 null); 同步 Node.js / Bun 的 pdf 宣告"
         },
         {
           "category": "feature",

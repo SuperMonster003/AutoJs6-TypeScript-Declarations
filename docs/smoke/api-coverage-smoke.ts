@@ -350,6 +350,8 @@ const pdfRenderedTo: Internal.Pdf.RenderedFile = pdf.renderToFile('/sdcard/Downl
 const pdfImageFormats: string[] = pdf.images('a.pdf', { pages: 1 }).map(x => `${x.format} ${x.index}`);
 const pdfMerged: Internal.Pdf.PdfResult = pdf.merge(['a.pdf', 'b.pdf'], 'ab.pdf', { outline: 'merge', passwords: [null, 'b'], displayNames: ['Part A', null] });
 const pdfParts: string[] = pdf.split('book.pdf', { every: 10, namePattern: '{name}-part{index}' }).paths;
+const pdfWarningCodes: Array<Internal.Pdf.WarningCode | null> = pdf.compress('a.pdf').warningCodes;
+const pdfPartWarningCode: string | null = pdf.split('book.pdf', { every: 10 }).warningCodes[0];
 const pdfExtracted: Internal.Pdf.PdfResult = pdf.extract('a.pdf', '1-3');
 const pdfDeleted: Internal.Pdf.PdfResult = pdf.delete('a.pdf', 'b.pdf', [2, '5-']);
 const pdfRotated: Internal.Pdf.PdfResult = pdf.rotate('a.pdf', 90, { pages: 1 });

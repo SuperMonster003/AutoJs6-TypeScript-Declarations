@@ -8861,17 +8861,37 @@ export namespace RuntimePdf {
         readonly format: string | null;
     }
 
+    /**
+     * The stable code of a warning (3-Paper PDF 1.1.0 or later), to show a text of your own instead of the English one; a
+     * later plugin may answer codes not listed here. `compress`: IMAGES_UNDECODABLE, IMAGES_TOO_LARGE,
+     * OBJECT_STREAMS_NOT_USED, OUTPUT_NOT_SMALLER; `save` / `split`: OUTLINE_DAMAGED, OUTLINE_NOT_ADJUSTED; `encrypt`:
+     * OWNER_PASSWORD_RANDOM, USER_PASSWORD_IS_OWNER; `decrypt`: NOT_ENCRYPTED; `fillForm`: FIELDS_IGNORED,
+     * FORM_SCRIPTS_NOT_RUN, SIGNATURES_INVALIDATED, XFA_REMOVED; `fromHtml`: REMOTE_RESOURCES_BLOCKED; `fromText` /
+     * `fromHtml`: FIT_PAGE_SIZE_USED_A4; `fromImages`: IMAGE_DOWNSAMPLED; `setInfo`: XMP_REMOVED; `addTextLayer`:
+     * CHARACTERS_REPLACED.
+     */
+    type WarningCode = 'IMAGES_UNDECODABLE' | 'IMAGES_TOO_LARGE' | 'OBJECT_STREAMS_NOT_USED' | 'OUTPUT_NOT_SMALLER'
+        | 'OUTLINE_DAMAGED' | 'OUTLINE_NOT_ADJUSTED' | 'OWNER_PASSWORD_RANDOM' | 'USER_PASSWORD_IS_OWNER' | 'NOT_ENCRYPTED'
+        | 'FIELDS_IGNORED' | 'FORM_SCRIPTS_NOT_RUN' | 'SIGNATURES_INVALIDATED' | 'XFA_REMOVED' | 'REMOTE_RESOURCES_BLOCKED'
+        | 'FIT_PAGE_SIZE_USED_A4' | 'IMAGE_DOWNSAMPLED' | 'XMP_REMOVED' | 'CHARACTERS_REPLACED' | string;
+
     /** A written PDF file. */
     interface PdfResult {
         readonly path: string;
         readonly pageCount: number;
         readonly sizeBytes: number | null;
+        /** Notes of the plugin on the result, in English. */
         readonly warnings: string[];
+        /** The code of each warning at the same index, null where there is none (3-Paper PDF 1.0.0 gives none). */
+        readonly warningCodes: Array<WarningCode | null>;
     }
 
     interface PathsResult {
         readonly paths: string[];
+        /** Notes of the plugin on the result, in English. */
         readonly warnings: string[];
+        /** The code of each warning at the same index, null where there is none (3-Paper PDF 1.0.0 gives none). */
+        readonly warningCodes: Array<WarningCode | null>;
     }
 
     interface RenderedFile {
