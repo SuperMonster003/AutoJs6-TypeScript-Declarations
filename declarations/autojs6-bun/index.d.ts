@@ -8945,7 +8945,9 @@ declare module "autojs6:bun-host" {
 
         /** At most one of `dpi` (144 by default), `scale`, `width` and `height`. */
         interface RenderOptions extends PasswordOptions {
+            /** 1 to 2400. */
             dpi?: number;
+            /** Relative to 72 dpi (1 is one pixel per point); times 72 it is 1 to 2400 dpi (about 0.0139 to 33.33). */
             scale?: number;
             width?: number;
             height?: number;
@@ -8998,11 +9000,12 @@ declare module "autojs6:bun-host" {
             pages?: PageRange;
         }
 
-        /** `'fit'`, `'A4'` or `'Letter'` (any case), or `[width, height]` in points. */
+        /** `'fit'`, `'A4'` or `'Letter'` (any case), or `[width, height]` in points, 1 to 14400 each. */
         type PageSize = 'fit' | 'A4' | 'Letter' | string | [number, number];
 
         interface FromImagesOptions extends ProgressOptions {
             pageSize?: PageSize;
+            /** Points, 0 to 10000. */
             margin?: number;
             fit?: 'contain' | 'cover';
             orientation?: 'auto' | 'portrait' | 'landscape';
@@ -9012,8 +9015,11 @@ declare module "autojs6:bun-host" {
 
         interface FromTextOptions extends ProgressOptions {
             pageSize?: PageSize;
+            /** Points, 0 to 10000. */
             margin?: number;
+            /** Points, more than 0 and at most 1000; default 12. */
             fontSize?: number;
+            /** Times the line height, more than 0 and at most 10; default 1. */
             lineSpacing?: number;
             title?: string;
             fontPath?: string;
@@ -9021,6 +9027,7 @@ declare module "autojs6:bun-host" {
 
         interface FromHtmlOptions extends ProgressOptions {
             pageSize?: PageSize;
+            /** Points, 0 to 10000. */
             margin?: number;
             baseUrl?: string;
             timeout?: number;
@@ -9104,34 +9111,43 @@ declare module "autojs6:bun-host" {
         type StampPositionName = 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center' | 'center-right'
             | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
-        /** A position name or `[x, y]` in points. */
+        /** A position name or `[x, y]` in points, -14400 to 14400 each. */
         type StampPosition = StampPositionName | [number, number];
 
         /** `#RRGGBB` or `#AARRGGBB`. */
         type StampColor = string;
 
-        /** The keys of every stamp item. */
+        /**
+         * The keys of every stamp item. Numbers out of their range (the ceilings of the plugin engine; 14400 points are 200
+         * inches) reject with INVALID_ARGUMENT, the option path in the message.
+         */
         interface StampItemPlacement {
             pages?: PageRange;
             position?: StampPosition;
+            /** Points to the right, -14400 to 14400. */
             offsetX?: number;
+            /** Points down, -14400 to 14400. */
             offsetY?: number;
-            /** Degrees counterclockwise. */
+            /** Degrees counterclockwise, -36000 to 36000. */
             rotation?: number;
             /** 0 to 1. */
             opacity?: number;
             /** Repeats the item over the page, `gapX` / `gapY` points apart. */
             tile?: boolean;
+            /** Points, 0 to 14400; default 72. */
             gapX?: number;
+            /** Points, 0 to 14400; default 72. */
             gapY?: number;
             /** `'over'` the page content (default) or `'under'` it. */
             layer?: 'over' | 'under';
+            /** Points from the page edges of a position name, 0 to 14400; default 36. */
             margin?: number;
         }
 
         /** Placeholders `{page}`, `{total}`, `{date}` and `{name}` (the source file name). */
         interface StampTextKeys {
             text: string;
+            /** Points, more than 0 and at most 1000. */
             fontSize?: number;
             color?: StampColor;
             bold?: boolean;
@@ -9141,8 +9157,11 @@ declare module "autojs6:bun-host" {
         /** `image` is a path; `width` / `height` in points, or `scale`. */
         interface StampImageKeys {
             image: string;
+            /** Points, more than 0 and at most 14400. */
             width?: number;
+            /** Points, more than 0 and at most 14400. */
             height?: number;
+            /** Points per pixel, more than 0 and at most 100. */
             scale?: number;
         }
 
@@ -9159,16 +9178,23 @@ declare module "autojs6:bun-host" {
             | ({ type: 'text', pageOffset?: number } & StampTextKeys)
             | ({ type: 'image' } & StampImageKeys));
 
-        /** The style keys of `pageNumbers`, `header` and `footer`, over the top-level defaults of `stamp`. */
+        /**
+         * The style keys of `pageNumbers`, `header` and `footer`, over the top-level defaults of `stamp`; the ranges are
+         * those of the same keys of a stamp item.
+         */
         interface StampTextStyle {
             pages?: PageRange;
+            /** Points, more than 0 and at most 1000. */
             fontSize?: number;
             color?: StampColor;
             opacity?: number;
             bold?: boolean;
             italic?: boolean;
+            /** Points, -14400 to 14400. */
             offsetX?: number;
+            /** Points, -14400 to 14400. */
             offsetY?: number;
+            /** Points, 0 to 14400. */
             margin?: number;
             layer?: 'over' | 'under';
         }
@@ -9192,9 +9218,10 @@ declare module "autojs6:bun-host" {
             header?: StampRow;
             footer?: StampRow;
             items?: StampItem[];
-            /** Defaults of `pageNumbers`, `header` and `footer` (not of `items`); `fontSize` is 10 by default. */
+            /** Defaults of `pageNumbers`, `header` and `footer` (not of `items`); points, more than 0 and at most 1000, 10 by default. */
             fontSize?: number;
             color?: StampColor;
+            /** Points, 0 to 14400; default 36. */
             margin?: number;
             pages?: PageRange;
             /** Draws every text of the call. */
