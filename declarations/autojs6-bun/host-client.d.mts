@@ -8864,11 +8864,11 @@ export namespace RuntimePdf {
     /**
      * The stable code of a warning (3-Paper PDF 1.1.0 or later), to show a text of your own instead of the English one; a
      * later plugin may answer codes not listed here. `compress`: IMAGES_UNDECODABLE, IMAGES_TOO_LARGE,
-     * OBJECT_STREAMS_NOT_USED, OUTPUT_NOT_SMALLER; `save` / `split`: OUTLINE_DAMAGED, OUTLINE_NOT_ADJUSTED; `encrypt`:
-     * OWNER_PASSWORD_RANDOM, USER_PASSWORD_IS_OWNER; `decrypt`: NOT_ENCRYPTED; `fillForm`: FIELDS_IGNORED,
-     * FORM_SCRIPTS_NOT_RUN, SIGNATURES_INVALIDATED, XFA_REMOVED; `fromHtml`: REMOTE_RESOURCES_BLOCKED; `fromText` /
-     * `fromHtml`: FIT_PAGE_SIZE_USED_A4; `fromImages`: IMAGE_DOWNSAMPLED; `setInfo`: XMP_REMOVED; `addTextLayer`:
-     * CHARACTERS_REPLACED.
+     * OBJECT_STREAMS_NOT_USED, OUTPUT_NOT_SMALLER; `extract` / `delete` / `reorder` / `rotate` / `split` and `save` of a
+     * document: OUTLINE_DAMAGED, OUTLINE_NOT_ADJUSTED; `encrypt`: OWNER_PASSWORD_RANDOM, USER_PASSWORD_IS_OWNER; `decrypt`:
+     * NOT_ENCRYPTED; `fillForm`: FIELDS_IGNORED, FORM_SCRIPTS_NOT_RUN, SIGNATURES_INVALIDATED, XFA_REMOVED; `fromHtml`:
+     * REMOTE_RESOURCES_BLOCKED; `fromText` / `fromHtml`: FIT_PAGE_SIZE_USED_A4; `fromImages`: IMAGE_DOWNSAMPLED; `setInfo`:
+     * XMP_REMOVED; `addTextLayer` / `makeSearchable`: CHARACTERS_REPLACED.
      */
     type WarningCode = 'IMAGES_UNDECODABLE' | 'IMAGES_TOO_LARGE' | 'OBJECT_STREAMS_NOT_USED' | 'OUTPUT_NOT_SMALLER'
         | 'OUTLINE_DAMAGED' | 'OUTLINE_NOT_ADJUSTED' | 'OWNER_PASSWORD_RANDOM' | 'USER_PASSWORD_IS_OWNER' | 'NOT_ENCRYPTED'
