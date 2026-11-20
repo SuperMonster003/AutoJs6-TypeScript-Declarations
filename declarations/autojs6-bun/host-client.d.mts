@@ -9542,7 +9542,7 @@ export namespace RuntimeXlsx {
     /** A path; null or undefined for the default output (`/sdcard/Documents/3-Tally Sheet/<source>-<operation>-<time>.<ext>`). */
     type Output = string | null | undefined;
 
-    type Format = 'xlsx' | 'xlsm' | 'xls' | 'csv' | 'tsv';
+    type Format = 'xlsx' | 'xlsm' | 'xls' | 'csv' | 'tsv' | 'ods';
 
     /** A cell value: strings, numbers, booleans, dates (Date) and null for an empty cell; an error cell reads as its text (`'#DIV/0!'`). */
     type CellValue = string | number | boolean | Date | null;
@@ -9946,6 +9946,138 @@ export namespace RuntimeXlsx {
         delimiter?: string;
     }
 
+    /** `fill`: the template syntax is that of the 3-Tally Sheet documentation (`{{path}}`, blocks, images). */
+    interface FillOptions {
+        /** The password of the template. */
+        password?: string | null;
+        /** Encrypts the output (xlsx / xlsm). */
+        outputPassword?: string | null;
+        /** A missing path: 'blank' (the default) leaves the cell empty, 'keep' keeps the placeholder, 'error' rejects; each is listed in `warnings`. */
+        missing?: 'blank' | 'keep' | 'error';
+        /** Recalculates the formulas after filling. */
+        evaluate?: boolean;
+        /** The format of dates mixed with text. */
+        dateFormat?: string;
+    }
+
+    /** `pages` of a render: a tall range becomes several images (an output is needed). */
+    interface RenderPages {
+        /** Rows per page, from 1. */
+        maxRows?: number;
+        /** The height of a page in pixels, 1 to 16384. */
+        maxHeight?: number;
+        /** The first rows repeated on every page, from 0. */
+        repeatRows?: number;
+    }
+
+    interface SheetRenderOptions {
+        /** An A1 range; the used range when left out. */
+        range?: string;
+        /** 0.25 to 4 (1 by default). */
+        scale?: number;
+        /** Draws the row numbers and column letters. */
+        headers?: boolean;
+        gridLines?: boolean;
+        /** '#RRGGBB' or '#AARRGGBB'. */
+        background?: string;
+        /** The image format of an output; an image without an output is png. */
+        format?: 'png' | 'jpg' | 'webp';
+        /** 0 to 100, for jpg and webp. */
+        quality?: number;
+        pages?: boolean | RenderPages;
+    }
+
+    interface RenderOptions extends SheetRenderOptions {
+        /** A file source: the sheet to draw. */
+        sheet?: SheetRef;
+        /** A file source: its password. */
+        password?: string | null;
+        /** A rows source: as `view`. */
+        title?: string;
+        columns?: ColumnRef[] | ViewColumn[];
+        header?: boolean;
+    }
+
+    /** A render with an output that is not paged. */
+    interface RenderResult {
+        readonly path: string;
+        readonly format: string;
+        readonly range: string;
+        readonly width: number;
+        readonly height: number;
+        readonly sizeBytes: number;
+        readonly warnings: string[];
+    }
+
+    /** A paged render. */
+    interface PagedRenderResult {
+        readonly paths: string[];
+        readonly format: string;
+        readonly pages: Array<{ readonly index: number, readonly path: string, readonly range: string, readonly width: number, readonly height: number, readonly sizeBytes: number }>;
+        readonly warnings: string[];
+    }
+
+    type ChartType = 'column' | 'bar' | 'line' | 'pie' | 'doughnut' | 'area' | 'scatter' | 'radar' | 'bubble';
+
+    interface ChartSeries {
+        /** A cell reference or literal text. */
+        name?: string;
+        /** An A1 range (a sheet name may lead it). */
+        values?: string;
+        /** scatter and bubble: the x values. */
+        x?: string;
+        /** bubble: the sizes. */
+        size?: string;
+        /** '#RRGGBB'; the Office palette by default. */
+        color?: string;
+    }
+
+    interface ChartAxis {
+        title?: string;
+        min?: number;
+        max?: number;
+    }
+
+    /** A chart (xlsx, xlsm and ods; xls, csv and tsv reject with UNSUPPORTED). */
+    interface ChartSpec {
+        type: ChartType;
+        title?: string;
+        /** An A1 range; scatter and bubble use the `x` of their series instead. */
+        categories?: string;
+        /** 1 to 255 series. */
+        series: ChartSeries[];
+        /** An A1 range, or a top-left cell with a size in pixels; placed beside the data when left out. */
+        anchor?: string | { from: string, width?: number, height?: number };
+        /** column, bar, area and line. */
+        stacked?: boolean | 'percent';
+        legend?: 'right' | 'top' | 'bottom' | 'left' | false;
+        dataLabels?: boolean;
+        axes?: { x?: ChartAxis, y?: ChartAxis };
+        smooth?: boolean;
+        /** doughnut: 0 to 100. */
+        holeSize?: number;
+        varyColors?: boolean;
+    }
+
+    /** `addChart` / `updateChart`: the index (from 1, in the drawing order of the sheet) and the frame name. */
+    interface ChartRef {
+        readonly index: number;
+        readonly name: string;
+    }
+
+    interface ChartInfo extends ChartRef {
+        /** 'other' for a type the plugin cannot draw (`supported` is false). */
+        readonly type: ChartType | 'other';
+        /** A 3-D chart, drawn flat. */
+        readonly threeD: boolean;
+        readonly title: string | null;
+        /** The A1 area it covers. */
+        readonly anchor: string;
+        readonly categories: string | null;
+        readonly series: Array<{ readonly name: string | null, readonly values: string | null, readonly x: string | null, readonly size: string | null }>;
+        readonly supported: boolean;
+    }
+
     interface API {
         readonly XlsxError: XlsxErrorConstructor;
         /** Whether the 3-Tally Sheet plugin is installed, enabled and compatible. */
@@ -10017,6 +10149,14 @@ export namespace RuntimeXlsx {
          */
         view(pathOrRows: string | Rows, options?: ViewOptions | null): XlsxPromise<SheetViewSession>;
         viewAsync(pathOrRows: string | Rows, options?: ViewOptions | null): XlsxPromise<SheetViewSession>;
+        /** Fills a template with `data` into `output` (xlsx, xlsm or ods, as the template); `onProgress` may also ride on `data` when no options follow. */
+        fill(template: string, output: Output, data: object, options?: (FillOptions & ProgressOptions) | null): XlsxPromise<SheetResult>;
+        fillAsync(template: string, output: Output, data: object, options?: (FillOptions & ProgressOptions) | null): XlsxPromise<SheetResult>;
+        /** Draws a range of a file or rows as an image file; without an output, an image handle of the runtime (single page, png). */
+        renderImage(source: string | Rows, output: string, options?: (RenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult | PagedRenderResult>;
+        renderImage(source: string | Rows, options?: (RenderOptions & ProgressOptions) | null): XlsxPromise<ImageHandle>;
+        renderImageAsync(source: string | Rows, output: string, options?: (RenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult | PagedRenderResult>;
+        renderImageAsync(source: string | Rows, options?: (RenderOptions & ProgressOptions) | null): XlsxPromise<ImageHandle>;
     }
 
     interface WorkbookProperties {
@@ -10253,6 +10393,22 @@ export namespace RuntimeXlsx {
         eachRowAsync(callback: (rows: any[], startRow: number) => unknown, options?: EachRowOptions | null): XlsxPromise<number>;
         eachRowAsync(options?: EachRowOptions | null): RowIterator;
         properties(): XlsxPromise<SheetProperties>;
+        /** Draws the sheet as it is in memory (unsaved changes included); without an output, an image handle of the runtime. */
+        renderImage(output: string, options?: (SheetRenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult | PagedRenderResult>;
+        renderImage(options?: (SheetRenderOptions & ProgressOptions) | null): XlsxPromise<ImageHandle>;
+        renderImageAsync(output: string, options?: (SheetRenderOptions & ProgressOptions) | null): XlsxPromise<RenderResult | PagedRenderResult>;
+        renderImageAsync(options?: (SheetRenderOptions & ProgressOptions) | null): XlsxPromise<ImageHandle>;
+        addChart(spec: ChartSpec): XlsxPromise<ChartRef>;
+        addChartAsync(spec: ChartSpec): XlsxPromise<ChartRef>;
+        /** A workbook opened for streaming reads rejects with UNSUPPORTED. */
+        charts(): XlsxPromise<ChartInfo[]>;
+        chartsAsync(): XlsxPromise<ChartInfo[]>;
+        /** The charts after it move up by one. */
+        removeChart(index: number): XlsxPromise<void>;
+        removeChartAsync(index: number): XlsxPromise<void>;
+        /** The keys given replace those of the chart; a chart that is not `supported` rejects with UNSUPPORTED. */
+        updateChart(index: number, spec: Partial<ChartSpec>): XlsxPromise<ChartRef>;
+        updateChartAsync(index: number, spec: Partial<ChartSpec>): XlsxPromise<ChartRef>;
         toString(): string;
     }
 
@@ -10282,6 +10438,9 @@ export namespace RuntimeXlsx {
         /** Discards the file; idempotent. */
         abort(): XlsxPromise<void>;
         abortAsync(): XlsxPromise<void>;
+        /** A chart on the current sheet (xlsx / xlsm); the rows waiting here are sent first, so its ranges see them. */
+        addChart(spec: ChartSpec): XlsxPromise<ChartRef>;
+        addChartAsync(spec: ChartSpec): XlsxPromise<ChartRef>;
         toString(): string;
     }
 

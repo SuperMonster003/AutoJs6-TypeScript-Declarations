@@ -101,9 +101,9 @@
     "autojs6-node/websocket.d.ts": "f9412a8fe65abdab7d1f14f09bf75a4371a84657ba3f91de42e6c96e512a5923",
     "autojs6-node/work_manager.d.ts": "5d77db1003ae945c3ce7f9061b4e8609a29f8fe3b2a830a0c0fae051c67a2e68",
     "autojs6-node/worker_threads.d.ts": "6b29835d34c6f622309dcc6bd2c05693e8d3f66820be9ba6583313e004b0c9a3",
-    "autojs6-node/xlsx.d.ts": "5fa72edaf78184369c934e29fdb22c2b486a1123b069dd890bef82c4e177f802",
+    "autojs6-node/xlsx.d.ts": "d3cfa8a0d51639635dfcdcedffb571ce2ab2a3c93f07ca3f4db0dad012a77175",
     "autojs6-node/zip.d.ts": "f52e600d2fb5f6546ff994636bb03621cde1c334503c7446223bf0f20390a351",
-    "autojs6-bun/host-client.d.mts": "ccdd52dec731b763c88517c8869b5f03afa71c43667b9b081f4e4911e7fab171",
-    "autojs6-bun/index.d.ts": "9cd73f8d1066546be8b344c2aa925b2e033d1d2afda3ccbaca8af759a59efb7c"
+    "autojs6-bun/host-client.d.mts": "e4f081762886aa2fdcd0b7f37b40166b80c10b0fdfab0616b1920f526e032b7b",
+    "autojs6-bun/index.d.ts": "239986048fd61d6e76dea5fb3f968a3d61eee66ab88458da274e7477efb64ee3"
   }
 }
