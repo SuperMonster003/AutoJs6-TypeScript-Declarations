@@ -3550,7 +3550,7 @@ declare module "autojs6:bun-host" {
                 readonly tags?: Tags;
             }
 
-            /** @see https://docs.autojs6.com/#/speechRecognitionResultType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechRecognitionResultType */
             interface Recognition {
                 /** The whole text. */
                 readonly text: string;
@@ -3631,7 +3631,7 @@ declare module "autojs6:bun-host" {
             /**
              * The dictation session of {@link API.listen}, or a dictation round of a wake session.
              * `end` is the terminal event of a `listen` session.
-             * @see https://docs.autojs6.com/#/speechSessionType
+             * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechSessionType
              */
             interface Session {
                 /** The plugin's session id from `ready`, null before it. */
@@ -3697,7 +3697,7 @@ declare module "autojs6:bun-host" {
 
             /**
              * The wake word session of {@link API.wake}; `end` is its terminal event.
-             * @see https://docs.autojs6.com/#/speechWakeSessionType
+             * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechWakeSessionType
              */
             interface WakeSession {
                 /** The keywords as the script wrote them. */
@@ -3731,7 +3731,7 @@ declare module "autojs6:bun-host" {
                 readonly noticeUrl?: string;
             }
 
-            /** @see https://docs.autojs6.com/#/speechModelInfoType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechModelInfoType */
             interface ModelInfo {
                 readonly id: string;
                 readonly kind: Kind;
@@ -4055,7 +4055,7 @@ declare module "autojs6:bun-host" {
             /** A file path or an options object naming the book. */
             type Source = string | OpenOptions;
 
-            /** @see https://docs.autojs6.com/#/epubBookType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubBookType */
             interface Metadata {
                 title: string;
                 authors: string[];
@@ -4089,7 +4089,7 @@ declare module "autojs6:bun-host" {
                 title?: string;
             }
 
-            /** A Readium locator (its JSON form). @see https://docs.autojs6.com/#/epubLocatorType */
+            /** A Readium locator (its JSON form). @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubLocatorType */
             interface Locator {
                 /** Publication-relative resource href, the same strings as in the toc, reading order and search hits. */
                 href: string;
@@ -4173,7 +4173,7 @@ declare module "autojs6:bun-host" {
              * Types and ranges are strict (`INVALID_ARGUMENT`, nothing is clamped); unknown keys are
              * reported through one `error` event with `UNSUPPORTED_PREFERENCE` while the known part
              * applies. Applied preferences become the reader's global defaults.
-             * @see https://docs.autojs6.com/#/epubReaderSessionType
+             * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubReaderSessionType
              */
             interface Preferences {
                 /** 0.5 to 3.0, relative font size. */
@@ -4461,7 +4461,7 @@ declare module "autojs6:bun-host" {
                 tls?: TlsMode;
             }
 
-            /** @see https://docs.autojs6.com/#/mailAccountOptionsType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType */
             interface AccountOptions {
                 /** Provider preset; explicit fields override it. Not inferred from `address`. */
                 provider?: ProviderId | string;
@@ -4595,7 +4595,7 @@ declare module "autojs6:bun-host" {
                 toString(): string;
             }
 
-            /** @see https://docs.autojs6.com/#/mailMessageType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
             interface Attachment {
                 /** MIME part number such as `'2'` or `'1.2'`. */
                 partId: string;
@@ -4613,7 +4613,7 @@ declare module "autojs6:bun-host" {
                 downloadAsync(target?: string, options?: DownloadAsyncOptions, callOptions?: CallOptions): Promise<string>;
             }
 
-            /** @see https://docs.autojs6.com/#/mailMessageType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
             interface Message {
                 uid: Uid;
                 folder: string;
@@ -4758,7 +4758,7 @@ declare module "autojs6:bun-host" {
                 unseenOnly?: boolean;
             }
 
-            /** @see https://docs.autojs6.com/#/mailSearchQueryType */
+            /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailSearchQueryType */
             interface SearchQuery {
                 from?: string;
                 to?: string;
@@ -4855,7 +4855,7 @@ declare module "autojs6:bun-host" {
 
             type WatchCloseReason = 'stopped' | 'error' | 'closed' | 'script-exit' | 'plugin-died' | 'overflow' | string;
 
-            /** The event emitter returned by `watch`. @see https://docs.autojs6.com/#/mailClientType */
+            /** The event emitter returned by `watch`. @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType */
             interface WatchEventMap {
                 message: [message: Message, watch: Watch];
                 mode: [mode: 'idle' | 'poll'];
@@ -5024,7 +5024,7 @@ declare module "autojs6:bun-host" {
 
             /**
              * The session object returned by {@link connect}.
-             * @see https://docs.autojs6.com/#/mailClientType
+             * @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType
              */
             interface Client extends Operations {
 
@@ -7709,7 +7709,7 @@ declare module "autojs6:bun-host" {
             /**
              * The event emitter returned by {@link API.view}. The script keeps running while the
              * session is open; `close` is the terminal event.
-             * @see https://docs.autojs6.com/#/galleryViewSessionType
+             * @see https://supermonster003.github.io/AutoJs6-Documentation/#/galleryViewSessionType
              */
             interface ViewSession {
                 /** Absolute image paths in page order. */

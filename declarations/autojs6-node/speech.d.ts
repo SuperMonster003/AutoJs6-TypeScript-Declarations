@@ -341,7 +341,7 @@ declare module "speech" {
             readonly tags?: Tags;
         }
 
-        /** @see https://docs.autojs6.com/#/speechRecognitionResultType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechRecognitionResultType */
         interface Recognition {
             /** The whole text. */
             readonly text: string;
@@ -422,7 +422,7 @@ declare module "speech" {
         /**
          * The dictation session of {@link API.listen}, or a dictation round of a wake session.
          * `end` is the terminal event of a `listen` session.
-         * @see https://docs.autojs6.com/#/speechSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechSessionType
          */
         interface Session {
             /** The plugin's session id from `ready`, null before it. */
@@ -488,7 +488,7 @@ declare module "speech" {
 
         /**
          * The wake word session of {@link API.wake}; `end` is its terminal event.
-         * @see https://docs.autojs6.com/#/speechWakeSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechWakeSessionType
          */
         interface WakeSession {
             /** The keywords as the script wrote them. */
@@ -522,7 +522,7 @@ declare module "speech" {
             readonly noticeUrl?: string;
         }
 
-        /** @see https://docs.autojs6.com/#/speechModelInfoType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechModelInfoType */
         interface ModelInfo {
             readonly id: string;
             readonly kind: Kind;

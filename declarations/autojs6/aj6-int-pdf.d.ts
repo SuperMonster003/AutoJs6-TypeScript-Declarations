@@ -49,7 +49,7 @@ declare namespace Internal {
      * They write copies like the page operations do; an encrypted input needs its owner password (`PERMISSION_DENIED`
      * otherwise) and the copy is not encrypted.
      *
-     * @see https://docs.autojs6.com/#/pdf
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/pdf
      */
     interface Pdf {
 
@@ -1081,7 +1081,7 @@ declare namespace Internal {
         /**
          * A document kept open by {@link Pdf.open}. No method takes a `password` (the document is already open); each has
          * an `xxxAsync` form as on the module. Calls after `close()` are `SESSION_CLOSED`; the script's exit closes it.
-         * @see https://docs.autojs6.com/#/pdfDocumentType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/pdfDocumentType
          */
         interface PdfDocument {
             /** The absolute path. */
@@ -1227,7 +1227,7 @@ declare namespace Internal {
          * The event emitter returned by {@link Pdf.view}. Events arrive on the script thread, which keeps running while
          * the session is open; `close` is the last event. The script's exit ends the session without a `close` event and
          * leaves the viewer open. Methods throw `SESSION_CLOSED` once closed.
-         * @see https://docs.autojs6.com/#/pdfViewSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/pdfViewSessionType
          */
         interface PdfViewSession extends EventEmitter$ {
             readonly path: string;

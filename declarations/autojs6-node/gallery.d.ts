@@ -166,7 +166,7 @@ declare module "gallery" {
         /**
          * The event emitter returned by {@link API.view}. The script keeps running while the
          * session is open; `close` is the terminal event.
-         * @see https://docs.autojs6.com/#/galleryViewSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/galleryViewSessionType
          */
         interface ViewSession {
             /** Absolute image paths in page order. */

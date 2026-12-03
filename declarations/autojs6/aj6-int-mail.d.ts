@@ -27,7 +27,7 @@ declare namespace Internal {
      * Every client method of {@link Mail.Operations} is mirrored here and forwards to the default
      * client set by {@link Mail.setDefault}; without one it fails with `NO_DEFAULT_ACCOUNT`.
      *
-     * @see https://docs.autojs6.com/#/mail
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/mail
      */
     interface Mail extends Mail.Operations {
 
@@ -152,7 +152,7 @@ declare namespace Internal {
             tls?: TlsMode;
         }
 
-        /** @see https://docs.autojs6.com/#/mailAccountOptionsType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType */
         interface AccountOptions {
             /** Provider preset; explicit fields override it. Not inferred from `address`. */
             provider?: ProviderId | string;
@@ -286,7 +286,7 @@ declare namespace Internal {
             toString(): string;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Attachment {
             /** MIME part number such as `'2'` or `'1.2'`. */
             partId: string;
@@ -304,7 +304,7 @@ declare namespace Internal {
             downloadAsync(target?: string, options?: DownloadAsyncOptions): Promise<string>;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Message {
             uid: Uid;
             folder: string;
@@ -449,7 +449,7 @@ declare namespace Internal {
             unseenOnly?: boolean;
         }
 
-        /** @see https://docs.autojs6.com/#/mailSearchQueryType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailSearchQueryType */
         interface SearchQuery {
             from?: string;
             to?: string;
@@ -546,7 +546,7 @@ declare namespace Internal {
 
         type WatchCloseReason = 'stopped' | 'error' | 'closed' | 'script-exit' | 'plugin-died' | 'overflow' | string;
 
-        /** The event emitter returned by `watch`. @see https://docs.autojs6.com/#/mailClientType */
+        /** The event emitter returned by `watch`. @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType */
         interface Watch extends EventEmitter$ {
             readonly folder: string;
             readonly mode: 'idle' | 'poll' | null;
@@ -750,7 +750,7 @@ declare namespace Internal {
 
         /**
          * The session object returned by {@link Mail.connect}.
-         * @see https://docs.autojs6.com/#/mailClientType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType
          */
         interface Client extends Operations {
 

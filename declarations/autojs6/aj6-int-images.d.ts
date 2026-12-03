@@ -1203,7 +1203,7 @@ declare namespace Internal {
          * Since AutoJs6 6.8.1 a shared session keeps running for its other participants
          * and is released when the last participant leaves.
          * zh-CN: 退出当前脚本所在的屏幕捕获会话. 6.8.1 起共享会话在仍有其他参与者时继续运行, 最后一个参与者退出后释放.
-         * @see https://docs.autojs6.com/#/image?id=screen-capture-session-sharing
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/image?id=screen-capture-session-sharing
          */
         stopScreenCapture(): void;
 
@@ -1218,7 +1218,7 @@ declare namespace Internal {
          * let options = images.getScreenCaptureOptions();
          * console.log(options.width(), options.height(), options.isAsync());
          * console.log(options.shared, options.participants()); // e.g. true 2
-         * @see https://docs.autojs6.com/#/image?id=m-images-getscreencaptureoptions
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/image?id=m-images-getscreencaptureoptions
          */
         getScreenCaptureOptions(): org.autojs.autojs.core.image.capture.ScreenCapturer.Options | null;
 

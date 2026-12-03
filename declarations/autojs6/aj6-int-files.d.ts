@@ -704,7 +704,7 @@ declare namespace Internal {
          * enumerates the targets and performs, journals and undoes the renames. Calling it plans and
          * applies in one step; see {@link FilesBatchRename} for the members.
          * @since 6.8.0
-         * @see https://docs.autojs6.com/#/files?id=m-batchrename
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/files?id=m-batchrename
          */
         readonly batchRename: FilesBatchRename;
 
@@ -745,7 +745,7 @@ declare namespace Internal {
      *     }
      * }
      *
-     * @see https://docs.autojs6.com/#/files?id=m-batchrename
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/files?id=m-batchrename
      */
     interface FilesBatchRename {
 

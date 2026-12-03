@@ -26,9 +26,9 @@
   <p>TypeScript Declarations for AutoJs6</p>
 
   <p>
-    <a href="http://dts-project.autojs6.com/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
-    <a href="http://dts-issues.autojs6.com"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
-    <a href="http://project.autojs6.com"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
     <a href="https://github.com/topics/javascript"><img alt="GitHub top language" src="https://img.shields.io/github/languages/top/SuperMonster003/AutoJs6-TypeScript-Declarations?color=3178C6"/></a>
    <br>
     <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/commit/f8250babdb161e12ad2e14c73e8aa2b5d7d89cbc"><img alt="Created" src="https://img.shields.io/date/1635813883?color=C56000&label=created"/></a>
@@ -46,7 +46,7 @@
 
 實現或增強開發工具的代碼智能補全功能:
 
-* AutoJs6 版本: [不低於 6.8.0](http://download.autojs6.com)
+* AutoJs6 版本: [不低於 6.8.0](https://github.com/SuperMonster003/AutoJs6/releases)
 * 支持的開發工具: [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
 
 ******
@@ -170,9 +170,9 @@ const parsed = Number.parseFloat('ff', 16);
 npm update @sm003/autojs6-dts
 ```
 
-如需檢查更新, 除直接到 [當前項目主頁](http://dts-project.autojs6.com) 查看外, 還可定位到項目根目錄的 package.json 文件, 鼠標懸停在 @sm003/autojs6-dts 依賴項的版本值處, 在浮動窗口中可查看是否存在版本更新. 另外 VSCode 也可藉助 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 插件實現版本更新檢查.
+如需檢查更新, 除直接到 [當前項目主頁](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) 查看外, 還可定位到項目根目錄的 package.json 文件, 鼠標懸停在 @sm003/autojs6-dts 依賴項的版本值處, 在浮動窗口中可查看是否存在版本更新. 另外 VSCode 也可藉助 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 插件實現版本更新檢查.
 
-通常情況下, [AutoJs6](http://autojs6.com) 發佈版本更新後, 聲明文件項目也會伴隨更新.
+通常情況下, [AutoJs6](https://github.com/SuperMonster003/AutoJs6) 發佈版本更新後, 聲明文件項目也會伴隨更新.
 
 ******
 

@@ -21,7 +21,7 @@ declare namespace Internal {
      * diagnostics. It never releases the resources of a script. For the memory of the whole
      * device use `device.getTotalMem()` / `device.getAvailMem()`.
      *
-     * @see https://docs.autojs6.com/#/memory
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/memory
      */
     interface Memory {
 

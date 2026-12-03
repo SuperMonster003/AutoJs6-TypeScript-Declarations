@@ -35,7 +35,7 @@ declare namespace Internal {
      * arguments and result. The synchronous {@link pick}, {@link edit} and {@link convert} may
      * wait long and refuse the UI thread (`INVALID_ARGUMENT`); use their `Async` forms there.
      *
-     * @see https://docs.autojs6.com/#/gallery
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/gallery
      */
     interface Gallery {
 
@@ -243,7 +243,7 @@ declare namespace Internal {
         /**
          * The event emitter returned by {@link Gallery.view}. The script keeps running while the
          * session is open; `close` is the terminal event.
-         * @see https://docs.autojs6.com/#/galleryViewSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/galleryViewSessionType
          */
         interface ViewSession extends EventEmitter$ {
             /** Absolute image paths in page order. */

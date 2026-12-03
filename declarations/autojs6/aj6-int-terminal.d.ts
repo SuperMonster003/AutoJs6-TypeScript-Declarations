@@ -22,7 +22,7 @@ declare namespace Internal {
      * Synchronous operations must run off the Android UI thread. Async forms return Promises and
      * deliver results on the originating script thread. Script exit removes observers but leaves
      * user sessions running. Plugin process death destroys the sessions.
-     * @see https://docs.autojs6.com/#/terminal
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
      */
     interface Terminal {
         /** New visible session. cwd defaults to the script directory, or plugin HOME when absent. */

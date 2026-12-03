@@ -38,7 +38,7 @@ declare namespace Internal {
      * arguments and result; the synchronous form blocks the script thread (stopping the script
      * cancels the call), the `Async` form returns a Promise settled on the script thread.
      *
-     * @see https://docs.autojs6.com/#/epub
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epub
      */
     interface Epub {
 
@@ -213,7 +213,7 @@ declare namespace Internal {
         /** A file path or an options object naming the book. */
         type Source = string | OpenOptions;
 
-        /** @see https://docs.autojs6.com/#/epubBookType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubBookType */
         interface Metadata {
             title: string;
             authors: string[];
@@ -247,7 +247,7 @@ declare namespace Internal {
             title?: string;
         }
 
-        /** A Readium locator (its JSON form). @see https://docs.autojs6.com/#/epubLocatorType */
+        /** A Readium locator (its JSON form). @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubLocatorType */
         interface Locator {
             /** Publication-relative resource href, the same strings as in the toc, reading order and search hits. */
             href: string;
@@ -324,7 +324,7 @@ declare namespace Internal {
          * A book opened by {@link Epub.open}. `metadata`, `toc`, `readingOrder` and `positions`
          * are read from the plugin on first access and cached. Every method fails with
          * `SESSION_CLOSED` once the book is closed.
-         * @see https://docs.autojs6.com/#/epubBookType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubBookType
          */
         interface Book {
             readonly path: string;
@@ -408,7 +408,7 @@ declare namespace Internal {
          * Types and ranges are strict (`INVALID_ARGUMENT`, nothing is clamped); unknown keys are
          * reported through one `error` event with `UNSUPPORTED_PREFERENCE` while the known part
          * applies. Applied preferences become the reader's global defaults.
-         * @see https://docs.autojs6.com/#/epubReaderSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubReaderSessionType
          */
         interface Preferences {
             /** 0.5 to 3.0, relative font size. */
@@ -545,7 +545,7 @@ declare namespace Internal {
          * The event emitter returned by {@link Epub.read}. The script keeps running while the
          * session is open; `close` is the terminal event. Control methods run synchronously and
          * throw `EpubError` (`SESSION_CLOSED` once closed, `READER_NOT_VISIBLE` before `open`).
-         * @see https://docs.autojs6.com/#/epubReaderSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubReaderSessionType
          */
         interface ReaderSession extends EventEmitter$ {
             readonly path: string;

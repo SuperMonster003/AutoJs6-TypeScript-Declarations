@@ -3547,7 +3547,7 @@ export namespace RuntimeSpeech {
             readonly tags?: Tags;
         }
 
-        /** @see https://docs.autojs6.com/#/speechRecognitionResultType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechRecognitionResultType */
         interface Recognition {
             /** The whole text. */
             readonly text: string;
@@ -3628,7 +3628,7 @@ export namespace RuntimeSpeech {
         /**
          * The dictation session of {@link API.listen}, or a dictation round of a wake session.
          * `end` is the terminal event of a `listen` session.
-         * @see https://docs.autojs6.com/#/speechSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechSessionType
          */
         interface Session {
             /** The plugin's session id from `ready`, null before it. */
@@ -3694,7 +3694,7 @@ export namespace RuntimeSpeech {
 
         /**
          * The wake word session of {@link API.wake}; `end` is its terminal event.
-         * @see https://docs.autojs6.com/#/speechWakeSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechWakeSessionType
          */
         interface WakeSession {
             /** The keywords as the script wrote them. */
@@ -3728,7 +3728,7 @@ export namespace RuntimeSpeech {
             readonly noticeUrl?: string;
         }
 
-        /** @see https://docs.autojs6.com/#/speechModelInfoType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechModelInfoType */
         interface ModelInfo {
             readonly id: string;
             readonly kind: Kind;
@@ -4052,7 +4052,7 @@ export namespace RuntimeEpub {
         /** A file path or an options object naming the book. */
         type Source = string | OpenOptions;
 
-        /** @see https://docs.autojs6.com/#/epubBookType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubBookType */
         interface Metadata {
             title: string;
             authors: string[];
@@ -4086,7 +4086,7 @@ export namespace RuntimeEpub {
             title?: string;
         }
 
-        /** A Readium locator (its JSON form). @see https://docs.autojs6.com/#/epubLocatorType */
+        /** A Readium locator (its JSON form). @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubLocatorType */
         interface Locator {
             /** Publication-relative resource href, the same strings as in the toc, reading order and search hits. */
             href: string;
@@ -4170,7 +4170,7 @@ export namespace RuntimeEpub {
          * Types and ranges are strict (`INVALID_ARGUMENT`, nothing is clamped); unknown keys are
          * reported through one `error` event with `UNSUPPORTED_PREFERENCE` while the known part
          * applies. Applied preferences become the reader's global defaults.
-         * @see https://docs.autojs6.com/#/epubReaderSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/epubReaderSessionType
          */
         interface Preferences {
             /** 0.5 to 3.0, relative font size. */
@@ -4458,7 +4458,7 @@ export namespace RuntimeMail {
             tls?: TlsMode;
         }
 
-        /** @see https://docs.autojs6.com/#/mailAccountOptionsType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType */
         interface AccountOptions {
             /** Provider preset; explicit fields override it. Not inferred from `address`. */
             provider?: ProviderId | string;
@@ -4592,7 +4592,7 @@ export namespace RuntimeMail {
             toString(): string;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Attachment {
             /** MIME part number such as `'2'` or `'1.2'`. */
             partId: string;
@@ -4610,7 +4610,7 @@ export namespace RuntimeMail {
             downloadAsync(target?: string, options?: DownloadAsyncOptions, callOptions?: CallOptions): Promise<string>;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Message {
             uid: Uid;
             folder: string;
@@ -4755,7 +4755,7 @@ export namespace RuntimeMail {
             unseenOnly?: boolean;
         }
 
-        /** @see https://docs.autojs6.com/#/mailSearchQueryType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailSearchQueryType */
         interface SearchQuery {
             from?: string;
             to?: string;
@@ -4852,7 +4852,7 @@ export namespace RuntimeMail {
 
         type WatchCloseReason = 'stopped' | 'error' | 'closed' | 'script-exit' | 'plugin-died' | 'overflow' | string;
 
-        /** The event emitter returned by `watch`. @see https://docs.autojs6.com/#/mailClientType */
+        /** The event emitter returned by `watch`. @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType */
         interface WatchEventMap {
             message: [message: Message, watch: Watch];
             mode: [mode: 'idle' | 'poll'];
@@ -5021,7 +5021,7 @@ export namespace RuntimeMail {
 
         /**
          * The session object returned by {@link connect}.
-         * @see https://docs.autojs6.com/#/mailClientType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType
          */
         interface Client extends Operations {
 
@@ -7706,7 +7706,7 @@ export namespace RuntimeGallery {
         /**
          * The event emitter returned by {@link API.view}. The script keeps running while the
          * session is open; `close` is the terminal event.
-         * @see https://docs.autojs6.com/#/galleryViewSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/galleryViewSessionType
          */
         interface ViewSession {
             /** Absolute image paths in page order. */

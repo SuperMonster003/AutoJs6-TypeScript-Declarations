@@ -86,7 +86,7 @@ declare module "mail" {
             tls?: TlsMode;
         }
 
-        /** @see https://docs.autojs6.com/#/mailAccountOptionsType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType */
         interface AccountOptions {
             /** Provider preset; explicit fields override it. Not inferred from `address`. */
             provider?: ProviderId | string;
@@ -220,7 +220,7 @@ declare module "mail" {
             toString(): string;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Attachment {
             /** MIME part number such as `'2'` or `'1.2'`. */
             partId: string;
@@ -238,7 +238,7 @@ declare module "mail" {
             downloadAsync(target?: string, options?: DownloadAsyncOptions, callOptions?: CallOptions): Promise<string>;
         }
 
-        /** @see https://docs.autojs6.com/#/mailMessageType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailMessageType */
         interface Message {
             uid: Uid;
             folder: string;
@@ -383,7 +383,7 @@ declare module "mail" {
             unseenOnly?: boolean;
         }
 
-        /** @see https://docs.autojs6.com/#/mailSearchQueryType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailSearchQueryType */
         interface SearchQuery {
             from?: string;
             to?: string;
@@ -480,7 +480,7 @@ declare module "mail" {
 
         type WatchCloseReason = 'stopped' | 'error' | 'closed' | 'script-exit' | 'plugin-died' | 'overflow' | string;
 
-        /** The event emitter returned by `watch`. @see https://docs.autojs6.com/#/mailClientType */
+        /** The event emitter returned by `watch`. @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType */
         interface WatchEventMap {
             message: [message: Message, watch: Watch];
             mode: [mode: 'idle' | 'poll'];
@@ -649,7 +649,7 @@ declare module "mail" {
 
         /**
          * The session object returned by {@link connect}.
-         * @see https://docs.autojs6.com/#/mailClientType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/mailClientType
          */
         interface Client extends Operations {
 

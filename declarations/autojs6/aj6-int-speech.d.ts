@@ -52,7 +52,7 @@ declare namespace Internal {
      * `speaker.identify`, `models.install`, `models.importFile` and `models.refreshCatalog`)
      * refuse the UI thread with `INVALID_OPTIONS`; use the `Async` forms there.
      *
-     * @see https://docs.autojs6.com/#/speech
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speech
      */
     interface Speech {
 
@@ -554,7 +554,7 @@ declare namespace Internal {
             readonly tags?: Tags;
         }
 
-        /** @see https://docs.autojs6.com/#/speechRecognitionResultType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechRecognitionResultType */
         interface Recognition {
             /** The whole text. */
             readonly text: string;
@@ -635,7 +635,7 @@ declare namespace Internal {
         /**
          * The dictation session of {@link Speech.listen}, or a dictation round of a wake session.
          * `end` is the terminal event of a `listen` session.
-         * @see https://docs.autojs6.com/#/speechSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechSessionType
          */
         interface Session extends EventEmitter$ {
             /** The plugin's session id from `ready`, null before it. */
@@ -711,7 +711,7 @@ declare namespace Internal {
 
         /**
          * The wake word session of {@link Speech.wake}; `end` is its terminal event.
-         * @see https://docs.autojs6.com/#/speechWakeSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechWakeSessionType
          */
         interface WakeSession extends EventEmitter$ {
             /** The keywords as the script wrote them. */
@@ -744,7 +744,7 @@ declare namespace Internal {
             readonly noticeUrl?: string;
         }
 
-        /** @see https://docs.autojs6.com/#/speechModelInfoType */
+        /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechModelInfoType */
         interface ModelInfo {
             readonly id: string;
             readonly kind: Kind;

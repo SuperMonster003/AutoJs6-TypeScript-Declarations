@@ -26,9 +26,9 @@
   <p>TypeScript Declarations for AutoJs6</p>
 
   <p>
-    <a href="http://dts-project.autojs6.com/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
-    <a href="http://dts-issues.autojs6.com"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
-    <a href="http://project.autojs6.com"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
     <a href="https://github.com/topics/javascript"><img alt="GitHub top language" src="https://img.shields.io/github/languages/top/SuperMonster003/AutoJs6-TypeScript-Declarations?color=3178C6"/></a>
    <br>
     <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/commit/f8250babdb161e12ad2e14c73e8aa2b5d7d89cbc"><img alt="Created" src="https://img.shields.io/date/1635813883?color=C56000&label=created"/></a>
@@ -46,7 +46,7 @@
 
 개발 도구의 코드 자동 완성 기능을 활성화하거나 개선합니다:
 
-* AutoJs6 버전: [6.8.0 이상](http://download.autojs6.com)
+* AutoJs6 버전: [6.8.0 이상](https://github.com/SuperMonster003/AutoJs6/releases)
 * 지원하는 개발 도구: [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
 
 ******
@@ -170,9 +170,9 @@ NPM에서 직접 업데이트 받기:
 npm update @sm003/autojs6-dts
 ```
 
-업데이트를 확인하려면 [프로젝트 홈페이지](http://dts-project.autojs6.com)를 방문하거나, 프로젝트 루트 디렉터리의 package.json 파일에서 @sm003/autojs6-dts 의존성의 버전 값 위에 마우스를 올립니다. 팝업 창에서 업데이트 여부를 확인할 수 있습니다. 또한 VSCode에서는 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 확장 기능으로도 업데이트를 확인할 수 있습니다.
+업데이트를 확인하려면 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations)를 방문하거나, 프로젝트 루트 디렉터리의 package.json 파일에서 @sm003/autojs6-dts 의존성의 버전 값 위에 마우스를 올립니다. 팝업 창에서 업데이트 여부를 확인할 수 있습니다. 또한 VSCode에서는 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 확장 기능으로도 업데이트를 확인할 수 있습니다.
 
-일반적으로 [AutoJs6](http://autojs6.com)의 새 버전이 출시되면 타입 선언 파일 프로젝트도 함께 업데이트됩니다.
+일반적으로 [AutoJs6](https://github.com/SuperMonster003/AutoJs6)의 새 버전이 출시되면 타입 선언 파일 프로젝트도 함께 업데이트됩니다.
 
 ******
 

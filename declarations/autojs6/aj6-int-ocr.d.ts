@@ -134,7 +134,7 @@ declare namespace Internal {
 
         /**
          * One recognized text region; ocr.detect and the detect method of each engine return an array of them.
-         * @see https://docs.autojs6.com/#/dataTypes?id=ocrresult
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/dataTypes?id=ocrresult
          */
         class Result extends org.autojs.autojs.runtime.api.OcrResult {
             /** The recognized text. */
@@ -160,7 +160,7 @@ declare namespace Internal {
          * Extras of an engine result. The keys depend on the engine and plugin. Booleans and strings stay as they are,
          * numbers become JS numbers, arrays and collections become arrays, nested bundles and maps become objects,
          * and other values are dropped. Results merged by mergeLine keep only the keys equal in every part.
-         * @see https://docs.autojs6.com/#/dataTypes?id=p-extras
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/dataTypes?id=p-extras
          */
         interface ResultExtras extends org.mozilla.javascript.NativeObject {
             /** Vertices of the text quadrilateral as [x1, y1, x2, y2, ...], in the same coordinates as bounds. */

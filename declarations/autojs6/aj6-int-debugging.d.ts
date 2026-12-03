@@ -25,7 +25,7 @@ declare namespace Internal {
      * `false` when its timeout ends (at once without a timeout), {@link breakpoint} does nothing and the listeners never
      * run. Rhino scripts only; Node.js scripts use the `inspector` module of Node.js.
      *
-     * @see https://docs.autojs6.com/#/debugging
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/debugging
      */
     interface Debugging {
 

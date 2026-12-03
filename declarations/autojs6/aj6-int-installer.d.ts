@@ -22,7 +22,7 @@ declare namespace Internal {
      * Advanced install options require host 5308+ and V3 advanced-install-options on the same
      * selected plugin. Omission preserves legacy defaults; explicit false/none still needs V3.
      * @since 6.8.0
-     * @see https://docs.autojs6.com/#/installer
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/installer
      */
     interface Installer {
         install(source: Installer.InstallSource, options?: Installer.InstallOptions): Installer.InstallResult;

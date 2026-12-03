@@ -66,7 +66,7 @@ declare namespace Internal {
      * Bun projects granted `xlsx.control`, so `project.json` needs no entry for it. The app reaches the plugin through its
      * packaged entry; handles and viewer sessions serve only the app that created them.
      *
-     * @see https://docs.autojs6.com/#/xlsx
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsx
      */
     interface Xlsx {
 
@@ -339,7 +339,7 @@ declare namespace Internal {
          * `UNSUPPORTED_FORMAT` otherwise), else the template's format (the default output). `data` serializes to at most 64 MiB of JSON. Needs 3-Tally
          * Sheet 1.1.0.
          * @since 6.8.1
-         * @see https://docs.autojs6.com/#/xlsx?id=m-fill
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsx?id=m-fill
          * @example
          * let r = xlsx.fill('./invoice-template.xlsx', null, {
          *     no: 'A-1024',
@@ -361,7 +361,7 @@ declare namespace Internal {
          * writes the file and answers a {@link Xlsx.RenderResult} ({@link Xlsx.PagedRenderResult} with `pages`); without one it
          * answers a one-page PNG `ImageWrapper` to recycle when done. Needs 3-Tally Sheet 1.1.0.
          * @since 6.8.1
-         * @see https://docs.autojs6.com/#/xlsx?id=m-renderimage
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsx?id=m-renderimage
          * @example
          * let img = xlsx.renderImage('./report.xlsx', { range: 'A1:F20', scale: 2 });
          * try {
@@ -971,7 +971,7 @@ declare namespace Internal {
         /**
          * A workbook kept open by {@link Xlsx.open} or {@link Xlsx.create}. Each method has an `xxxAsync` form as on the
          * module (only `saveAsync` reports progress). Calls after `close()` are `SESSION_CLOSED`; the script's exit closes it.
-         * @see https://docs.autojs6.com/#/xlsxWorkbookType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsxWorkbookType
          */
         interface Workbook {
             readonly format: Format | string;
@@ -1022,7 +1022,7 @@ declare namespace Internal {
          * A sheet of a {@link Workbook}, addressed by its current name (renames follow). `index`, `rows`, `cols` and
          * `dimension` are read from the plugin on each access. Each method has an `xxxAsync` form; only `renderImageAsync`
          * reports progress. Calls after its removal are `SHEET_NOT_FOUND`; edits of a stream-mode workbook are `READ_ONLY`.
-         * @see https://docs.autojs6.com/#/xlsxSheetType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsxSheetType
          */
         interface Sheet {
             readonly name: string;
@@ -1157,7 +1157,7 @@ declare namespace Internal {
          * The streaming writer of {@link Xlsx.createWriter}. Each method has an `xxxAsync` form (only `closeAsync` reports
          * progress). After `close()` (whether it succeeds or not) or `abort()`, every call but `abort()` is `SESSION_CLOSED`,
          * a buffered `addRow()` included, and `rowCount` stays.
-         * @see https://docs.autojs6.com/#/xlsxWriterType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsxWriterType
          */
         interface Writer {
             readonly format: Format | string;
@@ -1343,7 +1343,7 @@ declare namespace Internal {
          * A chart to add with {@link Sheet.addChart} or {@link Writer.addChart} (3-Tally Sheet 1.1.0). Only xlsx, xlsm and ods
          * keep charts. Unknown keys, and keys the type does not take (`axes` for a pie, `smooth: true` for a column chart),
          * are `INVALID_ARGUMENT`, as are wrong ranges and sheets that do not exist.
-         * @see https://docs.autojs6.com/#/xlsx?id=chartspec
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsx?id=chartspec
          */
         interface ChartSpec {
             type: ChartType;
@@ -1441,7 +1441,7 @@ declare namespace Internal {
          * The event emitter returned by {@link Xlsx.view}; it has no `Async` methods. Events arrive on the script thread,
          * which keeps running while the session is open; `close` is the last event. The script's exit ends the session
          * without a `close` event and leaves the viewer open. Methods throw `SESSION_CLOSED` once closed.
-         * @see https://docs.autojs6.com/#/xlsxViewSessionType
+         * @see https://supermonster003.github.io/AutoJs6-Documentation/#/xlsxViewSessionType
          */
         interface SheetViewSession extends EventEmitter$ {
             /** Replaces the shown content with rows or another file. */

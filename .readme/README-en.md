@@ -26,9 +26,9 @@
   <p>TypeScript Declarations for AutoJs6</p>
 
   <p>
-    <a href="http://dts-project.autojs6.com/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
-    <a href="http://dts-issues.autojs6.com"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
-    <a href="http://project.autojs6.com"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
     <a href="https://github.com/topics/javascript"><img alt="GitHub top language" src="https://img.shields.io/github/languages/top/SuperMonster003/AutoJs6-TypeScript-Declarations?color=3178C6"/></a>
    <br>
     <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/commit/f8250babdb161e12ad2e14c73e8aa2b5d7d89cbc"><img alt="Created" src="https://img.shields.io/date/1635813883?color=C56000&label=created"/></a>
@@ -46,7 +46,7 @@
 
 Enable or improve code completion in development tools:
 
-* AutoJs6 version: [6.8.0 or newer](http://download.autojs6.com)
+* AutoJs6 version: [6.8.0 or newer](https://github.com/SuperMonster003/AutoJs6/releases)
 * Supported development tools: [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
 
 ******
@@ -170,9 +170,9 @@ Get updates directly from NPM:
 npm update @sm003/autojs6-dts
 ```
 
-To check for updates, visit the [project homepage](http://dts-project.autojs6.com), or open package.json at the project root and hover over the version of the @sm003/autojs6-dts dependency to see available updates. VSCode can also use [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) to check for updates.
+To check for updates, visit the [project homepage](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations), or open package.json at the project root and hover over the version of the @sm003/autojs6-dts dependency to see available updates. VSCode can also use [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) to check for updates.
 
-The declarations are usually updated alongside new releases of [AutoJs6](http://autojs6.com).
+The declarations are usually updated alongside new releases of [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
 
 ******
 

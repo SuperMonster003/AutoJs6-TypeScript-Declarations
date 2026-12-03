@@ -26,9 +26,9 @@
   <p>TypeScript Declarations for AutoJs6</p>
 
   <p>
-    <a href="http://dts-project.autojs6.com/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
-    <a href="http://dts-issues.autojs6.com"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
-    <a href="http://project.autojs6.com"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/package.json"><img alt="Version name" src="https://img.shields.io/badge/dynamic/json?color=534BAE&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FSuperMonster003%2FAutoJs6-TypeScript-Declarations%2Fmaster%2Fpackage.json"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/SuperMonster003/AutoJs6-TypeScript-Declarations?color=009688"/></a>
+    <a href="https://github.com/SuperMonster003/AutoJs6"><img alt="GitHub AutoJs6 repository" src="https://img.shields.io/badge/autojs6->=6.8.0-388E3C"/></a>
     <a href="https://github.com/topics/javascript"><img alt="GitHub top language" src="https://img.shields.io/github/languages/top/SuperMonster003/AutoJs6-TypeScript-Declarations?color=3178C6"/></a>
    <br>
     <a href="https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/commit/f8250babdb161e12ad2e14c73e8aa2b5d7d89cbc"><img alt="Created" src="https://img.shields.io/date/1635813883?color=C56000&label=created"/></a>
@@ -46,7 +46,7 @@
 
 開発ツールのコード補完機能を有効化または強化します:
 
-* AutoJs6 バージョン: [6.8.0 以降](http://download.autojs6.com)
+* AutoJs6 バージョン: [6.8.0 以降](https://github.com/SuperMonster003/AutoJs6/releases)
 * 対応する開発ツール: [VSCode](https://code.visualstudio.com/download) / [WebStorm](https://www.jetbrains.com/webstorm/download/) / [HBuilderX](https://www.dcloud.io/hbuilderx.html) ...
 
 ******
@@ -170,9 +170,9 @@ NPM から直接更新を取得:
 npm update @sm003/autojs6-dts
 ```
 
-更新を確認するには, [プロジェクトのホームページ](http://dts-project.autojs6.com) を開くか, プロジェクトのルートディレクトリにある package.json ファイルで @sm003/autojs6-dts 依存関係のバージョン値にマウスを合わせます. ポップアップで更新の有無を確認できます. また, VSCode では [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 拡張機能でも更新を確認できます.
+更新を確認するには, [プロジェクトのホームページ](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) を開くか, プロジェクトのルートディレクトリにある package.json ファイルで @sm003/autojs6-dts 依存関係のバージョン値にマウスを合わせます. ポップアップで更新の有無を確認できます. また, VSCode では [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 拡張機能でも更新を確認できます.
 
-通常, [AutoJs6](http://autojs6.com) の新バージョンが公開されると, 型宣言ファイルのプロジェクトも更新されます.
+通常, [AutoJs6](https://github.com/SuperMonster003/AutoJs6) の新バージョンが公開されると, 型宣言ファイルのプロジェクトも更新されます.
 
 ******
 

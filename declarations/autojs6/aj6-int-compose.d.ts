@@ -22,7 +22,7 @@ declare namespace Internal {
      * Nodes, state, render functions and ordinary events belong to the creating script dispatcher.
      * Synchronous AndroidView factories are prepared on the Android main thread.
      * Workers may use post to schedule mutations. Nested mounts from render are rejected.
-     * @see https://docs.autojs6.com/#/compose
+     * @see https://supermonster003.github.io/AutoJs6-Documentation/#/compose
      */
     interface Compose extends ComposeFactories {
         (root: ComposeNode | (() => ComposeNode), options?: ComposeMountOptions | null): ComposeSession;
