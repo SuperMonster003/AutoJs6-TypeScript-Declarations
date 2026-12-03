@@ -3,6 +3,8 @@
  * those of the Rhino module; every call returns a Promise (the *Async names are the same functions) and failures reject
  * with InstallerError. session() starts the session and resolves with an EventEmitter (stage, progress, complete,
  * error). Capabilities: installer; install, uninstall, setDefault, session and authorizer.request also need installer.mutate.
+ * In a packaged application (AutoJs6 6.8.1 or later) isAvailable() answers false, status { available: false, reason },
+ * authorizer.available [], and the other members reject with code PACKAGED_APP_UNAVAILABLE (only available in AutoJs6).
  */
 declare module "autojs6:installer" {
   namespace installer {

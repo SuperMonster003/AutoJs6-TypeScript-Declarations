@@ -13,10 +13,15 @@ declare module "audio" {
   namespace audio {
     interface API {
         readonly MediaStudioError: video.MediaStudioErrorConstructor;
+        /**
+         * False in a packaged application (AutoJs6 6.8.1 or later), where version, tasks and the processing methods reject
+         * with PACKAGED_APP_UNAVAILABLE and record still works.
+         */
         isAvailable(): Promise<boolean>;
         version(): Promise<video.VersionInfo>;
         /** The tasks of this script (video and audio). */
         tasks(): Promise<video.TaskInfo[]>;
+        /** 0 in a packaged application. */
         cancelAll(): Promise<number>;
         /**
          * Starts a sound recording (by AutoJs6, no plugin needed) and answers its handle: `microphone` (default),

@@ -1,7 +1,9 @@
 /**
  * Rhino's terminal module (api-coverage P3.3): sessions and visible execution of the 3-Shell Terminal plugin through
  * the host. Capability terminal (Q167 (a); not implied by shell). Each name and its Async form are the same call and
- * return Promises; failures reject with TerminalError (code PLUGIN_UNAVAILABLE, PLUGIN_INCOMPATIBLE, TIMEOUT, ...).
+ * return Promises; failures reject with TerminalError (code PLUGIN_UNAVAILABLE, PLUGIN_INCOMPATIBLE, TIMEOUT, ...). In a
+ * packaged application (AutoJs6 6.8.1 or later) state() answers "unavailable", isAvailable() false, and the other members
+ * reject with code PACKAGED_APP_UNAVAILABLE: the terminal module is only available in AutoJs6.
  * Session output events (Rhino's line / overflow / end listeners) are not delivered: use waitFor and transcript.
  */
 declare module "autojs6:terminal" {

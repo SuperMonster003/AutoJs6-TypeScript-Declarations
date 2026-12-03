@@ -122,6 +122,8 @@ declare module "plugins" {
       /**
        * Rhino's plugins.tools: the tools of installed tool-provider plugins, USER_GRANTED providers included as in Rhino
        * (capability plugin_tools, which implies plugin_tools.user_granted).
+       * In a packaged application (AutoJs6 6.8.1 or later) list() and providers() answer [] and call rejects with code
+       * ERR_AUTOJS6_PLUGIN_TOOLS_PACKAGED_APP_UNAVAILABLE.
        */
       readonly tools: PluginToolsModule;
       load<T = unknown>(id: string, exportName?: string): T;

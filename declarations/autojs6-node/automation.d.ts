@@ -343,7 +343,10 @@ declare module "autojs6:yolo" {
       readonly confidence: number;
       readonly bounds: AutoJs6Node.Bounds;
     }
-    /** Rhino's YoloDetector; failures carry Rhino's YOLO_* codes in error.code. */
+    /**
+     * Rhino's YoloDetector; failures carry Rhino's YOLO_* codes in error.code. In a packaged application (AutoJs6 6.8.1 or
+     * later) yolo.load rejects with code PACKAGED_APP_UNAVAILABLE: the yolo module is only available in AutoJs6.
+     */
     export interface YoloDetector {
       readonly id: string;
       readonly component: string;

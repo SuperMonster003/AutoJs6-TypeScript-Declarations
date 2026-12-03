@@ -19,13 +19,17 @@ declare module "video" {
   namespace video {
     interface API {
         readonly MediaStudioError: MediaStudioErrorConstructor;
-        /** Whether the 3-Slate Studio plugin is installed, enabled and compatible. */
+        /**
+         * Whether the 3-Slate Studio plugin is installed, enabled and compatible. False in a packaged application (AutoJs6
+         * 6.8.1 or later), where version, tasks, the processing methods and subtitles reject with PACKAGED_APP_UNAVAILABLE and
+         * record still works.
+         */
         isAvailable(): Promise<boolean>;
         /** The plugin's version, contract version and the operations it runs. */
         version(): Promise<VersionInfo>;
         /** The tasks of this script (video and audio). */
         tasks(): Promise<TaskInfo[]>;
-        /** Cancels every unfinished task of this script and answers how many. */
+        /** Cancels every unfinished task of this script and answers how many; 0 in a packaged application. */
         cancelAll(): Promise<number>;
         /**
          * Starts a screen recording (by AutoJs6, no plugin needed) and answers its handle; one per script
@@ -132,6 +136,8 @@ declare module "video" {
             | 'TASK_NOT_FOUND'
             | 'LIBRARY_MISSING'
             | 'PERMISSION_DENIED'
+            /** A packaged application (AutoJs6 6.8.1 or later): processing is only available in AutoJs6. */
+            | 'PACKAGED_APP_UNAVAILABLE'
             | 'INTERNAL_ERROR';
 
         /** `name` is `'MediaStudioError'`; `toString()` yields `MediaStudioError [CODE, task N]: message`; `message` is not enumerable. */

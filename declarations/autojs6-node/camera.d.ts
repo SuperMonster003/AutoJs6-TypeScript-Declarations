@@ -10,7 +10,10 @@ declare module "camera" {
 
     interface API {
         readonly CameraError: CameraErrorConstructor;
-        /** Whether the 3-Prism Camera plugin is installed, enabled and compatible. */
+        /**
+         * Whether the 3-Prism Camera plugin is installed, enabled and compatible. False in a packaged application
+         * (AutoJs6 6.8.1 or later), where the other members reject with PACKAGED_APP_UNAVAILABLE.
+         */
         isAvailable(callOptions?: CallOptions): Promise<boolean>;
         capabilities(callOptions?: CallOptions): Promise<Capabilities>;
         list(callOptions?: CallOptions): Promise<CameraInfo[]>;
@@ -47,6 +50,8 @@ declare module "camera" {
             | 'SESSION_CLOSED'
             | 'TIMEOUT'
             | 'LIMIT_EXCEEDED'
+            /** A packaged application (AutoJs6 6.8.1 or later): the camera module is only available in AutoJs6. */
+            | 'PACKAGED_APP_UNAVAILABLE'
             | 'INTERNAL'
             /** callOptions.signal ended the call. */
             | 'CANCELLED';

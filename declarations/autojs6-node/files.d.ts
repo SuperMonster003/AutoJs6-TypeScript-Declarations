@@ -32,6 +32,11 @@ declare module "files" {
       presetsAsync(callOptions?: FilesBatchRename.CallOptions): Promise<FilesBatchRename.Preset[]>;
       importPresets(json: string | FilesBatchRename.PresetDocument, options?: FilesBatchRename.ImportPresetsOptions | null, callOptions?: FilesBatchRename.CallOptions): Promise<FilesBatchRename.ImportPresetsResult>;
       importPresetsAsync(json: string | FilesBatchRename.PresetDocument, options?: FilesBatchRename.ImportPresetsOptions | null, callOptions?: FilesBatchRename.CallOptions): Promise<FilesBatchRename.ImportPresetsResult>;
+      /**
+       * False in a packaged application (AutoJs6 6.8.1 or later): the call itself, plan, preview, apply, presets and
+       * importPresets reject with PACKAGED_APP_UNAVAILABLE there; nothing is journaled, so history answers [], deleteHistory
+       * false, clearHistory 0 and undo rejects with UNDO_UNAVAILABLE, after the same argument checks.
+       */
       isAvailable(callOptions?: FilesBatchRename.CallOptions): Promise<boolean>;
     }
 
@@ -51,6 +56,8 @@ declare module "files" {
             | 'PLAN_STALE'
             | 'IO_FAILED'
             | 'UNDO_UNAVAILABLE'
+            /** A packaged application (AutoJs6 6.8.1 or later): the Batch Rename plugin is only used by AutoJs6. */
+            | 'PACKAGED_APP_UNAVAILABLE'
             | 'INTERNAL';
 
         /** `name` is `'BatchRenameError'`; `toString()` yields `BatchRenameError [CODE]: message`; `message` is not enumerable. */

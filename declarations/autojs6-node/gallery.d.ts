@@ -15,6 +15,7 @@ declare module "gallery" {
         editAsync(path: string, options?: EditOptions | null, callOptions?: CallOptions): Promise<string | null>;
         convert(path: string, options?: ConvertOptions | null, callOptions?: CallOptions): Promise<WrittenImage>;
         convertAsync(path: string, options?: ConvertOptions | null, callOptions?: CallOptions): Promise<WrittenImage>;
+        /** False in a packaged application (AutoJs6 6.8.1 or later), where the other members reject with PACKAGED_APP_UNAVAILABLE. */
         isAvailable(callOptions?: CallOptions): Promise<boolean>;
         isAvailableAsync(callOptions?: CallOptions): Promise<boolean>;
     }
@@ -38,6 +39,8 @@ declare module "gallery" {
             | 'CANCELLED'
             | 'TIMEOUT'
             | 'IO'
+            /** A packaged application (AutoJs6 6.8.1 or later): the gallery module is only available in AutoJs6. */
+            | 'PACKAGED_APP_UNAVAILABLE'
             | 'INTERNAL';
 
         /** `name` is `'GalleryError'`; `toString()` yields `GalleryError [CODE]: message`; `message` is not enumerable. */
