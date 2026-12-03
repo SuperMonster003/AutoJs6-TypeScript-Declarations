@@ -15,7 +15,7 @@
 
 # v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `新增` settings.categories 與 settings.export 的插件分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方插件, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受插件分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 類型
 * `新增` ai.agent.status 返回的 AgentLinkStatus 增加可選屬性 reason (AutoJs6 6.8.1), 在 errorCode 為 `'PLUGIN_UNAVAILABLE'` 時說明連接未能建立的原因; 含 AgentUnavailableReason 類型
@@ -35,7 +35,10 @@
 * `新增` speech 聲明補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預熱 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風會話到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND
 * `新增` images.getScreenCaptureOptions 返回的 ScreenCapturer.Options 增加 isShared (也可讀作 shared 屬性) 與 participants (AutoJs6 6.8.1), 分別表示屏幕捕獲會話是否由多個參與者共享及參與者數量; stopScreenCapture 說明共享會話在最後一個參與者退出後才釋放; 同步 Node.js / Bun 的 getScreenCaptureOptions 宣告 (返回值增加 shared 與 participants)
 * `新增` http 模塊的 RequestBuilderOptions 增加 proxy 選項, ClientBuilderOptions 增加 proxy 屬性 (AutoJs6 6.8.1): 頂層 proxy 只對本次請求生效, client.proxy 保存到當前腳本的共享客戶端, 設為 null 恢復跟隨系統代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 與 java.net.Proxy) 與 Http.ProxyObject ({ host, port, type }) 類型
+* `新增` Node.js / Bun 宣告補充打包應用 (AutoJs6 6.8.1) 中的行為: camera, gallery, terminal, installer, yolo 與 plugins.tools 只在 AutoJs6 中可用, 打包應用中狀態查詢返回不可用, 其餘調用以錯誤碼拒絕 (多為 PACKAGED_APP_UNAVAILABLE); video / audio 與 files.batchRename 的 isAvailable 為 false, 媒體處理與批量重命名同樣拒絕, 錄製不受影響; 相關錯誤碼類型增加 `'PACKAGED_APP_UNAVAILABLE'`; 同步自 Node.js / Bun 運行時插件
 * `修復` app.intentToShell 方法的示例無法打開 AutoJs6 設置頁面 (包名與類別名稱已失效) 及 app.fileProviderAuthority 屬性的類型使用舊包名的問題
+* `修復` http.get, head, post, postJson, postMultipart, request, put, delete 與 del 的返回類型總是包含 void, 嚴格模式下讀取 http.get(url).body 等會報錯的問題; 現在不傳 callback 時返回 Http.WrappedResponse, 傳入 callback 時返回 void (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `優化` 宣告註釋與 README 中的項目文檔連結改為 GitHub Pages 上的地址 (supermonster003.github.io/AutoJs6-Documentation), 項目主頁連結 (含 package.json 的 homepage) 改為 GitHub 倉庫地址
 
 # v4.87.0
 

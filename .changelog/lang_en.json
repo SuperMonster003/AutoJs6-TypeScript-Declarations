@@ -19,7 +19,7 @@
   },
   "$data": {
     "v4.88.0": {
-      "released_date": "2026/11/05",
+      "released_date": "2026/12/03",
       "entries": [
         {
           "category": "feature",
@@ -94,8 +94,20 @@
           "text": "RequestBuilderOptions of the http module gains the proxy option and ClientBuilderOptions the proxy property (AutoJs6 6.8.1): the top-level proxy applies to the current request only, client.proxy is kept in the shared client of the current script, and null returns to the system proxy; includes the Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject and java.net.Proxy) and Http.ProxyObject ({ host, port, type }) types"
         },
         {
+          "category": "feature",
+          "text": "Node.js / Bun declarations of the behavior in packaged apps (AutoJs6 6.8.1): camera, gallery, terminal, installer, yolo and plugins.tools are only available in AutoJs6, so in packaged apps their status queries answer unavailable and the other calls reject with an error code (mostly PACKAGED_APP_UNAVAILABLE); isAvailable of video / audio and files.batchRename is false, media processing and batch renaming reject as well, recording keeps working; `'PACKAGED_APP_UNAVAILABLE'` added to the related error code types; synced from the Node.js / Bun runtime plugins"
+        },
+        {
           "category": "fix",
           "text": "The app.intentToShell example could not open the AutoJs6 settings page (outdated package and class names), and the type of app.fileProviderAuthority used the old package name"
+        },
+        {
+          "category": "fix",
+          "text": "The return types of http.get, head, post, postJson, postMultipart, request, put, delete and del always included void, so reading http.get(url).body and the like failed in strict mode; now they return Http.WrappedResponse without a callback and void with one (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_"
+        },
+        {
+          "category": "improvement",
+          "text": "Links to the project documentation in declaration comments and the README now point to GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), and links to the project home (including homepage in package.json) point to the GitHub repository"
         }
       ]
     },

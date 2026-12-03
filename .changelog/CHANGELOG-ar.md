@@ -15,7 +15,7 @@
 
 # v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `ميزة` الخاصية الاختيارية reason في AgentLinkStatus الذي تعيده ai.agent.status (AutoJs6 6.8.1), وتوضح سبب تعذر إنشاء الاتصال عندما تكون قيمة errorCode هي `'PLUGIN_UNAVAILABLE'`; تتضمن النوع AgentUnavailableReason
@@ -35,7 +35,10 @@
 * `ميزة` تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.6.0 (AutoJs6 6.8.1): التحميل المسبق للمحرك عبر prepare و prepareAsync و release, والخيار keepLoaded لـ listen / wake, والخيار background لـ wake (تتوقف الجلسة مؤقتا لصالح جلسات الميكروفون الأخرى) مع الحدثين paused / resumed, وكلمة التنبيه المقيمة speech.resident (get و set و enable و disable و enabled و on و off), ورموز الخطأ FEATURE_UNAVAILABLE و RESIDENT_UNAVAILABLE و LEASE_NOT_FOUND
 * `ميزة` أضيف إلى ScreenCapturer.Options الذي تعيده images.getScreenCaptureOptions كل من isShared (ويمكن قراءتها أيضا كخاصية shared) و participants (AutoJs6 6.8.1), وتبينان ما إذا كان عدة مشاركين يتشاركون جلسة التقاط الشاشة وعدد المشاركين فيها; ويوضح وصف stopScreenCapture أن الجلسة المشتركة لا تحرر إلا بعد مغادرة آخر مشارك; ومزامنة تعريفات getScreenCaptureOptions في Node.js / Bun (مع إضافة shared و participants إلى القيمة المعادة)
 * `ميزة` أضيف الخيار proxy إلى RequestBuilderOptions في الوحدة http والخاصية proxy إلى ClientBuilderOptions (AutoJs6 6.8.1): يسري proxy في المستوى الأعلى على الطلب الحالي فقط, ويُحفظ client.proxy في العميل المشترك للسكربت الحالي, وتعيد القيمة null اتباع وكيل النظام; مع النوعين Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, و ProxyObject و java.net.Proxy) و Http.ProxyObject ({ host, port, type })
+* `ميزة` تعريفات Node.js / Bun لسلوك التطبيقات المحزمة (AutoJs6 6.8.1): الوحدات camera وgallery وterminal وinstaller وyolo وplugins.tools متاحة في AutoJs6 فقط, لذا تجيب استعلامات الحالة في التطبيقات المحزمة بأنها غير متاحة وترفض الاستدعاءات الأخرى برمز خطأ (غالبا PACKAGED_APP_UNAVAILABLE); قيمة isAvailable في video / audio وfiles.batchRename هي false, وترفض معالجة الوسائط وإعادة التسمية الدفعية كذلك, ويستمر التسجيل في العمل; أضيف `'PACKAGED_APP_UNAVAILABLE'` إلى أنواع رموز الأخطاء المعنية; مزامنة من إضافات وقت التشغيل Node.js / Bun
 * `إصلاح` مثال app.intentToShell لم يكن يفتح صفحة إعدادات AutoJs6 (اسما الحزمة والفئة قديمان), ونوع app.fileProviderAuthority كان يستخدم اسم الحزمة القديم
+* `إصلاح` أنواع القيم المرجعة من http.get وhead وpost وpostJson وpostMultipart وrequest وput وdelete وdel كانت تتضمن void دائما, فكانت قراءة http.get(url).body وما شابهها تفشل في الوضع الصارم; أصبحت الآن ترجع Http.WrappedResponse دون callback وvoid مع callback (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `تحسين` روابط وثائق المشروع في تعليقات التعريفات وفي README تشير الآن إلى GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), وروابط الصفحة الرئيسية للمشروع (بما في ذلك homepage في package.json) تشير إلى مستودع GitHub
 
 # v4.87.0
 

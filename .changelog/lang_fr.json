@@ -19,7 +19,7 @@
   },
   "$data": {
     "v4.88.0": {
-      "released_date": "2026/11/05",
+      "released_date": "2026/12/03",
       "entries": [
         {
           "category": "feature",
@@ -94,8 +94,20 @@
           "text": "RequestBuilderOptions du module http gagne l'option proxy et ClientBuilderOptions la propriété proxy (AutoJs6 6.8.1): le proxy de premier niveau ne s'applique qu'à la requête en cours, client.proxy est conservé dans le client partagé du script en cours, et null revient au proxy du système; avec les types Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject et java.net.Proxy) et Http.ProxyObject ({ host, port, type })"
         },
         {
+          "category": "feature",
+          "text": "Déclarations de Node.js / Bun sur le comportement dans les applications empaquetées (AutoJs6 6.8.1): camera, gallery, terminal, installer, yolo et plugins.tools ne sont disponibles que dans AutoJs6, donc dans les applications empaquetées leurs requêtes d'état répondent indisponible et les autres appels sont rejetés avec un code d'erreur (le plus souvent PACKAGED_APP_UNAVAILABLE); isAvailable de video / audio et de files.batchRename vaut false, le traitement multimédia et le renommage par lots sont aussi rejetés, l'enregistrement fonctionne toujours; `'PACKAGED_APP_UNAVAILABLE'` ajouté aux types de code d'erreur concernés; synchronisées depuis les plugins d'exécution Node.js / Bun"
+        },
+        {
           "category": "fix",
           "text": "L'exemple de app.intentToShell n'ouvrait pas la page des paramètres d'AutoJs6 (noms de paquet et de classe obsolètes), et le type de app.fileProviderAuthority utilisait l'ancien nom de paquet"
+        },
+        {
+          "category": "fix",
+          "text": "Les types de retour de http.get, head, post, postJson, postMultipart, request, put, delete et del incluaient toujours void, si bien que lire http.get(url).body et autres échouait en mode strict; ils renvoient désormais Http.WrappedResponse sans callback et void avec un callback (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_"
+        },
+        {
+          "category": "improvement",
+          "text": "Les liens vers la documentation du projet dans les commentaires des déclarations et le README pointent désormais vers GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), et les liens vers la page d'accueil du projet (y compris homepage dans package.json) vers le dépôt GitHub"
         }
       ]
     },

@@ -15,7 +15,7 @@
 
 # v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `기능` settings.categories 및 settings.export 플러그인 분류 선언 (AutoJs6 6.8.1): 분류 목록에 발견된 공식 플러그인을 포함하며 kind는 `'plugin'`이고 label, available, reason 포함, export는 플러그인 분류 id를 받고 skipped 사유에 `'unavailable'` 추가; Settings.PluginCategoryId, Settings.PluginUnavailableReason 타입 추가
 * `기능` ai.agent.status가 반환하는 AgentLinkStatus의 선택 속성 reason (AutoJs6 6.8.1), errorCode가 `'PLUGIN_UNAVAILABLE'`일 때 연결하지 못한 이유를 나타냄; AgentUnavailableReason 타입 포함
@@ -35,7 +35,10 @@
 * `기능` speech 선언에 3-Macaw Speech 1.6.0의 새 API 추가 (AutoJs6 6.8.1): 엔진 미리 로드 prepare, prepareAsync, release, listen / wake의 keepLoaded 옵션, wake의 background 옵션 (다른 마이크 세션이 오면 일시 중지하고 양보)과 paused / resumed 이벤트, 상주 호출어 speech.resident (get, set, enable, disable, enabled, on, off), 오류 코드 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
 * `기능` images.getScreenCaptureOptions 가 반환하는 ScreenCapturer.Options 에 isShared (shared 속성으로도 읽을 수 있음) 와 participants 추가 (AutoJs6 6.8.1), 여러 참여자가 화면 캡처 세션을 공유하는지와 참여자 수를 나타냄; stopScreenCapture 에 공유 세션은 마지막 참여자가 나간 뒤에 해제된다는 설명 추가; Node.js / Bun의 getScreenCaptureOptions 선언 동기화 (반환값에 shared 와 participants 추가)
 * `기능` http 모듈의 RequestBuilderOptions 에 proxy 옵션, ClientBuilderOptions 에 proxy 속성 추가 (AutoJs6 6.8.1): 최상위 proxy 는 현재 요청에만 적용되고, client.proxy 는 현재 스크립트의 공유 클라이언트에 저장되며, null 이면 시스템 프록시를 다시 따름; Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 와 java.net.Proxy) 과 Http.ProxyObject ({ host, port, type }) 타입 포함
+* `기능` Node.js / Bun 선언에 패키지 앱 (AutoJs6 6.8.1) 에서의 동작 추가: camera, gallery, terminal, installer, yolo, plugins.tools 는 AutoJs6 에서만 사용할 수 있어, 패키지 앱에서는 상태 조회가 사용 불가를 반환하고 나머지 호출은 오류 코드 (주로 PACKAGED_APP_UNAVAILABLE) 로 거부됨; video / audio 와 files.batchRename 의 isAvailable 은 false, 미디어 처리와 일괄 이름 변경도 거부되며 녹화와 녹음은 영향 없음; 관련 오류 코드 타입에 `'PACKAGED_APP_UNAVAILABLE'` 추가; Node.js / Bun 런타임 플러그인에서 동기화
 * `수정` app.intentToShell 예제로 AutoJs6 설정 페이지를 열 수 없고 (패키지 이름과 클래스 이름이 더 이상 유효하지 않음) app.fileProviderAuthority의 타입도 이전 패키지 이름을 쓰던 문제
+* `수정` http.get, head, post, postJson, postMultipart, request, put, delete, del 의 반환 타입에 항상 void 가 포함되어 strict 모드에서 http.get(url).body 등을 읽으면 오류가 나던 문제; 이제 callback 을 전달하지 않으면 Http.WrappedResponse, 전달하면 void 를 반환 (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `개선` 선언 주석과 README 의 프로젝트 문서 링크를 GitHub Pages 의 주소 (supermonster003.github.io/AutoJs6-Documentation) 로, 프로젝트 홈 링크 (package.json 의 homepage 포함) 를 GitHub 저장소 주소로 변경
 
 # v4.87.0
 

@@ -180,7 +180,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `機能` settings.categories と settings.export のプラグインカテゴリ宣言 (AutoJs6 6.8.1): カテゴリ一覧に検出された公式プラグインを含め, kind は `'plugin'` で label, available, reason 付き, export はプラグインカテゴリ id を受け付け, skipped の理由に `'unavailable'` を追加; Settings.PluginCategoryId, Settings.PluginUnavailableReason 型を追加
 * `機能` ai.agent.status が返す AgentLinkStatus の省略可能なプロパティ reason (AutoJs6 6.8.1), errorCode が `'PLUGIN_UNAVAILABLE'` のとき接続できなかった理由を示す; AgentUnavailableReason 型を含む
@@ -200,7 +200,10 @@ npm update @sm003/autojs6-dts
 * `機能` speech の宣言に 3-Macaw Speech 1.6.0 の新 API を追加 (AutoJs6 6.8.1): エンジンの事前読み込み prepare, prepareAsync, release, listen / wake の keepLoaded オプション, wake の background オプション (ほかのマイクセッションが来ると一時停止して譲る) と paused / resumed イベント, 常駐ウェイクワード speech.resident (get, set, enable, disable, enabled, on, off), エラーコード FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE, LEASE_NOT_FOUND
 * `機能` images.getScreenCaptureOptions が返す ScreenCapturer.Options に isShared (shared プロパティとしても読める) と participants を追加 (AutoJs6 6.8.1), 画面キャプチャセッションを複数の参加者が共有しているかと参加者数を表す; stopScreenCapture に共有セッションは最後の参加者が抜けてから解放されることを記載; Node.js / Bun の getScreenCaptureOptions 宣言を同期 (戻り値に shared と participants を追加)
 * `機能` http モジュールの RequestBuilderOptions に proxy オプション, ClientBuilderOptions に proxy プロパティを追加 (AutoJs6 6.8.1): トップレベルの proxy は現在のリクエストにだけ適用され, client.proxy は現在のスクリプトの共有クライアントに保存され, null でシステムのプロキシに戻る; Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject と java.net.Proxy) と Http.ProxyObject ({ host, port, type }) 型を含む
+* `機能` Node.js / Bun の宣言にパッケージアプリ (AutoJs6 6.8.1) での動作を追加: camera, gallery, terminal, installer, yolo と plugins.tools は AutoJs6 でのみ使え, パッケージアプリでは状態の問い合わせが利用不可を返し, その他の呼び出しはエラーコード (主に PACKAGED_APP_UNAVAILABLE) で拒否される; video / audio と files.batchRename の isAvailable は false, メディア処理と一括リネームも同様に拒否され, 録画と録音は影響を受けない; 関連するエラーコードの型に `'PACKAGED_APP_UNAVAILABLE'` を追加; Node.js / Bun ランタイムプラグインから同期
 * `修正` app.intentToShell の例で AutoJs6 の設定ページを開けず (パッケージ名とクラス名が無効), app.fileProviderAuthority の型も古いパッケージ名を使っていた問題
+* `修正` http.get, head, post, postJson, postMultipart, request, put, delete, del の戻り値の型に常に void が含まれ, strict モードで http.get(url).body などを読むとエラーになる問題; callback を渡さない場合は Http.WrappedResponse, 渡した場合は void を返すようになった (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `改善` 宣言のコメントと README にあるプロジェクトドキュメントへのリンクを GitHub Pages 上のアドレス (supermonster003.github.io/AutoJs6-Documentation) に, プロジェクトのホームページへのリンク (package.json の homepage を含む) を GitHub リポジトリのアドレスに変更
 
 ### v4.87.0
 

@@ -180,7 +180,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `新增` settings.categories 與 settings.export 的外掛分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方外掛, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受外掛分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 型別
 * `新增` ai.agent.status 回傳的 AgentLinkStatus 增加選用屬性 reason (AutoJs6 6.8.1), 在 errorCode 為 `'PLUGIN_UNAVAILABLE'` 時說明連線未能建立的原因; 含 AgentUnavailableReason 型別
@@ -200,7 +200,10 @@ npm update @sm003/autojs6-dts
 * `新增` speech 宣告補全 3-Macaw Speech 1.6.0 的新 API (AutoJs6 6.8.1): 引擎預先載入 prepare, prepareAsync 與 release, listen / wake 的 keepLoaded 選項, wake 的 background 選項 (其他麥克風工作階段到來時暫停讓出) 與 paused / resumed 事件, 常駐喚醒 speech.resident (get, set, enable, disable, enabled, on, off), 以及錯誤碼 FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE 與 LEASE_NOT_FOUND
 * `新增` images.getScreenCaptureOptions 回傳的 ScreenCapturer.Options 增加 isShared (也可讀作 shared 屬性) 與 participants (AutoJs6 6.8.1), 分別表示螢幕捕獲工作階段是否由多個參與者共用以及參與者數量; stopScreenCapture 說明共用的工作階段在最後一個參與者結束後才釋放; 同步 Node.js / Bun 的 getScreenCaptureOptions 宣告 (回傳值增加 shared 與 participants)
 * `新增` http 模組的 RequestBuilderOptions 增加 proxy 選項, ClientBuilderOptions 增加 proxy 屬性 (AutoJs6 6.8.1): 頂層 proxy 只對本次請求生效, client.proxy 儲存到目前指令碼的共用客戶端, 設為 null 恢復跟隨系統代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 與 java.net.Proxy) 與 Http.ProxyObject ({ host, port, type }) 型別
+* `新增` Node.js / Bun 宣告補充打包應用程式 (AutoJs6 6.8.1) 中的行為: camera, gallery, terminal, installer, yolo 與 plugins.tools 只在 AutoJs6 中可用, 打包應用程式中狀態查詢傳回無法使用, 其餘呼叫以錯誤碼拒絕 (多為 PACKAGED_APP_UNAVAILABLE); video / audio 與 files.batchRename 的 isAvailable 為 false, 媒體處理與批次重新命名同樣拒絕, 錄製不受影響; 相關錯誤碼型別增加 `'PACKAGED_APP_UNAVAILABLE'`; 同步自 Node.js / Bun 執行環境外掛
 * `修復` app.intentToShell 方法的範例無法開啟 AutoJs6 設定頁面 (套件名稱與類別名稱已失效) 及 app.fileProviderAuthority 屬性的型別使用舊套件名稱的問題
+* `修復` http.get, head, post, postJson, postMultipart, request, put, delete 與 del 的傳回型別總是包含 void, 嚴格模式下讀取 http.get(url).body 等會報錯的問題; 現在不傳入 callback 時傳回 Http.WrappedResponse, 傳入 callback 時傳回 void (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `最佳化` 宣告註解與 README 中的專案文件連結改為 GitHub Pages 上的位址 (supermonster003.github.io/AutoJs6-Documentation), 專案首頁連結 (含 package.json 的 homepage) 改為 GitHub 儲存庫位址
 
 ### v4.87.0
 

@@ -180,7 +180,7 @@ The declarations are usually updated alongside new releases of [AutoJs6](https:/
 
 ### v4.88.0
 
-###### 2026/11/05
+###### 2026/12/03
 
 * `Feature` Plugin category declarations of settings.categories and settings.export (AutoJs6 6.8.1): the category list includes the discovered official plugins, with kind `'plugin'`, label, available and reason, export accepts plugin category ids, and skipped gains the reason `'unavailable'`; with the Settings.PluginCategoryId, Settings.PluginUnavailableReason types
 * `Feature` Optional property reason of the AgentLinkStatus returned by ai.agent.status (AutoJs6 6.8.1), which tells why the connection could not be made when errorCode is `'PLUGIN_UNAVAILABLE'`; includes the AgentUnavailableReason type
@@ -200,7 +200,10 @@ The declarations are usually updated alongside new releases of [AutoJs6](https:/
 * `Feature` speech declarations add the new API of 3-Macaw Speech 1.6.0 (AutoJs6 6.8.1): engine preloading with prepare, prepareAsync and release, the keepLoaded option of listen / wake, the background option of wake (the session pauses for other microphone sessions) with the paused / resumed events, the resident wake word speech.resident (get, set, enable, disable, enabled, on, off), and the error codes FEATURE_UNAVAILABLE, RESIDENT_UNAVAILABLE and LEASE_NOT_FOUND
 * `Feature` ScreenCapturer.Options returned by images.getScreenCaptureOptions gains isShared (also readable as the shared property) and participants (AutoJs6 6.8.1), telling whether several participants share the screen capture session and how many participants it has; stopScreenCapture notes that a shared session is released only after its last participant leaves; the Node.js / Bun getScreenCaptureOptions declarations are synced (the result gains shared and participants)
 * `Feature` RequestBuilderOptions of the http module gains the proxy option and ClientBuilderOptions the proxy property (AutoJs6 6.8.1): the top-level proxy applies to the current request only, client.proxy is kept in the shared client of the current script, and null returns to the system proxy; includes the Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject and java.net.Proxy) and Http.ProxyObject ({ host, port, type }) types
+* `Feature` Node.js / Bun declarations of the behavior in packaged apps (AutoJs6 6.8.1): camera, gallery, terminal, installer, yolo and plugins.tools are only available in AutoJs6, so in packaged apps their status queries answer unavailable and the other calls reject with an error code (mostly PACKAGED_APP_UNAVAILABLE); isAvailable of video / audio and files.batchRename is false, media processing and batch renaming reject as well, recording keeps working; `'PACKAGED_APP_UNAVAILABLE'` added to the related error code types; synced from the Node.js / Bun runtime plugins
 * `Fix` The app.intentToShell example could not open the AutoJs6 settings page (outdated package and class names), and the type of app.fileProviderAuthority used the old package name
+* `Fix` The return types of http.get, head, post, postJson, postMultipart, request, put, delete and del always included void, so reading http.get(url).body and the like failed in strict mode; now they return Http.WrappedResponse without a callback and void with one (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_
+* `Improvement` Links to the project documentation in declaration comments and the README now point to GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), and links to the project home (including homepage in package.json) point to the GitHub repository
 
 ### v4.87.0
 

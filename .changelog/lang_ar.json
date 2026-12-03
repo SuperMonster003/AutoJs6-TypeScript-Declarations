@@ -19,7 +19,7 @@
   },
   "$data": {
     "v4.88.0": {
-      "released_date": "2026/11/05",
+      "released_date": "2026/12/03",
       "entries": [
         {
           "category": "feature",
@@ -94,8 +94,20 @@
           "text": "أضيف الخيار proxy إلى RequestBuilderOptions في الوحدة http والخاصية proxy إلى ClientBuilderOptions (AutoJs6 6.8.1): يسري proxy في المستوى الأعلى على الطلب الحالي فقط, ويُحفظ client.proxy في العميل المشترك للسكربت الحالي, وتعيد القيمة null اتباع وكيل النظام; مع النوعين Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, و ProxyObject و java.net.Proxy) و Http.ProxyObject ({ host, port, type })"
         },
         {
+          "category": "feature",
+          "text": "تعريفات Node.js / Bun لسلوك التطبيقات المحزمة (AutoJs6 6.8.1): الوحدات camera وgallery وterminal وinstaller وyolo وplugins.tools متاحة في AutoJs6 فقط, لذا تجيب استعلامات الحالة في التطبيقات المحزمة بأنها غير متاحة وترفض الاستدعاءات الأخرى برمز خطأ (غالبا PACKAGED_APP_UNAVAILABLE); قيمة isAvailable في video / audio وfiles.batchRename هي false, وترفض معالجة الوسائط وإعادة التسمية الدفعية كذلك, ويستمر التسجيل في العمل; أضيف `'PACKAGED_APP_UNAVAILABLE'` إلى أنواع رموز الأخطاء المعنية; مزامنة من إضافات وقت التشغيل Node.js / Bun"
+        },
+        {
           "category": "fix",
           "text": "مثال app.intentToShell لم يكن يفتح صفحة إعدادات AutoJs6 (اسما الحزمة والفئة قديمان), ونوع app.fileProviderAuthority كان يستخدم اسم الحزمة القديم"
+        },
+        {
+          "category": "fix",
+          "text": "أنواع القيم المرجعة من http.get وhead وpost وpostJson وpostMultipart وrequest وput وdelete وdel كانت تتضمن void دائما, فكانت قراءة http.get(url).body وما شابهها تفشل في الوضع الصارم; أصبحت الآن ترجع Http.WrappedResponse دون callback وvoid مع callback (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_"
+        },
+        {
+          "category": "improvement",
+          "text": "روابط وثائق المشروع في تعليقات التعريفات وفي README تشير الآن إلى GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), وروابط الصفحة الرئيسية للمشروع (بما في ذلك homepage في package.json) تشير إلى مستودع GitHub"
         }
       ]
     },

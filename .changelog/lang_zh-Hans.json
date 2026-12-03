@@ -19,7 +19,7 @@
   },
   "$data": {
     "v4.88.0": {
-      "released_date": "2026/11/05",
+      "released_date": "2026/12/03",
       "entries": [
         {
           "category": "feature",
@@ -94,8 +94,20 @@
           "text": "http 模块的 RequestBuilderOptions 增加 proxy 选项, ClientBuilderOptions 增加 proxy 属性 (AutoJs6 6.8.1): 顶层 proxy 只对本次请求生效, client.proxy 保存到当前脚本的共享客户端, 设为 null 恢复跟随系统代理; 含 Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject 与 java.net.Proxy) 与 Http.ProxyObject ({ host, port, type }) 类型"
         },
         {
+          "category": "feature",
+          "text": "Node.js / Bun 声明补充打包应用 (AutoJs6 6.8.1) 中的行为: camera, gallery, terminal, installer, yolo 与 plugins.tools 只在 AutoJs6 中可用, 打包应用中状态查询返回不可用, 其余调用以错误码拒绝 (多为 PACKAGED_APP_UNAVAILABLE); video / audio 与 files.batchRename 的 isAvailable 为 false, 媒体处理与批量重命名同样拒绝, 录制不受影响; 相关错误码类型增加 `'PACKAGED_APP_UNAVAILABLE'`; 同步自 Node.js / Bun 运行时插件"
+        },
+        {
           "category": "fix",
           "text": "app.intentToShell 方法的示例无法打开 AutoJs6 设置页面 (包名与类名已失效) 及 app.fileProviderAuthority 属性的类型使用旧包名的问题"
+        },
+        {
+          "category": "fix",
+          "text": "http.get, head, post, postJson, postMultipart, request, put, delete 与 del 的返回类型总是包含 void, 严格模式下读取 http.get(url).body 等会报错的问题; 现在不传 callback 时返回 Http.WrappedResponse, 传入 callback 时返回 void (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_"
+        },
+        {
+          "category": "improvement",
+          "text": "声明注释与 README 中的项目文档链接改为 GitHub Pages 上的地址 (supermonster003.github.io/AutoJs6-Documentation), 项目主页链接 (含 package.json 的 homepage) 改为 GitHub 仓库地址"
         }
       ]
     },

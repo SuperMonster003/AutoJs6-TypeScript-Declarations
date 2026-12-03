@@ -19,7 +19,7 @@
   },
   "$data": {
     "v4.88.0": {
-      "released_date": "2026/11/05",
+      "released_date": "2026/12/03",
       "entries": [
         {
           "category": "feature",
@@ -94,8 +94,20 @@
           "text": "RequestBuilderOptions модуля http получил параметр proxy, а ClientBuilderOptions - свойство proxy (AutoJs6 6.8.1): proxy верхнего уровня действует только для текущего запроса, client.proxy сохраняется в общем клиенте текущего скрипта, null возвращает системный прокси; добавлены типы Http.ProxyOption (`'host:port'`, `'http://...'`, `'socks5://...'`, `'direct'`, ProxyObject и java.net.Proxy) и Http.ProxyObject ({ host, port, type })"
         },
         {
+          "category": "feature",
+          "text": "Объявления Node.js / Bun о поведении в упакованных приложениях (AutoJs6 6.8.1): camera, gallery, terminal, installer, yolo и plugins.tools доступны только в AutoJs6, поэтому в упакованных приложениях запросы состояния отвечают, что модуль недоступен, а остальные вызовы отклоняются с кодом ошибки (как правило, PACKAGED_APP_UNAVAILABLE); isAvailable у video / audio и files.batchRename равно false, обработка медиа и пакетное переименование тоже отклоняются, запись продолжает работать; в соответствующие типы кодов ошибок добавлен `'PACKAGED_APP_UNAVAILABLE'`; синхронизированы из плагинов сред выполнения Node.js / Bun"
+        },
+        {
           "category": "fix",
           "text": "Пример app.intentToShell не открывал страницу настроек AutoJs6 (устаревшие имена пакета и класса), а тип app.fileProviderAuthority содержал старое имя пакета"
+        },
+        {
+          "category": "fix",
+          "text": "Типы возвращаемых значений http.get, head, post, postJson, postMultipart, request, put, delete и del всегда включали void, поэтому чтение http.get(url).body и подобного в строгом режиме давало ошибку; теперь без callback возвращается Http.WrappedResponse, с callback - void (by [kvii](https://github.com/kvii)) _[`issue #4`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/issues/4)_ _[`pr #5`](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/pull/5)_"
+        },
+        {
+          "category": "improvement",
+          "text": "Ссылки на документацию проекта в комментариях объявлений и в README теперь ведут на GitHub Pages (supermonster003.github.io/AutoJs6-Documentation), а ссылки на домашнюю страницу проекта (включая homepage в package.json) - на репозиторий GitHub"
         }
       ]
     },
