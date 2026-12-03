@@ -3,7 +3,7 @@
 // Definitions by: SuperMonster003 <https://github.com/SuperMonster003>
 // TypeScript Version: 5.7.3
 //
-// Last modified: Jun 14, 2026
+// Last modified: Dec 3, 2026
 
 /// <reference path="./index.d.ts" />
 
@@ -75,10 +75,14 @@ declare namespace Internal {
          * };
          * @see request
          */
+        get(url: string, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        get(url: string, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         get(url: string, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         getAsync(url: string, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
 
+        head(url: string, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        head(url: string, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         head(url: string, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         headAsync(url: string, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
@@ -124,6 +128,8 @@ declare namespace Internal {
          *     }
          * }
          */
+        post(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        post(url: string, data: Http.RequestData | undefined, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         post(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         postAsync(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
@@ -143,6 +149,8 @@ declare namespace Internal {
          *     return http.post(url, data, options, callback);
          * };
          */
+        postJson(url: string, data: any, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        postJson(url: string, data: any, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         postJson(url: string, data: any, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         postJsonAsync(url: string, data: any, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
@@ -178,6 +186,8 @@ declare namespace Internal {
          *     return http.request(url, options, callback);
          * };
          */
+        postMultipart(url: string, files: Http.MultipartFiles, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        postMultipart(url: string, files: Http.MultipartFiles, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         postMultipart(url: string, files: Http.MultipartFiles, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         postMultipartAsync(url: string, files: Http.MultipartFiles, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
@@ -272,16 +282,24 @@ declare namespace Internal {
          *     return r;
          * }
          */
+        request(url: string, options: Http.RequestBuilderOptions): Http.WrappedResponse;
+        request(url: string, options: Http.RequestBuilderOptions, callback: Http.Callback): void;
         request(url: string, options: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         requestAsync(url: string, options: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
 
+        put(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        put(url: string, data: Http.RequestData | undefined, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         put(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         putAsync(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
 
+        delete(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        delete(url: string, data: Http.RequestData | undefined, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         delete(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
+        del(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions): Http.WrappedResponse;
+        del(url: string, data: Http.RequestData | undefined, options: Http.RequestBuilderOptions | undefined, callback: Http.Callback): void;
         del(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Http.WrappedResponse | void;
 
         deleteAsync(url: string, data?: Http.RequestData, options?: Http.RequestBuilderOptions, callback?: Http.Callback): Promise<Http.WrappedResponse>;
