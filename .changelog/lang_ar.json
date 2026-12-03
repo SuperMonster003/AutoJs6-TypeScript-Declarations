@@ -87,6 +87,10 @@
         },
         {
           "category": "feature",
+          "text": "تضيف تعريفات speech الواجهة الجديدة في ⁨3-Macaw Speech⁩ 1.7.0 (AutoJs6 6.8.1): الخيار timestamps للتعرف و listen مع الكلمات ذات التوقيت words في المقاطع وأحداث final, والخيار autoYield لـ wake (التخلي عن الميكروفون أثناء تسجيل تطبيق آخر), و pause / resume لجلسات التنبيه و speech.resident.pause و resume و paused لكلمة التنبيه المقيمة, و autoYield في speech.resident.set والحقلين paused / autoYield في إعداد التنبيه المقيم, والسببين script و app للحدثين paused / resumed, وأسماء الميزات speechTimestamps و speechPause و speechAutoYield, ورمز الخطأ MICROPHONE_BUSY; وتحصل تعريفات speech في Node.js و Bun على الشيء نفسه عدا الإيقاف المؤقت والاستئناف اللذين يوفرهما Rhino وحده"
+        },
+        {
+          "category": "feature",
           "text": "أضيف إلى ScreenCapturer.Options الذي تعيده images.getScreenCaptureOptions كل من isShared (ويمكن قراءتها أيضا كخاصية shared) و participants (AutoJs6 6.8.1), وتبينان ما إذا كان عدة مشاركين يتشاركون جلسة التقاط الشاشة وعدد المشاركين فيها; ويوضح وصف stopScreenCapture أن الجلسة المشتركة لا تحرر إلا بعد مغادرة آخر مشارك; ومزامنة تعريفات getScreenCaptureOptions في Node.js / Bun (مع إضافة shared و participants إلى القيمة المعادة)"
         },
         {

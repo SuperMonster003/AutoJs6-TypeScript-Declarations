@@ -87,6 +87,10 @@
         },
         {
           "category": "feature",
+          "text": "speech 선언에 3-Macaw Speech 1.7.0의 새 API 추가 (AutoJs6 6.8.1): 인식과 listen의 timestamps 옵션과 음성 구간 및 final 이벤트의 시간이 붙은 단어 words, wake의 autoYield 옵션 (다른 앱이 녹음하는 동안 마이크를 양보), 호출 세션의 pause / resume과 상주 호출어의 speech.resident.pause, resume, paused, speech.resident.set의 autoYield와 상주 설정의 paused / autoYield 필드, paused / resumed 이벤트의 이유 script와 app, 기능 이름 speechTimestamps, speechPause, speechAutoYield, 오류 코드 MICROPHONE_BUSY; Node.js와 Bun의 speech 선언에도 일시 중지와 재개를 제외한 부분 추가 (일시 중지와 재개는 Rhino에서만 제공)"
+        },
+        {
+          "category": "feature",
           "text": "images.getScreenCaptureOptions 가 반환하는 ScreenCapturer.Options 에 isShared (shared 속성으로도 읽을 수 있음) 와 participants 추가 (AutoJs6 6.8.1), 여러 참여자가 화면 캡처 세션을 공유하는지와 참여자 수를 나타냄; stopScreenCapture 에 공유 세션은 마지막 참여자가 나간 뒤에 해제된다는 설명 추가; Node.js / Bun의 getScreenCaptureOptions 선언 동기화 (반환값에 shared 와 participants 추가)"
         },
         {

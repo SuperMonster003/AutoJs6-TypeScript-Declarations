@@ -310,12 +310,15 @@ declare namespace Internal {
             | 'FEATURE_UNAVAILABLE'
             | 'RESIDENT_UNAVAILABLE'
             | 'LEASE_NOT_FOUND'
+            | 'MICROPHONE_BUSY'
             | 'INTERNAL';
 
         /**
          * What the plugin implements; a call whose feature is missing fails with `PLUGIN_INCOMPATIBLE`,
-         * or with `FEATURE_UNAVAILABLE` for the three features of contract version 3 (3-Macaw Speech
-         * 1.6.0, AutoJs6 6.8.1).
+         * or with `FEATURE_UNAVAILABLE` for the features of contract version 3 (AutoJs6 6.8.1):
+         * `speechPrepare`, `speechResident` and `speechBackgroundWake` of 3-Macaw Speech 1.6.0,
+         * `speechPause` and `speechAutoYield` of 3-Macaw Speech 1.7.0. A missing `speechTimestamps`
+         * (3-Macaw Speech 1.7.0) only warns.
          */
         type Feature =
             | 'asr'
@@ -332,7 +335,10 @@ declare namespace Internal {
             | 'audioTagging'
             | 'speechPrepare'
             | 'speechResident'
-            | 'speechBackgroundWake';
+            | 'speechBackgroundWake'
+            | 'speechTimestamps'
+            | 'speechPause'
+            | 'speechAutoYield';
 
         /**
          * Model kinds: recognition, synthesis, keyword spotting (wake words), voice activity
@@ -425,6 +431,13 @@ declare namespace Internal {
             vad?: boolean;
             /** PCM only: input sample rate, 8000 to 192000; default 16000. Audio files carry their own rate. */
             sampleRate?: number;
+            /**
+             * Gives every segment (and every `final` event of a session) the `words` with their times;
+             * default false. Needs the feature `speechTimestamps` (3-Macaw Speech 1.7.0): an older plugin
+             * recognizes as usual and warns with `FEATURE_UNAVAILABLE`, as does a model without word
+             * times. AutoJs6 6.8.0 refuses the option with `INVALID_OPTIONS`. @since 6.8.1
+             */
+            timestamps?: boolean;
         }
 
         interface ListenOptions extends Omit<RecognizeOptions, 'sampleRate'> {
@@ -491,6 +504,14 @@ declare namespace Internal {
              * feature `speechBackgroundWake`. @since 6.8.1
              */
             background?: boolean;
+            /**
+             * Whether the session yields the microphone while another app records (`paused` /
+             * `resumed` with the reason `'app'`). Without it a `background` session follows the
+             * plugin's setting "Yield the microphone to other apps" and other sessions do not yield;
+             * `true` needs the feature `speechAutoYield` (3-Macaw Speech 1.7.0). Not accepted inside
+             * `thenListen`. @since 6.8.1
+             */
+            autoYield?: boolean;
         }
 
         interface PrepareOptions {
@@ -545,6 +566,17 @@ declare namespace Internal {
             readonly event?: string;
         }
 
+        /**
+         * A character (Chinese, Japanese kana) or word with its times, on the time line of its
+         * segment. The texts of a segment's words joined give its text (a word keeps its leading
+         * space); the end is the start of the next word. @since 6.8.1
+         */
+        interface Word {
+            readonly text: string;
+            readonly startMillis: number;
+            readonly endMillis: number;
+        }
+
         interface Segment {
             readonly startMillis: number;
             readonly endMillis: number;
@@ -552,6 +584,8 @@ declare namespace Internal {
             readonly text: string;
             readonly language?: string;
             readonly tags?: Tags;
+            /** With `timestamps: true` when the plugin and the model give word times. @since 6.8.1 */
+            readonly words?: Word[];
         }
 
         /** @see https://supermonster003.github.io/AutoJs6-Documentation/#/speechRecognitionResultType */
@@ -608,6 +642,8 @@ declare namespace Internal {
             readonly endMillis: number;
             readonly language?: string;
             readonly tags?: Tags;
+            /** With `timestamps: true` when the plugin and the model give word times. @since 6.8.1 */
+            readonly words?: Word[];
         }
 
         interface VadEvent {
@@ -687,11 +723,13 @@ declare namespace Internal {
         }
 
         /**
-         * Why a background wake session paused (the kind of session that took the microphone) or
-         * resumed (the kind that just ended): a dictation or `thenListen` round, a wake session
-         * without `background`, or a screen of the plugin.
+         * Why a wake session paused or resumed (the reason that just ended). A `background` session
+         * yields to a dictation or `thenListen` round (`'listen'`), a wake session without
+         * `background` (`'wake'`) or a screen of the plugin (`'plugin'`); since 3-Macaw Speech 1.7.0
+         * every wake session also pauses for {@link WakeSession.pause} (`'script'`) and, with
+         * `autoYield`, for another app that records (`'app'`).
          */
-        type PauseReason = 'listen' | 'wake' | 'plugin';
+        type PauseReason = 'listen' | 'wake' | 'plugin' | 'script' | 'app';
 
         interface PauseEvent {
             readonly reason: PauseReason | (string & {});
@@ -701,9 +739,12 @@ declare namespace Internal {
             ready: ReadyEvent;
             wake: WakeEvent;
             warning: Problem;
-            /** Only a session opened with `background: true`: it yields the microphone and stays active. @since 6.8.1 */
+            /**
+             * The session stops listening and stays active: it yields the microphone (a `background`
+             * session, or `autoYield` for another app) or the script called `pause()`. @since 6.8.1
+             */
             paused: PauseEvent;
-            /** Only a session opened with `background: true`: spotting starts again. @since 6.8.1 */
+            /** Every reason to pause ended; spotting starts again. @since 6.8.1 */
             resumed: PauseEvent;
             error: SpeechError;
             end: WakeEndEvent;
@@ -726,6 +767,19 @@ declare namespace Internal {
 
             /** Ends the wake session and a running round (`end` with `'stopped'`). Idempotent. */
             stop(): this;
+            /**
+             * Stops recording and frees the microphone; the session stays `'active'`, reports no `wake`
+             * and emits `paused` with the reason `'script'`. A running `thenListen` round ends first as
+             * with `stop()`. Needs the feature `speechPause` (3-Macaw Speech 1.7.0, `FEATURE_UNAVAILABLE`
+             * before). Idempotent. @since 6.8.1
+             */
+            pause(): this;
+            /**
+             * Undoes {@link pause} and spots from the start (`resumed` with the reason `'script'`), once
+             * no other session holds the microphone and no other app it yields to records. Idempotent.
+             * @since 6.8.1
+             */
+            resume(): this;
             isActive(): boolean;
             /** `SpeechWakeSession { keywords: [...], state: ... }` with the reason when known. */
             toString(): string;
@@ -1067,6 +1121,16 @@ declare namespace Internal {
             readonly enabled: boolean;
             /** In order. */
             readonly rules: ResidentRule[];
+            /** Whether a script paused the resident wake word (3-Macaw Speech 1.7.0). @since 6.8.1 */
+            readonly paused?: boolean;
+            /** The plugin's setting "Yield the microphone to other apps" (3-Macaw Speech 1.7.0). @since 6.8.1 */
+            readonly autoYield?: boolean;
+        }
+
+        /** The state after {@link Resident.pause} and {@link Resident.resume}. @since 6.8.1 */
+        interface ResidentPause {
+            /** Whether the resident wake word is still paused (by any script). */
+            readonly paused: boolean;
         }
 
         interface ResidentSwitch {
@@ -1095,9 +1159,14 @@ declare namespace Internal {
             /**
              * Replaces the rules (at most 10, `LIMIT_EXCEEDED` beyond; other violations and keywords
              * the wake word model cannot spell are `INVALID_OPTIONS`); a string is a rule with the
-             * action `'open'`. Answers the saved configuration.
+             * action `'open'`. `autoYield` (feature `speechAutoYield`, 3-Macaw Speech 1.7.0; an older
+             * plugin refuses it with `FEATURE_UNAVAILABLE`) writes the plugin's setting "Yield the
+             * microphone to other apps"; with it alone the rules stay. Answers the saved configuration.
              */
-            set(config: { rules: readonly (string | ResidentRule)[] } | readonly (string | ResidentRule)[]): ResidentConfig;
+            set(config:
+                | { rules: readonly (string | ResidentRule)[]; autoYield?: boolean }
+                | { rules?: undefined; autoYield: boolean }
+                | readonly (string | ResidentRule)[]): ResidentConfig;
             /**
              * Turns the resident wake word on after the checks of the plugin's settings:
              * `PERMISSION_DENIED` without the microphone permission, `RESIDENT_UNAVAILABLE` without a
@@ -1108,6 +1177,20 @@ declare namespace Internal {
             disable(): ResidentSwitch;
             /** Whether it is on; false when no plugin answers or the feature is missing, never throws. */
             readonly enabled: boolean;
+            /**
+             * Pauses the resident wake word for this script: the plugin stops recording and frees the
+             * microphone without touching its switch. Several scripts' pauses add up; the end of the
+             * script undoes its own. Needs the feature `speechPause` (3-Macaw Speech 1.7.0,
+             * `FEATURE_UNAVAILABLE` before). Idempotent. @since 6.8.1
+             */
+            pause(): ResidentPause;
+            /** Undoes this script's pause; `paused` stays true while another script pauses. @since 6.8.1 */
+            resume(): ResidentPause;
+            /**
+             * Whether any script paused it (not yielding to another app or session); false when no
+             * plugin answers or the feature is missing, never throws. @since 6.8.1
+             */
+            readonly paused: boolean;
             /**
              * Every hit, whatever the keyword's action (not the hits ignored while the sheet is shown
              * or refused by the speaker check). The script keeps running while a listener is registered.

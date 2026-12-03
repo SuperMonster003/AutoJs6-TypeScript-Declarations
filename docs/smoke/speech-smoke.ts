@@ -81,3 +81,21 @@ speech.wake('hello', { thenListen: { keepLoaded: true } });
 speech.prepare({ kind: 'tts' });
 // @ts-expect-error The switch has no enabled field.
 speech.resident.enable().enabled;
+const speechWords: Internal.Speech.Word[] | undefined = speech.recognize('./voice.wav', { timestamps: true }).segments[0].words;
+const speechWordStart: number = speechWords?.[0].startMillis ?? 0;
+speech.listen({ timestamps: true }).on('final', event => event.words?.map(word => word.text + word.endMillis));
+const speechYielding: Internal.Speech.WakeSession = speech.wake('hello', { background: true, autoYield: true, thenListen: { timestamps: true } })
+    .on('paused', event => event.reason === 'app' || event.reason === 'script')
+    .pause().resume();
+const speechResidentPause: Internal.Speech.ResidentPause = speech.resident.pause();
+const speechResidentResumed: boolean = speech.resident.resume().paused || speech.resident.paused;
+const speechResidentYield: boolean | undefined = speech.resident.set({ autoYield: false }).autoYield ?? speech.resident.get().paused;
+speech.resident.set({ rules: ['hello macaw'], autoYield: true });
+const speechV4Features: Internal.Speech.Feature[] = ['speechTimestamps', 'speechPause', 'speechAutoYield'];
+const speechBusyCode: Internal.Speech.ErrorCode = 'MICROPHONE_BUSY';
+// @ts-expect-error autoYield belongs to the wake session, not to a dictation round.
+speech.wake('hello', { thenListen: { autoYield: true } });
+// @ts-expect-error resident.set does not take the paused state.
+speech.resident.set({ paused: true });
+// @ts-expect-error Word times are read only.
+speechWords![0].startMillis = 0;

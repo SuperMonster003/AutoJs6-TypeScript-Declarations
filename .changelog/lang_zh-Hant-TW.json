@@ -87,6 +87,10 @@
         },
         {
           "category": "feature",
+          "text": "speech 宣告補全 3-Macaw Speech 1.7.0 的新 API (AutoJs6 6.8.1): 辨識與 listen 的 timestamps 選項及語音段與 final 事件中附時間的逐字結果 words, wake 的 autoYield 選項 (其他應用程式錄音時讓出麥克風), 喚醒工作階段的 pause / resume 與常駐喚醒的 speech.resident.pause, resume, paused, speech.resident.set 的 autoYield 與常駐設定的 paused / autoYield 欄位, paused / resumed 事件的原因 script 與 app, 功能名稱 speechTimestamps, speechPause, speechAutoYield 以及錯誤碼 MICROPHONE_BUSY; Node.js 與 Bun 的 speech 宣告同步補上暫停與繼續以外的部分 (暫停與繼續只在 Rhino 中提供)"
+        },
+        {
+          "category": "feature",
           "text": "images.getScreenCaptureOptions 回傳的 ScreenCapturer.Options 增加 isShared (也可讀作 shared 屬性) 與 participants (AutoJs6 6.8.1), 分別表示螢幕捕獲工作階段是否由多個參與者共用以及參與者數量; stopScreenCapture 說明共用的工作階段在最後一個參與者結束後才釋放; 同步 Node.js / Bun 的 getScreenCaptureOptions 宣告 (回傳值增加 shared 與 participants)"
         },
         {

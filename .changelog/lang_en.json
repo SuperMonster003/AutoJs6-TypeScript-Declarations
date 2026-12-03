@@ -87,6 +87,10 @@
         },
         {
           "category": "feature",
+          "text": "speech declarations add the new API of 3-Macaw Speech 1.7.0 (AutoJs6 6.8.1): the timestamps option of recognition and listen with the timed words of segments and final events, the autoYield option of wake (yield the microphone while another app records), pause / resume of wake sessions and speech.resident.pause, resume and paused for the resident wake word, the autoYield of speech.resident.set and the paused / autoYield fields of the resident configuration, the reasons script and app of the paused / resumed events, the feature names speechTimestamps, speechPause and speechAutoYield, and the error code MICROPHONE_BUSY; the Node.js and Bun speech declarations gain the same apart from pausing and resuming, which Rhino alone offers"
+        },
+        {
+          "category": "feature",
           "text": "ScreenCapturer.Options returned by images.getScreenCaptureOptions gains isShared (also readable as the shared property) and participants (AutoJs6 6.8.1), telling whether several participants share the screen capture session and how many participants it has; stopScreenCapture notes that a shared session is released only after its last participant leaves; the Node.js / Bun getScreenCaptureOptions declarations are synced (the result gains shared and participants)"
         },
         {
