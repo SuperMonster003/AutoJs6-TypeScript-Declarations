@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **Plus maintenu**: AutoJs6 a annoncé l'arrêt définitif de sa maintenance le 2 décembre 2026 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)); ces déclarations ne sont plus mises à jour, la 4.88.0 est la dernière version et correspond à la dernière version d'AutoJs6, la 6.8.1. Le code source et les discussions passées restent sur GitHub. Le domaine autojs6.com n'appartiendra plus au projet après son expiration le 23 mars 2027, et les liens vers la documentation en ligne des anciennes versions des déclarations cesseront alors de fonctionner; fiez-vous aux adresses sur GitHub.
+
 ******
 
 ### Présentation des fonctions
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 Consultez la [page du projet](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations), ou ouvrez package.json à sa racine et survolez la version de la dépendance @sm003/autojs6-dts pour voir les mises à jour disponibles. VSCode peut aussi utiliser [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens).
 
-Les déclarations sont généralement mises à jour avec les nouvelles versions de [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) n'est plus maintenu, les déclarations ne sont donc plus mises à jour; la 4.88.0 est la dernière version.
 
 ******
 
@@ -180,7 +182,7 @@ Les déclarations sont généralement mises à jour avec les nouvelles versions 
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Fonctionnalité` Déclarations des catégories de plugins de settings.categories et settings.export (AutoJs6 6.8.1): la liste des catégories inclut les plugins officiels découverts, avec kind `'plugin'`, label, available et reason, export accepte les identifiants de catégorie de plugin, et skipped gagne la raison `'unavailable'`; avec les types Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Fonctionnalité` Propriété facultative reason de l'AgentLinkStatus renvoyé par ai.agent.status (AutoJs6 6.8.1), qui indique pourquoi la connexion n'a pas pu être établie lorsque errorCode vaut `'PLUGIN_UNAVAILABLE'`; inclut le type AgentUnavailableReason

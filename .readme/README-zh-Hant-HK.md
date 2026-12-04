@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **已停止維護**: AutoJs6 已於 2026 年 12 月 2 日宣佈永久停止維護 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), 本聲明文件項目不再更新, 4.88.0 是最後一個版本, 對應 AutoJs6 的最後一個版本 6.8.1. 源代碼與歷史討論保留在 GitHub. 域名 autojs6.com 在 2027 年 3 月 23 日到期後不再屬於本項目, 舊版本聲明文件中的在線文檔鏈接屆時失效, 請以 GitHub 上的地址為準.
+
 ******
 
 ### 功能簡介
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 如需檢查更新, 除直接到 [當前項目主頁](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) 查看外, 還可定位到項目根目錄的 package.json 文件, 鼠標懸停在 @sm003/autojs6-dts 依賴項的版本值處, 在浮動窗口中可查看是否存在版本更新. 另外 VSCode 也可藉助 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 插件實現版本更新檢查.
 
-通常情況下, [AutoJs6](https://github.com/SuperMonster003/AutoJs6) 發佈版本更新後, 聲明文件項目也會伴隨更新.
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) 已停止維護, 聲明文件項目隨之停止更新, 4.88.0 是最後一個版本.
 
 ******
 
@@ -180,7 +182,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `新增` settings.categories 與 settings.export 的插件分類宣告 (AutoJs6 6.8.1): 分類清單包含已發現的官方插件, kind 為 `'plugin'` 並帶 label, available 與 reason, export 接受插件分類 id, skipped 的原因增加 `'unavailable'`; 含 Settings.PluginCategoryId, Settings.PluginUnavailableReason 類型
 * `新增` ai.agent.status 返回的 AgentLinkStatus 增加可選屬性 reason (AutoJs6 6.8.1), 在 errorCode 為 `'PLUGIN_UNAVAILABLE'` 時說明連接未能建立的原因; 含 AgentUnavailableReason 類型

@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **Больше не поддерживается**: 2 декабря 2026 года AutoJs6 объявил о полном прекращении поддержки ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), проект файлов объявлений больше не обновляется, 4.88.0 - последняя версия, она соответствует последней версии AutoJs6 - 6.8.1. Исходный код и прошлые обсуждения остаются на GitHub. Домен autojs6.com после истечения срока 23 марта 2027 года больше не будет принадлежать проекту, и ссылки на онлайн-документацию в старых версиях файлов объявлений перестанут работать; используйте адреса на GitHub.
+
 ******
 
 ### Возможности
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 Для проверки обновлений посетите [страницу проекта](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) или откройте файл package.json в корне проекта и наведите указатель на версию зависимости @sm003/autojs6-dts, чтобы увидеть доступные обновления во всплывающем окне. В VSCode также можно проверять обновления с помощью расширения [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens).
 
-Обычно проект файлов объявлений обновляется вместе с выходом новых версий [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) больше не поддерживается, поэтому проект файлов объявлений больше не обновляется; 4.88.0 - последняя версия.
 
 ******
 
@@ -180,7 +182,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Функция` Объявления категорий плагинов settings.categories и settings.export (AutoJs6 6.8.1): список категорий включает найденные официальные плагины с kind `'plugin'`, label, available и reason, export принимает id категорий плагинов, у skipped появилась причина `'unavailable'`; с типами Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Функция` Необязательное свойство reason объекта AgentLinkStatus, возвращаемого ai.agent.status (AutoJs6 6.8.1), которое при errorCode `'PLUGIN_UNAVAILABLE'` указывает, почему не удалось установить соединение; включает тип AgentUnavailableReason

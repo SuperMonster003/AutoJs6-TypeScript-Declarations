@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **Sin mantenimiento**: AutoJs6 anunció el fin definitivo de su mantenimiento el 2 de diciembre de 2026 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)); el proyecto de archivos de declaración ya no se actualiza, la 4.88.0 es la última versión y corresponde a la última versión de AutoJs6, la 6.8.1. El código fuente y las discusiones anteriores siguen en GitHub. El dominio autojs6.com dejará de pertenecer al proyecto cuando caduque el 23 de marzo de 2027, y los enlaces a la documentación en línea de las versiones anteriores de los archivos de declaración dejarán de funcionar entonces; usa las direcciones de GitHub.
+
 ******
 
 ### Funciones
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 Para buscar actualizaciones, visita la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) o abre el archivo package.json del directorio raíz y sitúa el cursor sobre la versión de la dependencia @sm003/autojs6-dts para ver las actualizaciones disponibles en la ventana emergente. VSCode también puede comprobar actualizaciones mediante la extensión [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens).
 
-Normalmente, el proyecto de archivos de declaración se actualiza junto con las nuevas versiones de [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) ya no recibe mantenimiento, por lo que el proyecto de archivos de declaración ya no se actualiza; la 4.88.0 es la última versión.
 
 ******
 
@@ -180,7 +182,7 @@ Normalmente, el proyecto de archivos de declaración se actualiza junto con las 
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Función` Declaraciones de categorías de plugins de settings.categories y settings.export (AutoJs6 6.8.1): la lista de categorías incluye los plugins oficiales detectados, con kind `'plugin'`, label, available y reason, export acepta ids de categoría de plugin y skipped añade el motivo `'unavailable'`; con los tipos Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Función` Propiedad opcional reason del AgentLinkStatus devuelto por ai.agent.status (AutoJs6 6.8.1), que indica por qué no se pudo establecer la conexión cuando errorCode es `'PLUGIN_UNAVAILABLE'`; incluye el tipo AgentUnavailableReason

@@ -38,10 +38,11 @@
   "dts029": "الحصول على التحديثات",
   "dts030": "الحصول على التحديثات مباشرة من NPM:",
   "dts031": "للتحقق من التحديثات, يمكنك زيارة [الصفحة الرئيسية لهذا المشروع](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations), أو الانتقال إلى ملف package.json في جذر المشروع وتحريك المؤشر فوق قيمة إصدار الاعتمادية @sm003/autojs6-dts لعرض وجود تحديث في النافذة المنبثقة. ويمكن أيضا استخدام الإضافة [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) للتحقق من التحديثات في VSCode.",
-  "dts032": "عادة ما يصدر تحديث لمشروع ملفات التصريحات عند صدور تحديث لـ [AutoJs6](https://github.com/SuperMonster003/AutoJs6).",
+  "dts032": "توقفت صيانة [AutoJs6](https://github.com/SuperMonster003/AutoJs6), لذا توقف تحديث مشروع ملفات التصريحات, والإصدار 4.88.0 هو الإصدار الأخير.",
   "dts033": "امتدادات JSOX الاختيارية",
   "dts034": "أضف مرجع هذا المدخل فقط عندما يفعّل البرنامج JSOX أثناء التشغيل. لا يحمّل index.d.ts هذه التصريحات افتراضيا. إذا كان المحرر يفحص جميع الملفات المحلية, فاستبعد aj6-jsox-*-extensions.d.ts ثم أضف مرجع المدخل المطلوب صراحة.",
   "dts035": "لوحدة واحدة اختر aj6-jsox-array-extensions.d.ts أو aj6-jsox-number-extensions.d.ts أو aj6-jsox-math-extensions.d.ts واستدع jsox.extend المناسب. تشمل تصريحات المكتبات الخارجية الواجهات الأساسية الشائعة. تحتاج إضافات Dayjs الاختيارية إلى تصريحات خاصة, ولا تعرض محولات Axios غير المكتملة كواجهات متصفح كاملة.",
   "dts036": "أنواع بيئات Node.js وBun",
-  "dts037": "اختر `autojs6-node` أو `autojs6-bun` حسب بيئة التشغيل دون خلطها مع متغيرات Rhino العامة. راجع [دليل التعريفات](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/docs/RUNTIME_APIS.md) للاستيراد والاستدعاءات غير المتزامنة وتحميل SDK الخاص بBun والمزامنة."
+  "dts037": "اختر `autojs6-node` أو `autojs6-bun` حسب بيئة التشغيل دون خلطها مع متغيرات Rhino العامة. راجع [دليل التعريفات](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations/blob/main/docs/RUNTIME_APIS.md) للاستيراد والاستدعاءات غير المتزامنة وتحميل SDK الخاص بBun والمزامنة.",
+  "dts038": "**توقفت الصيانة**: أعلن AutoJs6 في 2 ديسمبر 2026 التوقف الدائم عن الصيانة ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), ولن يُحدَّث مشروع ملفات التصريحات بعد الآن, والإصدار 4.88.0 هو الإصدار الأخير ويقابل الإصدار الأخير من AutoJs6 وهو 6.8.1. تبقى الشيفرة المصدرية والنقاشات السابقة على GitHub. لن يعود النطاق autojs6.com ملكا لهذا المشروع بعد انتهاء صلاحيته في 23 مارس 2027, وستتوقف روابط الوثائق على الإنترنت في الإصدارات القديمة من ملفات التصريحات عن العمل حينها, لذا اعتمد على العناوين على GitHub."
 }

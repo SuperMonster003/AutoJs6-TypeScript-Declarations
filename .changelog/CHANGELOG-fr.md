@@ -15,7 +15,7 @@
 
 # v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Fonctionnalité` Déclarations des catégories de plugins de settings.categories et settings.export (AutoJs6 6.8.1): la liste des catégories inclut les plugins officiels découverts, avec kind `'plugin'`, label, available et reason, export accepte les identifiants de catégorie de plugin, et skipped gagne la raison `'unavailable'`; avec les types Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `Fonctionnalité` Propriété facultative reason de l'AgentLinkStatus renvoyé par ai.agent.status (AutoJs6 6.8.1), qui indique pourquoi la connexion n'a pas pu être établie lorsque errorCode vaut `'PLUGIN_UNAVAILABLE'`; inclut le type AgentUnavailableReason

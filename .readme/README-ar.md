@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **توقفت الصيانة**: أعلن AutoJs6 في 2 ديسمبر 2026 التوقف الدائم عن الصيانة ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), ولن يُحدَّث مشروع ملفات التصريحات بعد الآن, والإصدار 4.88.0 هو الإصدار الأخير ويقابل الإصدار الأخير من AutoJs6 وهو 6.8.1. تبقى الشيفرة المصدرية والنقاشات السابقة على GitHub. لن يعود النطاق autojs6.com ملكا لهذا المشروع بعد انتهاء صلاحيته في 23 مارس 2027, وستتوقف روابط الوثائق على الإنترنت في الإصدارات القديمة من ملفات التصريحات عن العمل حينها, لذا اعتمد على العناوين على GitHub.
+
 ******
 
 ### نظرة عامة على الوظائف
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 للتحقق من التحديثات, يمكنك زيارة [الصفحة الرئيسية لهذا المشروع](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations), أو الانتقال إلى ملف package.json في جذر المشروع وتحريك المؤشر فوق قيمة إصدار الاعتمادية @sm003/autojs6-dts لعرض وجود تحديث في النافذة المنبثقة. ويمكن أيضا استخدام الإضافة [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) للتحقق من التحديثات في VSCode.
 
-عادة ما يصدر تحديث لمشروع ملفات التصريحات عند صدور تحديث لـ [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
+توقفت صيانة [AutoJs6](https://github.com/SuperMonster003/AutoJs6), لذا توقف تحديث مشروع ملفات التصريحات, والإصدار 4.88.0 هو الإصدار الأخير.
 
 ******
 
@@ -180,7 +182,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `ميزة` تعريفات فئات الإضافات في settings.categories و settings.export (AutoJs6 6.8.1): تتضمن قائمة الفئات الإضافات الرسمية المكتشفة, مع kind بالقيمة `'plugin'` و label و available و reason, وتقبل export معرفات فئات الإضافات, وتضاف إلى skipped القيمة `'unavailable'`; مع الأنواع Settings.PluginCategoryId, Settings.PluginUnavailableReason
 * `ميزة` الخاصية الاختيارية reason في AgentLinkStatus الذي تعيده ai.agent.status (AutoJs6 6.8.1), وتوضح سبب تعذر إنشاء الاتصال عندما تكون قيمة errorCode هي `'PLUGIN_UNAVAILABLE'`; تتضمن النوع AgentUnavailableReason

@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **유지 관리 종료**: AutoJs6는 2026년 12월 2일 유지 관리의 영구 종료를 발표했으며 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), 타입 선언 파일 프로젝트는 더 이상 업데이트되지 않습니다. 4.88.0이 마지막 버전이며 AutoJs6의 마지막 버전 6.8.1에 대응합니다. 소스 코드와 지난 논의는 GitHub에 남아 있습니다. 도메인 autojs6.com은 2027년 3월 23일 만료 후 더 이상 이 프로젝트에 속하지 않으며, 이전 버전 타입 선언 파일의 온라인 문서 링크는 그때부터 작동하지 않으니 GitHub의 주소를 이용하세요.
+
 ******
 
 ### 기능 소개
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 업데이트를 확인하려면 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations)를 방문하거나, 프로젝트 루트 디렉터리의 package.json 파일에서 @sm003/autojs6-dts 의존성의 버전 값 위에 마우스를 올립니다. 팝업 창에서 업데이트 여부를 확인할 수 있습니다. 또한 VSCode에서는 [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 확장 기능으로도 업데이트를 확인할 수 있습니다.
 
-일반적으로 [AutoJs6](https://github.com/SuperMonster003/AutoJs6)의 새 버전이 출시되면 타입 선언 파일 프로젝트도 함께 업데이트됩니다.
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6)의 유지 관리가 종료되어 타입 선언 파일 프로젝트도 더 이상 업데이트되지 않습니다. 4.88.0이 마지막 버전입니다.
 
 ******
 
@@ -180,7 +182,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `기능` settings.categories 및 settings.export 플러그인 분류 선언 (AutoJs6 6.8.1): 분류 목록에 발견된 공식 플러그인을 포함하며 kind는 `'plugin'`이고 label, available, reason 포함, export는 플러그인 분류 id를 받고 skipped 사유에 `'unavailable'` 추가; Settings.PluginCategoryId, Settings.PluginUnavailableReason 타입 추가
 * `기능` ai.agent.status가 반환하는 AgentLinkStatus의 선택 속성 reason (AutoJs6 6.8.1), errorCode가 `'PLUGIN_UNAVAILABLE'`일 때 연결하지 못한 이유를 나타냄; AgentUnavailableReason 타입 포함

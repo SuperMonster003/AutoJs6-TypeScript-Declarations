@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **メンテナンス終了**: AutoJs6 は 2026 年 12 月 2 日にメンテナンスの永久終了を発表しました ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)). 型宣言ファイルのプロジェクトはこれ以上更新されず, 4.88.0 が最後のバージョンで, AutoJs6 の最後のバージョン 6.8.1 に対応します. ソースコードと過去の議論は GitHub に残ります. ドメイン autojs6.com は 2027 年 3 月 23 日の期限切れ後は本プロジェクトのものではなくなり, 旧バージョンの型宣言ファイルにあるオンラインドキュメントのリンクはその時点で無効になるため, GitHub 上のアドレスを使用してください.
+
 ******
 
 ### 機能概要
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 更新を確認するには, [プロジェクトのホームページ](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations) を開くか, プロジェクトのルートディレクトリにある package.json ファイルで @sm003/autojs6-dts 依存関係のバージョン値にマウスを合わせます. ポップアップで更新の有無を確認できます. また, VSCode では [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) 拡張機能でも更新を確認できます.
 
-通常, [AutoJs6](https://github.com/SuperMonster003/AutoJs6) の新バージョンが公開されると, 型宣言ファイルのプロジェクトも更新されます.
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) のメンテナンスが終了したため, 型宣言ファイルのプロジェクトも更新を終了しました. 4.88.0 が最後のバージョンです.
 
 ******
 
@@ -180,7 +182,7 @@ npm update @sm003/autojs6-dts
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `機能` settings.categories と settings.export のプラグインカテゴリ宣言 (AutoJs6 6.8.1): カテゴリ一覧に検出された公式プラグインを含め, kind は `'plugin'` で label, available, reason 付き, export はプラグインカテゴリ id を受け付け, skipped の理由に `'unavailable'` を追加; Settings.PluginCategoryId, Settings.PluginUnavailableReason 型を追加
 * `機能` ai.agent.status が返す AgentLinkStatus の省略可能なプロパティ reason (AutoJs6 6.8.1), errorCode が `'PLUGIN_UNAVAILABLE'` のとき接続できなかった理由を示す; AgentUnavailableReason 型を含む

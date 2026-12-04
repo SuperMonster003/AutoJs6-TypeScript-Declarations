@@ -38,6 +38,8 @@
   </p>
 </div>
 
+> **No longer maintained**: AutoJs6 announced its permanent end of maintenance on December 2, 2026 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)). These declarations are no longer updated: 4.88.0 is the final version, matching the final version of AutoJs6, 6.8.1. The source code and past discussions remain on GitHub. The domain autojs6.com no longer belongs to this project after it expires on March 23, 2027, and the online documentation links in older versions of the declarations stop working then; please rely on the addresses on GitHub.
+
 ******
 
 ### Features
@@ -172,7 +174,7 @@ npm update @sm003/autojs6-dts
 
 To check for updates, visit the [project homepage](https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations), or open package.json at the project root and hover over the version of the @sm003/autojs6-dts dependency to see available updates. VSCode can also use [Version Lens](https://marketplace.visualstudio.com/items?itemName=pflannery.vscode-versionlens) to check for updates.
 
-The declarations are usually updated alongside new releases of [AutoJs6](https://github.com/SuperMonster003/AutoJs6).
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6) is no longer maintained, so the declarations are no longer updated; 4.88.0 is the final version.
 
 ******
 
@@ -180,7 +182,7 @@ The declarations are usually updated alongside new releases of [AutoJs6](https:/
 
 ### v4.88.0
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Feature` Plugin category declarations of settings.categories and settings.export (AutoJs6 6.8.1): the category list includes the discovered official plugins, with kind `'plugin'`, label, available and reason, export accepts plugin category ids, and skipped gains the reason `'unavailable'`; with the Settings.PluginCategoryId, Settings.PluginUnavailableReason types
 * `Feature` Optional property reason of the AgentLinkStatus returned by ai.agent.status (AutoJs6 6.8.1), which tells why the connection could not be made when errorCode is `'PLUGIN_UNAVAILABLE'`; includes the AgentUnavailableReason type
